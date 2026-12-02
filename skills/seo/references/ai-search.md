@@ -147,8 +147,11 @@ practice.
    wrong fact that gets quoted in an AI answer is worse than not being quoted.
 3. **Can a reader find the answer?** Headings that say what each section covers. One subject per
    section.
-4. **Is the page indexable with a snippet?** No `noindex`, no `nosnippet`, reachable by links, in
-   the HTML as served.
+4. **Is the page indexable with a snippet?** No `noindex`, no `nosnippet`, reachable by links.
+   That is what Google requires. Content that only appears after JavaScript runs does not fail
+   this question, because Google runs JavaScript. Note it separately as an unknown for other
+   assistants' crawlers, and do not grade the page down for Google or call for a rebuild on this
+   ground alone.
 5. **Does the page answer its question directly, near the top, in a sentence or two that would
    still make sense if quoted alone?** Then the detail. (Practice.)
 6. **Is it clear who is speaking and when?** A named author or business, a visible date, and for
