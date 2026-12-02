@@ -53,8 +53,10 @@ This is the rule people notice most. The reports are long so that the conversati
 - **Leave the caveats in the report.** What was not checked goes in the report's "Not checked"
   section. Mention it in conversation only when it changes what the person should do next, and
   then in one clause.
-- **If they say they are away or want no questions**, do the work, write the files, and keep the
-  closing summary to the same short shape.
+- **If they say they are away or want no questions**, do only what needs no decision from them:
+  the audit, the report and the files in `seo/`. Keep the closing summary to the same short
+  shape. Being away is never an approval. No batch is applied and nothing in their code changes
+  until they have seen that batch and said yes to it.
 
 ## Rules that hold in every step
 
