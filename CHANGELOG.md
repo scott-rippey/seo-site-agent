@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 (2026-12-02)
+
+- `performance` script: a lab speed test of a live page with Lighthouse, three runs, median
+  reported and rated against the Core Web Vitals thresholds. Clearly labelled as lab data.
+- README rewritten as numbered steps, with the exact commands to install, run, update and remove.
+
 ## 0.1.1 (2026-12-02)
 
 - A strategy playbook, `references/strategy.md`, rebuilt from the original system's knowledge

@@ -104,7 +104,8 @@ Then go to `workflows/audit.md`.
 
 - `scripts/audit-site.mjs` checks a live site or a folder of built HTML and writes findings as
   JSON. `scripts/diff-findings.mjs` compares two findings files. `scripts/search-data.mjs` reads a
-  Search Console CSV export, or compares two. Paths are relative to this file.
+  Search Console CSV export, or compares two. `scripts/performance.mjs` runs a lab speed test
+  on a live page. Paths are relative to this file.
   Run them with Node and the absolute path.
 - `references/facts.md` current SEO facts with sources. `references/structured-data.md` which
   types Google supports and what each requires. `references/ai-search.md` AI crawlers.

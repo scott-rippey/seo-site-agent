@@ -101,7 +101,9 @@ if (input.mode === "directory") {
 }
 if (input.truncated)
   notRun.push(`Stopped at ${maxPages} addresses; the rest of the site was not checked.`);
-notRun.push("Performance, and anything that needs JavaScript to run: not part of this script.");
+notRun.push(
+  "Speed, and anything that needs JavaScript to run: not part of this script. For speed on a live site, run performance.mjs.",
+);
 
 const output: AuditOutput = {
   schema: 2,

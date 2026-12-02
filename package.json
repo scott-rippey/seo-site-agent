@@ -1,6 +1,6 @@
 {
   "name": "seo-site-agent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "An SEO expert for your codebase. Audits the code and the live site, asks what the code cannot show, and applies fixes in batches you approve.",
   "license": "MIT",

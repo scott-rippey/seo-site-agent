@@ -8,47 +8,90 @@ show, writes an SEO strategy, and proposes fixes in batches. Nothing in your pro
 you approve a batch. Run it again later and it shows what was fixed, what is new, and what is
 still open.
 
-## Install
+## Install and run, step by step
 
-In Claude Code:
+You need [Claude Code](https://claude.com/claude-code) and Node.js 22.19 or newer. There is no
+account to create and nothing else to install.
+
+**1. Open Claude Code in your website's project folder.**
+
+In a terminal, go to the folder that holds your site's code and start Claude Code:
+
+```
+cd path/to/your/website
+claude
+```
+
+**2. Add the plugin.** Type these two lines into Claude Code, one at a time:
 
 ```
 /plugin marketplace add scott-rippey/seo-site-agent
 /plugin install seo-site-agent@seo-site-agent
 ```
 
-In Cursor, Codex, Gemini CLI and other agents:
+You only do this once. It is then available in every project on your computer.
 
-```
-npx skills add scott-rippey/seo-site-agent
-```
-
-You need Node.js 22.19 or newer for the check scripts. There is nothing else to install and no
-account to create.
-
-## Use
-
-Open a project that has a website in it and type:
+**3. Run it.** Type:
 
 ```
 /seo-site-agent:seo
 ```
 
-Or just ask: "Run an SEO audit on this project."
+If Claude Code says it does not know that command, close it and start it again, then repeat
+step 3. You can also just ask in plain words: "Run an SEO audit on this project."
 
-To include the live site, or compare with a competitor:
+**4. Answer its questions.** It tells you what it is about to check and asks you to confirm.
+After the audit it asks a few questions, one at a time. Then it shows you the fixes it proposes
+in batches, and you say yes or no to each.
+
+### Other ways to run it
 
 ```
-/seo-site-agent:seo https://example.com
-/seo-site-agent:seo vs https://competitor.example
+/seo-site-agent:seo https://example.com          include the live site at this address
+/seo-site-agent:seo vs https://competitor.example compare with a competitor's site
 ```
+
+Run the same command again any time. It finds its earlier results and shows what was fixed,
+what is new, and what is still open.
 
 The site does not have to be live. If it is not, the agent checks the built pages and the code,
 and tells you which checks need a live site.
 
+### Plugin or skill?
+
+Both words appear in Claude Code and they are easy to mix up. A skill is a set of instructions
+and scripts that Claude follows for one kind of job. A plugin is the package a skill is
+delivered in. You install the plugin once, and it gives you the `seo` skill, which is the
+command above.
+
+### Using another coding agent
+
+In Cursor, Codex, Gemini CLI and others that support skills:
+
+```
+npx skills add scott-rippey/seo-site-agent
+```
+
+Then ask the agent to run an SEO audit on the project.
+
+### Updating and removing
+
+In a terminal (not inside Claude Code):
+
+```
+claude plugin marketplace update seo-site-agent
+claude plugin update seo-site-agent@seo-site-agent
+```
+
+To remove it:
+
+```
+claude plugin uninstall seo-site-agent@seo-site-agent
+```
+
 ## What happens
 
-1. **Audit.** Scripts check every page it can reach: titles, descriptions, canonical tags,
+1. **Audit.** Scripts check every page they can reach: titles, descriptions, canonical tags,
    redirects, the sitemap, robots.txt, structured data, internal links, images, and whether the
    content is readable without JavaScript. It also checks the site as a whole: pages nothing links
    to, pages that link nowhere, duplicate titles, addresses that redirect. Then it reads your code

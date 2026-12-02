@@ -11,6 +11,7 @@ import { collect, directorySource, liveSource } from "../src/lib/collect.ts";
 import { diffAudits } from "../src/lib/diff.ts";
 import { extractPage, parseSitemap } from "../src/lib/html.ts";
 import { isPrivateAddress } from "../src/lib/net.ts";
+import { summarise } from "../src/lib/performance.ts";
 import {
   blocksSnippet,
   googleDirectives,
@@ -469,4 +470,34 @@ test("the pull request check a user copies is pinned to the current release", ()
   const template = readFileSync("skills/seo/templates/github-action.yml", "utf8");
   assert.ok(template.includes(`ref: v${version}\n`), `template must pin ref: v${version}`);
   assert.equal(JSON.parse(readFileSync("package.json", "utf8")).version, version);
+});
+
+test("performance summary: median of the runs, rated against the published thresholds", () => {
+  const run = (lcp: number, cls: number, tbt: number) => ({
+    lighthouseVersion: "13.0.0",
+    audits: {
+      "largest-contentful-paint": { numericValue: lcp },
+      "cumulative-layout-shift": { numericValue: cls },
+      "total-blocking-time": { numericValue: tbt },
+    },
+  });
+  const summary = summarise("https://a.test/", "mobile", [
+    run(5200, 0.3, 900),
+    run(2400, 0.05, 100),
+    run(2600, 0.11, 300),
+  ]);
+  assert.equal(summary.metrics.largestContentfulPaintSeconds.median, 2.6);
+  assert.equal(summary.metrics.largestContentfulPaintSeconds.rating, "needs improvement");
+  assert.equal(summary.metrics.cumulativeLayoutShift.median, 0.11);
+  assert.equal(summary.metrics.cumulativeLayoutShift.rating, "needs improvement");
+  assert.equal(summary.metrics.totalBlockingTimeMs.median, 300);
+  assert.equal(summary.kind, "lab");
+  // A run that measured nothing is reported as not measured, never as good.
+  const empty = summarise("https://a.test/", "mobile", [{ audits: {} }]);
+  assert.equal(empty.metrics.largestContentfulPaintSeconds.rating, "not measured");
+  assert.equal(
+    summarise("https://a.test/", "mobile", [run(2500, 0.1, 0)]).metrics
+      .largestContentfulPaintSeconds.rating,
+    "good",
+  );
 });

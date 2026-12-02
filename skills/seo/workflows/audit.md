@@ -34,6 +34,26 @@ drop a finding because it looks minor.
 If the script stops at its page limit (`truncated: true`), say so in the report and offer to
 re-run with a higher `--max-pages`.
 
+### Performance, when the site is live
+
+The audit script does not measure speed. If the site is live, measure the home page and one or
+two of the pages that matter most:
+
+```
+node <skill folder>/scripts/performance.mjs --url https://example.com/ --out seo/cache/performance-home.json
+```
+
+It runs Google's Lighthouse three times in headless Chrome and gives the median: largest
+contentful paint, cumulative layout shift, and total blocking time, each rated against the
+thresholds in `references/facts.md`. The first run downloads Lighthouse, which takes a minute.
+
+Say what this is when you report it: a lab test from this machine, not what real visitors
+experienced. Google ranks on real-visitor data. A lab result is good for spotting a problem and
+for comparing before and after a change. It is not a pass or fail from Google.
+
+If it prints "Performance not measured", put that in the report's "Not checked" section with the
+reason, and carry on. Never estimate these numbers.
+
 ## 2. Find the cause in the code
 
 A finding says what is wrong on the page. The fix lives in the code. For each rule that fired,

@@ -121,7 +121,7 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 ## Not built yet
 
 - The Search Console import is tested on made-up files only. It has not read a real export yet.
-- A performance check (Core Web Vitals are not measured).
+- Real-visitor speed data. `performance.mjs` gives a lab measurement only.
 - The GitHub Action template has never run on GitHub. Its scripts and the comparison are tested
   locally.
 - Eval cases for `claude plugin eval`.
