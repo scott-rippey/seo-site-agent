@@ -119,17 +119,25 @@ https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-lin
 
 **Store.** Each product page needs its own description, with price and availability on the page.
 Category pages need a purpose and some text of their own. Filters that create many near-identical
-addresses are the usual hidden problem. Two different tools apply, and they must not be mixed up:
+addresses are the usual hidden problem. Three different tools apply, and they must not be mixed
+up:
 
 - To stop Google spending its time crawling filter addresses, Google's advice is to disallow them
   in robots.txt. That controls crawling. It does not remove anything from search results.
-- To get filter addresses that are already in search results taken out, they need a `noindex` or
-  a canonical tag pointing at the main page, and Google has to be able to crawl them to see it.
-  Blocking them in robots.txt at the same time stops that from ever happening. Leave them
-  crawlable until they have dropped out, and only then consider blocking.
+- To get filter addresses that are already in search results taken out, use `noindex` on them,
+  and leave them crawlable. Google says: "For the noindex rule to be effective, the page or
+  resource must not be blocked by a robots.txt file". Blocking them at the same time stops the
+  `noindex` from ever being seen. Only after they have dropped out consider blocking.
+- A canonical tag is for a filter address that shows the same products as the main page (a
+  different sort order, for example). Google calls it "a strong signal", not a command: when the
+  filtered page shows different products, Google may keep it. Do not rely on a canonical tag to
+  remove a page. Where the owner has Search Console, its URL Inspection shows which address
+  Google chose.
 
-Check which situation the store is in before recommending either.
-Source: https://developers.google.com/crawling/docs/faceted-navigation
+Check which situation the store is in before recommending any of them.
+Sources: https://developers.google.com/crawling/docs/faceted-navigation,
+https://developers.google.com/search/docs/crawling-indexing/block-indexing and
+https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 
 **Local business.** Google says local results are "mainly based on relevance, distance, and
 popularity". They are drawn from Google Business Profiles, which are managed outside the
