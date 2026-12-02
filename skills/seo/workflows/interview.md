@@ -24,10 +24,19 @@ cannot rank the fixes or say which pages matter.
 4. **Which pages matter most.** If the audit found many pages, ask which three earn their keep.
 5. **Who they compete with in search.** Names or addresses. Offer the competitor comparison
    (`workflows/competitor.md`) if they give any.
-6. **Real data.** Ask whether the site is in Google Search Console. If yes, ask them to export the
-   Performance report (Queries and Pages, last 3 months or more) as CSV and drop the files in
-   `seo/data/`. Explain that this replaces guesses with what people actually searched. If they
-   use a paid keyword tool that is already connected to this session, use it.
+6. **Real data.** Many site owners have never heard of Google Search Console. Do not assume they
+   have it. Ask in plain words: "Google has a free tool called Search Console that shows which
+   searches bring people to your site. Have you set that up?"
+   - **No, or not sure:** say that is fine and carry on without it. The strategy then says "no
+     data" where numbers would go. Mention once that it is free, that setting it up means
+     proving to Google they own the site, and that it starts collecting from the day it is set
+     up, so the sooner the better. Offer to walk them through setting it up now, one step at
+     a time, using `references/search-console.md`. Do not make it a condition of anything.
+   - **Yes:** ask them to export the Performance report (last 3 months or more) as CSV and drop
+     the files in `seo/data/`. Read each file with
+     `node <skill folder>/scripts/search-data.mjs seo/data/<file>.csv`, which returns the rows
+     and totals as JSON.
+   - If they use a paid keyword tool that is already connected to this session, use it.
 7. **Limits.** Anything that must not change (brand wording, page addresses already printed
    somewhere), and how much time they have for content.
 

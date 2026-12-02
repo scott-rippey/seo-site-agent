@@ -61,5 +61,13 @@ get from the site or the person.
 Append to `seo/decisions.md`: the date, each batch, approved or rejected, and the reason the
 person gave for a rejection. A rejected batch is not raised again on the next audit.
 
+## 6. Offer the guard, once
+
+If the project is on GitHub and has a build command, offer to add a check that runs on every
+pull request and fails when a change adds a new high-severity problem. It is
+`templates/github-action.yml`. It is a file in their repository like any other change, so it
+needs their approval, and the two lines marked "change this" must be set to their build command
+and build folder. If they decline, record that in `seo/decisions.md` and do not offer again.
+
 Then tell the person what was changed, what was verified, what still needs a deploy to confirm,
 and that running the skill again later will show what moved.

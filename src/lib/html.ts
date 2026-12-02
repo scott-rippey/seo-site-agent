@@ -76,26 +76,31 @@ export function extractPage(url: string, html: string): PageFacts {
       }
     });
 
+  // Relative addresses in a page are resolved against its <base href>, when it has one.
+  const baseHref = all("base").find((b) => b.attribs.href)?.attribs.href;
+  const base = (baseHref ? resolveUrl(baseHref, url) : null) ?? url;
+
   const links = new Set<string>();
   for (const a of all("a")) {
-    const resolved = a.attribs.href === undefined ? null : resolveUrl(a.attribs.href, url);
+    const resolved = a.attribs.href === undefined ? null : resolveUrl(a.attribs.href, base);
     if (resolved) links.add(resolved);
   }
 
   const canonicalHref = canonicals[0]?.attribs.href;
   const head = all("head")[0];
+  // The <head> tag may be left out of valid HTML. Without one, anything that is not inside
+  // <body> counts as head content.
   const inHead = (el: Element) => {
     let parent = el.parent as Node | null;
     while (parent) {
-      if (parent === head) return true;
+      if (head ? parent === head : "name" in parent && parent.name === "body") return Boolean(head);
       parent = parent.parent as Node | null;
     }
-    return false;
+    return !head;
   };
-  const robotsRules = all("meta")
+  const robotsMeta = all("meta")
     .filter((m) => ["robots", "googlebot"].includes((m.attribs.name ?? "").toLowerCase()))
-    .map((m) => m.attribs.content ?? "")
-    .join(", ");
+    .map((m) => m.attribs.content ?? "");
 
   // Google stops reading <head> at the first element that does not belong there.
   const HEAD_OK = new Set([
@@ -141,8 +146,8 @@ export function extractPage(url: string, html: string): PageFacts {
     title: titles[0] ? text(titles[0]) || null : null,
     titleCount: titles.length,
     description: meta("description"),
-    robotsMeta: robotsRules || null,
-    canonical: canonicalHref ? resolveUrl(canonicalHref, url) : null,
+    robotsMeta,
+    canonical: canonicalHref ? resolveUrl(canonicalHref, base) : null,
     canonicalCount: canonicals.length,
     canonicalRaw: canonicalHref?.trim() ?? null,
     canonicalInHead: canonicals[0] ? inHead(canonicals[0]) : false,

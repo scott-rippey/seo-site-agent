@@ -20,6 +20,11 @@ export interface Finding {
   title: string;
   detail: string;
   evidence: Record<string, string | number | string[]>;
+  /**
+   * Every address that had to be fetched for this finding to be judged. A later audit may
+   * call the finding fixed only if it fetched all of them. Empty for site-wide findings.
+   */
+  inputs: string[];
 }
 
 export interface Hop {
@@ -34,8 +39,8 @@ export interface FetchResult {
   status: number;
   finalUrl: string;
   contentType: string;
-  /** The X-Robots-Tag response header, when the final response had one. */
-  xRobotsTag: string;
+  /** One entry per X-Robots-Tag header line on the final response. */
+  xRobotsTag: string[];
   body: string;
   error?: string;
 }
@@ -53,8 +58,8 @@ export interface PageFacts {
   title: string | null;
   titleCount: number;
   description: string | null;
-  /** Every robots rule in the page: meta robots and meta googlebot, joined. */
-  robotsMeta: string | null;
+  /** The content of each meta robots and meta googlebot tag. */
+  robotsMeta: string[];
   canonical: string | null;
   canonicalCount: number;
   /** The canonical href exactly as written. */
@@ -65,7 +70,7 @@ export interface PageFacts {
   hreflang: { lang: string; href: string }[];
   hasFavicon: boolean;
   metaRefresh: string | null;
-  /** <a> elements a crawler cannot follow: no href, or a javascript: href. */
+  /** <a> elements a crawler cannot follow: no href but a click handler, or a javascript: href. */
   uncrawlableLinks: number;
   /** Scripts, stylesheets and frames loaded over http from an https page. */
   insecureResources: string[];
@@ -99,18 +104,25 @@ export interface AuditInput {
   robots: { found: boolean; body: string; status: number; isHtml: boolean; bytes: number };
   probes: {
     missingPageStatus: number | null;
+    /** Null when the http address could not be reached at all. */
     httpToHttps: Hop[] | null;
     altHost: Hop[] | null;
   };
   truncated: boolean;
+  /** Set when the crawl was refused, with the reason. No pages were fetched. */
+  refused: string | null;
 }
 
 export interface AuditOutput {
-  schema: 1;
+  schema: 2;
   tool: string;
   origin: string;
   mode: "live" | "directory";
   pagesChecked: string[];
+  /** Every address that was fetched, pages and non-pages alike. */
+  checked: string[];
+  /** Rules that could not run in this audit, so their absence proves nothing. */
+  rulesNotRun: string[];
   truncated: boolean;
   notRun: string[];
   findings: Finding[];

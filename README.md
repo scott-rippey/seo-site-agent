@@ -94,6 +94,12 @@ Export the Performance report from Google Search Console as CSV and put the file
 The agent then works from what people actually searched instead of from guesses. No account
 connection is needed.
 
+## A guard for new code, if you want one
+
+The agent can add a GitHub Action to your project that runs the checks on every pull request and
+fails when a change introduces a new high-severity problem. It needs no account and no secrets.
+The agent offers it once and adds it only if you say yes.
+
 ## Development
 
 ```

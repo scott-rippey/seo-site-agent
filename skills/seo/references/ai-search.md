@@ -7,7 +7,7 @@ Checked: 2026-12-02, against each vendor's own page.
 - **There is no separate AI optimisation.** Google states that appearing in its AI features needs
   nothing beyond the ordinary rules. What helps is the same as for search: content that can be
   crawled, is in the HTML, and answers the question.
-  Source: https://developers.google.com/search/docs/appearance/ai-features
+  Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - **`llms.txt` is not a fix.** Google Search ignores it. It neither helps nor harms.
   Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - **Whether to allow AI crawlers is the owner's decision.** Report what the site's robots.txt does

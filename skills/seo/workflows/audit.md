@@ -21,8 +21,14 @@ node <skill folder>/scripts/audit-site.mjs --dir build/client --out seo/findings
 
 If both exist, run the live one. It sees redirects and status codes, which a folder cannot show.
 
-The output has `findings`, `pagesChecked` and `notRun`. Each finding has a `rule`, a `severity`, a
-`batch`, and `evidence`. Read the whole file. Do not re-derive these checks by hand, and do not
+For a folder, the script works out the site's real address from its sitemap or its home page's
+canonical tag, so that the full addresses written in the pages match the files. The first line it
+prints says which address it used. If that is wrong, or it fell back to `http://site.local`,
+run it again with `--origin https://the-real-address`.
+
+The output has `findings`, `pagesChecked`, `notRun` and `rulesNotRun`. Each finding has a `rule`,
+a `severity` (`high`, `medium`, `low`, or `info`), a `batch`, and `evidence`. An `info` finding is
+not a fault. It is a choice the owner should confirm, and it goes in the report as a question. Read the whole file. Do not re-derive these checks by hand, and do not
 drop a finding because it looks minor.
 
 If the script stops at its page limit (`truncated: true`), say so in the report and offer to

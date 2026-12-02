@@ -6,7 +6,8 @@ var __export = (target, all) => {
 };
 
 // src/audit-site.ts
-import { writeFileSync } from "node:fs";
+import { existsSync as existsSync2, readFileSync as readFileSync2, writeFileSync } from "node:fs";
+import { join as join2 } from "node:path";
 import { parseArgs } from "node:util";
 
 // node_modules/entities/dist/decode-codepoint.js
@@ -3061,11 +3062,11 @@ function getAtomFeed(feedRoot) {
       if (href2) {
         entry.link = href2;
       }
-      const description = fetch2("summary", children) || fetch2("content", children);
+      const description = fetch("summary", children) || fetch("content", children);
       if (description) {
         entry.description = description;
       }
-      const pubDate = fetch2("updated", children);
+      const pubDate = fetch("updated", children);
       if (pubDate) {
         entry.pubDate = new Date(pubDate);
       }
@@ -3079,7 +3080,7 @@ function getAtomFeed(feedRoot) {
     feed.link = href;
   }
   addConditionally(feed, "description", "subtitle", childs);
-  const updated = fetch2("updated", childs);
+  const updated = fetch("updated", childs);
   if (updated) {
     feed.updated = new Date(updated);
   }
@@ -3098,7 +3099,7 @@ function getRssFeed(feedRoot) {
       addConditionally(entry, "title", "title", children);
       addConditionally(entry, "link", "link", children);
       addConditionally(entry, "description", "description", children);
-      const pubDate = fetch2("pubDate", children) || fetch2("dc:date", children);
+      const pubDate = fetch("pubDate", children) || fetch("dc:date", children);
       if (pubDate)
         entry.pubDate = new Date(pubDate);
       return entry;
@@ -3107,7 +3108,7 @@ function getRssFeed(feedRoot) {
   addConditionally(feed, "title", "title", childs);
   addConditionally(feed, "link", "link", childs);
   addConditionally(feed, "description", "description", childs);
-  const updated = fetch2("lastBuildDate", childs);
+  const updated = fetch("lastBuildDate", childs);
   if (updated) {
     feed.updated = new Date(updated);
   }
@@ -3151,11 +3152,11 @@ function getMediaElements(where) {
 function getOneElement(tagName, node) {
   return getElementsByTagName(tagName, node, true, 1)[0];
 }
-function fetch2(tagName, where, recurse = false) {
+function fetch(tagName, where, recurse = false) {
   return textContent(getElementsByTagName(tagName, where, recurse, 1)).trim();
 }
 function addConditionally(object, property, tagName, where, recurse = false) {
-  const value = fetch2(tagName, where, recurse);
+  const value = fetch(tagName, where, recurse);
   if (value)
     object[property] = value;
 }
@@ -3449,9 +3450,11 @@ function extractPage(url, html) {
       return { raw, error: error.message };
     }
   });
+  const baseHref = all("base").find((b) => b.attribs.href)?.attribs.href;
+  const base = (baseHref ? resolveUrl(baseHref, url) : null) ?? url;
   const links = /* @__PURE__ */ new Set();
   for (const a of all("a")) {
-    const resolved = a.attribs.href === void 0 ? null : resolveUrl(a.attribs.href, url);
+    const resolved = a.attribs.href === void 0 ? null : resolveUrl(a.attribs.href, base);
     if (resolved) links.add(resolved);
   }
   const canonicalHref = canonicals[0]?.attribs.href;
@@ -3459,12 +3462,12 @@ function extractPage(url, html) {
   const inHead = (el) => {
     let parent = el.parent;
     while (parent) {
-      if (parent === head) return true;
+      if (head ? parent === head : "name" in parent && parent.name === "body") return Boolean(head);
       parent = parent.parent;
     }
-    return false;
+    return !head;
   };
-  const robotsRules = all("meta").filter((m) => ["robots", "googlebot"].includes((m.attribs.name ?? "").toLowerCase())).map((m) => m.attribs.content ?? "").join(", ");
+  const robotsMeta = all("meta").filter((m) => ["robots", "googlebot"].includes((m.attribs.name ?? "").toLowerCase())).map((m) => m.attribs.content ?? "");
   const HEAD_OK = /* @__PURE__ */ new Set([
     "title",
     "meta",
@@ -3499,8 +3502,8 @@ function extractPage(url, html) {
     title: titles[0] ? text(titles[0]) || null : null,
     titleCount: titles.length,
     description: meta("description"),
-    robotsMeta: robotsRules || null,
-    canonical: canonicalHref ? resolveUrl(canonicalHref, url) : null,
+    robotsMeta,
+    canonical: canonicalHref ? resolveUrl(canonicalHref, base) : null,
     canonicalCount: canonicals.length,
     canonicalRaw: canonicalHref?.trim() ?? null,
     canonicalInHead: canonicals[0] ? inHead(canonicals[0]) : false,
@@ -3676,6 +3679,9 @@ var RETIRED_FEATURES = [
   }
 ];
 
+// src/lib/checks.ts
+import { createHash } from "node:crypto";
+
 // src/lib/robots.ts
 function parseRobots(body) {
   const groups = [];
@@ -3703,66 +3709,100 @@ function parseRobots(body) {
   }
   return groups;
 }
-function matches(pattern, path) {
+function compile(pattern) {
   const anchored = pattern.endsWith("$");
   const source2 = (anchored ? pattern.slice(0, -1) : pattern).split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*");
-  return new RegExp(`^${source2}${anchored ? "$" : ""}`).test(path);
+  return new RegExp(`^${source2}${anchored ? "$" : ""}`);
 }
-function groupFor(groups, agent) {
+function rulesFor(groups, agent) {
   const token = agent.toLowerCase().split("/")[0] ?? "";
-  let best = null;
+  let best = 0;
   for (const group of groups) {
     for (const name of group.agents) {
-      if (name !== "*" && token.includes(name) && (!best || name.length > best.length)) {
-        best = { length: name.length, rules: [] };
-      }
+      if (name !== "*" && token.includes(name) && name.length > best) best = name.length;
     }
   }
   if (best) {
-    const length = best.length;
-    return groups.filter((g) => g.agents.some((n) => n !== "*" && n.length === length && token.includes(n))).flatMap((g) => g.rules);
+    return groups.filter((g) => g.agents.some((n) => n !== "*" && n.length === best && token.includes(n))).flatMap((g) => g.rules);
   }
   const star = groups.filter((g) => g.agents.includes("*"));
   return star.length ? star.flatMap((g) => g.rules) : null;
 }
-function isAllowed(body, agent, path) {
-  const rules = groupFor(parseRobots(body), agent);
-  if (!rules) return true;
-  let winner = null;
-  for (const rule of rules) {
-    if (!matches(rule.pattern, path)) continue;
-    if (!winner || rule.pattern.length > winner.pattern.length || rule.pattern.length === winner.pattern.length && rule.allow) {
-      winner = rule;
+function robotsMatcher(body, agent) {
+  const rules = rulesFor(parseRobots(body), agent)?.map((rule) => ({
+    allow: rule.allow,
+    pattern: compile(rule.pattern),
+    length: rule.pattern.length
+  })) ?? null;
+  return (pathAndQuery) => {
+    if (!rules) return true;
+    let winner = null;
+    for (const rule of rules) {
+      if (!rule.pattern.test(pathAndQuery)) continue;
+      if (!winner || rule.length > winner.length || rule.length === winner.length && rule.allow) {
+        winner = rule;
+      }
     }
-  }
-  return winner ? winner.allow : true;
+    return winner ? winner.allow : true;
+  };
+}
+function isAllowed(body, agent, pathAndQuery) {
+  return robotsMatcher(body, agent)(pathAndQuery);
 }
 function namesAgent(body, agent) {
   const token = agent.toLowerCase();
   return parseRobots(body).some((group) => group.agents.includes(token));
 }
+var VALUED = /* @__PURE__ */ new Set([
+  "max-snippet",
+  "max-image-preview",
+  "max-video-preview",
+  "unavailable_after"
+]);
+function googleDirectives(metaContents, headerLines) {
+  const out = /* @__PURE__ */ new Set();
+  const addAll = (text) => {
+    for (const part of text.split(",")) {
+      const directive = part.trim().toLowerCase().replace(/\s*:\s*/, ":");
+      if (directive) out.add(directive);
+    }
+  };
+  metaContents.forEach(addAll);
+  for (const line of headerLines) {
+    const scoped = /^\s*([a-z0-9_-]+)\s*:\s*(.*)$/i.exec(line);
+    const name = scoped?.[1]?.toLowerCase() ?? "";
+    if (scoped && !VALUED.has(name)) {
+      if (name === "googlebot") addAll(scoped[2] ?? "");
+    } else {
+      addAll(line);
+    }
+  }
+  return out;
+}
+var isNoindex = (directives) => directives.has("noindex") || directives.has("none");
+var blocksSnippet = (directives) => directives.has("nosnippet") || directives.has("max-snippet:0");
 
 // src/lib/ai-crawlers.ts
 var AI_CRAWLERS = [
-  { token: "OAI-SearchBot", vendor: "OpenAI", purpose: "search" },
-  { token: "GPTBot", vendor: "OpenAI", purpose: "training" },
-  { token: "ChatGPT-User", vendor: "OpenAI", purpose: "user request" },
-  { token: "Claude-SearchBot", vendor: "Anthropic", purpose: "search" },
-  { token: "ClaudeBot", vendor: "Anthropic", purpose: "training" },
-  { token: "Claude-User", vendor: "Anthropic", purpose: "user request" },
-  { token: "PerplexityBot", vendor: "Perplexity", purpose: "search" },
-  { token: "Perplexity-User", vendor: "Perplexity", purpose: "user request" },
-  { token: "Amzn-SearchBot", vendor: "Amazon", purpose: "search" },
-  { token: "Amazonbot", vendor: "Amazon", purpose: "training" },
-  { token: "meta-webindexer", vendor: "Meta", purpose: "search" },
-  { token: "meta-externalagent", vendor: "Meta", purpose: "training" },
-  { token: "CCBot", vendor: "Common Crawl", purpose: "training" },
-  { token: "Google-Extended", vendor: "Google", purpose: "training control token" },
-  { token: "Applebot-Extended", vendor: "Apple", purpose: "training control token" }
+  { agent: "OAI-SearchBot", vendor: "OpenAI", purpose: "search" },
+  { agent: "GPTBot", vendor: "OpenAI", purpose: "training" },
+  { agent: "ChatGPT-User", vendor: "OpenAI", purpose: "user request" },
+  { agent: "Claude-SearchBot", vendor: "Anthropic", purpose: "search" },
+  { agent: "ClaudeBot", vendor: "Anthropic", purpose: "training" },
+  { agent: "Claude-User", vendor: "Anthropic", purpose: "user request" },
+  { agent: "PerplexityBot", vendor: "Perplexity", purpose: "search" },
+  { agent: "Perplexity-User", vendor: "Perplexity", purpose: "user request" },
+  { agent: "Amzn-SearchBot", vendor: "Amazon", purpose: "search" },
+  { agent: "Amazonbot", vendor: "Amazon", purpose: "training" },
+  { agent: "meta-webindexer", vendor: "Meta", purpose: "search" },
+  { agent: "meta-externalagent", vendor: "Meta", purpose: "training" },
+  { agent: "CCBot", vendor: "Common Crawl", purpose: "training" },
+  { agent: "Google-Extended", vendor: "Google", purpose: "training control token" },
+  { agent: "Applebot-Extended", vendor: "Apple", purpose: "training control token" }
 ];
-var UNLISTED_AI_TOKENS = [
-  { token: "Claude-Web", vendor: "Anthropic" },
-  { token: "anthropic-ai", vendor: "Anthropic" }
+var UNLISTED_AI_AGENTS = [
+  { agent: "Claude-Web", vendor: "Anthropic" },
+  { agent: "anthropic-ai", vendor: "Anthropic" }
 ];
 
 // src/lib/checks.ts
@@ -3772,7 +3812,16 @@ function runChecks(input2) {
   const findings = [];
   const live = input2.mode === "live";
   const path = (url) => url.replace(input2.origin, "") || "/";
-  const add = (rule, subject, severity, batch, title, detail, evidence) => findings.push({ rule, key: `${rule}:${subject}`, severity, batch, title, detail, evidence });
+  const add = (rule, subject, severity, batch, title, detail, evidence, inputs = typeof evidence.url === "string" ? [evidence.url] : []) => findings.push({
+    rule,
+    key: `${rule}:${subject}`,
+    severity,
+    batch,
+    title,
+    detail,
+    evidence,
+    inputs
+  });
   const pages = [...input2.pages.values()].flatMap((p) => p.facts ? [p.facts] : []);
   const pageUrls = new Set(pages.map((p) => p.url));
   const sitemapUrls = new Set(input2.sitemap.entries.map((e) => e.loc));
@@ -3785,8 +3834,10 @@ function runChecks(input2) {
     const target = input2.targets.get(url);
     return target && target.status !== 200 ? target : null;
   };
-  const robotsRules = (page) => `${page.robotsMeta ?? ""}, ${input2.pages.get(page.url)?.fetch.xRobotsTag ?? ""}`.toLowerCase();
-  const noindex = (page) => /\b(noindex|none)\b/.test(robotsRules(page));
+  const directives = (page) => googleDirectives(page.robotsMeta, input2.pages.get(page.url)?.fetch.xRobotsTag ?? []);
+  const robotsRules = (page) => [...directives(page)].join(", ");
+  const noindex = (page) => isNoindex(directives(page));
+  const sitemapFinals = new Set(input2.sitemap.entries.map((e) => finalOf(e.loc)));
   for (const page of pages) {
     const at = path(page.url);
     if (!page.title) {
@@ -3876,12 +3927,12 @@ function runChecks(input2) {
         "sitemap-and-robots",
         `${at} is in the sitemap but marked noindex`,
         "The sitemap asks for this page to be indexed and the page itself says not to.",
-        { url: page.url, robots: page.robotsMeta ?? "" }
+        { url: page.url, robots: robotsRules(page) }
       );
     }
     if (noindex(page)) {
-      const pathname = new URL(page.url).pathname;
-      const blocked = input2.robots.found && !isAllowed(input2.robots.body, "Googlebot", pathname);
+      const { pathname, search } = new URL(page.url);
+      const blocked = input2.robots.found && !isAllowed(input2.robots.body, "Googlebot", pathname + search);
       if (blocked) {
         add(
           "noindex-blocked-by-robots",
@@ -3904,7 +3955,7 @@ function runChecks(input2) {
         );
       }
     }
-    if (/\bnosnippet\b|max-snippet\s*:\s*0/.test(robotsRules(page))) {
+    if (blocksSnippet(directives(page))) {
       add(
         "snippet-blocked",
         at,
@@ -4186,7 +4237,7 @@ function runChecks(input2) {
   if (input2.sitemap.found) {
     for (const page of pages) {
       const selfCanonical = !page.canonical || finalOf(page.canonical) === page.url;
-      const listed = [...sitemapUrls].some((loc) => finalOf(loc) === page.url);
+      const listed = sitemapFinals.has(page.url);
       if (!listed && selfCanonical && !noindex(page)) {
         add(
           "page-not-in-sitemap",
@@ -4225,7 +4276,8 @@ function runChecks(input2) {
         "internal-links",
         `Links to ${path(link)} are broken`,
         "Pages on the site link to an address that does not load. A missing page is not a penalty, but the link leads visitors and crawlers nowhere.",
-        { url: link, status: dead.status, linkedFrom: [...from].map(path) }
+        { url: link, status: dead.status, linkedFrom: [...from].map(path) },
+        [link, ...from]
       );
     } else if (hop) {
       add(
@@ -4235,7 +4287,8 @@ function runChecks(input2) {
         "internal-links",
         `Links to ${path(link)} go through a redirect`,
         "Internal links should point straight at the final address.",
-        { url: link, redirectsTo: hop.finalUrl, linkedFrom: [...from].map(path) }
+        { url: link, redirectsTo: hop.finalUrl, linkedFrom: [...from].map(path) },
+        [link, ...from]
       );
     }
   }
@@ -4275,18 +4328,19 @@ function runChecks(input2) {
     for (const page of pages) {
       const value = page[field];
       if (!value || page.canonical && finalOf(page.canonical) !== page.url) continue;
-      groups.set(value, [...groups.get(value) ?? [], path(page.url)]);
+      groups.set(value, [...groups.get(value) ?? [], page.url]);
     }
     for (const [value, urls] of groups) {
       if (urls.length > 1) {
         add(
           rule,
-          urls.sort().join(","),
+          createHash("sha256").update(value).digest("hex").slice(0, 12),
           "medium",
           "titles-and-descriptions",
           `${urls.length} pages share the same ${label}`,
           `Each page needs its own ${label} so search results can tell them apart.`,
-          { value, pages: urls }
+          { value, pages: urls.map(path).sort() },
+          urls
         );
       }
     }
@@ -4305,7 +4359,7 @@ function runChecks(input2) {
         { robots: input2.robots.body.slice(0, 400) }
       );
     }
-    const unlisted = UNLISTED_AI_TOKENS.filter((bot) => namesAgent(input2.robots.body, bot.token));
+    const unlisted = UNLISTED_AI_AGENTS.filter((bot) => namesAgent(input2.robots.body, bot.agent));
     if (unlisted.length) {
       add(
         "robots-unlisted-ai-token",
@@ -4314,10 +4368,10 @@ function runChecks(input2) {
         "ai-crawlers",
         `robots.txt has rules for ${unlisted.length} AI crawler name(s) the vendor does not list`,
         "These names are not on the vendor's current list of crawlers, so the rules do nothing for that vendor's crawlers today.",
-        { tokens: unlisted.map((bot) => `${bot.token} (${bot.vendor})`) }
+        { tokens: unlisted.map((bot) => `${bot.agent} (${bot.vendor})`) }
       );
     }
-    const blocked = AI_CRAWLERS.filter((bot) => !isAllowed(input2.robots.body, bot.token, "/"));
+    const blocked = AI_CRAWLERS.filter((bot) => !isAllowed(input2.robots.body, bot.agent, "/"));
     if (blocked.length) {
       add(
         "ai-crawlers-blocked",
@@ -4326,7 +4380,7 @@ function runChecks(input2) {
         "ai-crawlers",
         `robots.txt blocks ${blocked.length} AI crawler(s)`,
         "This may be deliberate. Listed so the choice is a conscious one: search and user-request crawlers affect whether AI assistants can cite the site; training crawlers do not.",
-        { blocked: blocked.map((bot) => `${bot.token} (${bot.vendor}, ${bot.purpose})`) }
+        { blocked: blocked.map((bot) => `${bot.agent} (${bot.vendor}, ${bot.purpose})`) }
       );
     }
   }
@@ -4460,8 +4514,121 @@ function runChecks(input2) {
 }
 
 // src/lib/collect.ts
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
+
+// src/lib/net.ts
+import { lookup as dnsLookup } from "node:dns";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
+import { isIP } from "node:net";
+import { createBrotliDecompress, createGunzip, createInflate } from "node:zlib";
+function isPrivateAddress(address) {
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address);
+  const ip = mapped?.[1] ?? address;
+  if (isIP(ip) === 4) {
+    const [a = 0, b = 0] = ip.split(".").map(Number);
+    return a === 0 || a === 10 || a === 127 || a === 100 && b >= 64 && b <= 127 || a === 169 && b === 254 || a === 172 && b >= 16 && b <= 31 || a === 192 && b === 168 || a >= 224;
+  }
+  const lower = ip.toLowerCase();
+  if (lower.startsWith("::ffff:")) return true;
+  return lower === "::" || lower === "::1" || /^f[cd]/.test(lower) || // unique local fc00::/7
+  /^fe[89ab]/.test(lower) || // link-local fe80::/10
+  lower.startsWith("ff");
+}
+var hostOf = (url) => url.hostname.replace(/^\[|\]$/g, "");
+function requestOnce(target, options) {
+  return new Promise((resolve2, reject) => {
+    let url;
+    try {
+      url = new URL(target);
+    } catch {
+      reject(new Error("not a valid address"));
+      return;
+    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+      reject(new Error(`unsupported protocol ${url.protocol}`));
+      return;
+    }
+    const host = hostOf(url);
+    const trusted = host.toLowerCase() === options.trustedHost.toLowerCase();
+    if (!trusted && isIP(host) && isPrivateAddress(host)) {
+      reject(new Error("blocked: private network address"));
+      return;
+    }
+    const guardedLookup = (hostname, lookupOptions, callback) => {
+      dnsLookup(hostname, { ...lookupOptions, all: true }, (error, addresses) => {
+        const list = addresses;
+        if (error || !list?.length) {
+          callback(error ?? new Error("no address found"), "", 0);
+          return;
+        }
+        if (!trusted && list.some((entry) => isPrivateAddress(entry.address))) {
+          callback(new Error("blocked: resolves to a private network address"), "", 0);
+          return;
+        }
+        if (lookupOptions.all) callback(null, list);
+        else callback(null, list[0]?.address ?? "", list[0]?.family ?? 4);
+      });
+    };
+    const send = url.protocol === "https:" ? httpsRequest : httpRequest;
+    const req = send(
+      url,
+      {
+        method: "GET",
+        lookup: guardedLookup,
+        headers: {
+          "user-agent": options.userAgent,
+          accept: "text/html,application/xhtml+xml,*/*",
+          "accept-encoding": "gzip, deflate, br"
+        }
+      },
+      (res) => {
+        const contentType = String(res.headers["content-type"] ?? "");
+        const done = (body) => resolve2({
+          status: res.statusCode ?? 0,
+          location: res.headers.location ?? null,
+          contentType,
+          xRobotsTag: res.headersDistinct["x-robots-tag"] ?? [],
+          body
+        });
+        const redirect = (res.statusCode ?? 0) >= 300 && (res.statusCode ?? 0) < 400;
+        if (redirect || !options.wantBody(contentType)) {
+          res.destroy();
+          done("");
+          return;
+        }
+        const encoding = String(res.headers["content-encoding"] ?? "").toLowerCase();
+        const decoder = encoding === "gzip" || encoding === "x-gzip" ? createGunzip() : encoding === "br" ? createBrotliDecompress() : encoding === "deflate" ? createInflate() : null;
+        const stream = decoder ? res.pipe(decoder) : res;
+        const chunks = [];
+        let size = 0;
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          done(Buffer.concat(chunks).subarray(0, options.maxBytes).toString("utf8"));
+        };
+        stream.on("data", (chunk) => {
+          chunks.push(chunk);
+          size += chunk.length;
+          if (size >= options.maxBytes) {
+            finish();
+            res.destroy();
+          }
+        });
+        stream.on("end", finish);
+        stream.on("error", (error) => finished ? void 0 : reject(error));
+        res.on("error", (error) => finished ? void 0 : reject(error));
+      }
+    );
+    req.setTimeout(options.timeoutMs, () => req.destroy(new Error("timed out")));
+    req.on("error", reject);
+    req.end();
+  });
+}
+
+// src/lib/collect.ts
 var USER_AGENT = "seo-site-agent/0.1";
 var MAX_BODY = 5e6;
 var MAX_HOPS = 10;
@@ -4472,94 +4639,99 @@ function failed(requested2, error, hops = []) {
     status: 0,
     finalUrl: requested2,
     contentType: "",
-    xRobotsTag: "",
+    xRobotsTag: [],
     body: "",
     error
   };
 }
 function liveSource(origin, delayMs = 150) {
   let last = 0;
+  const trustedHost = new URL(origin).hostname.replace(/^\[|\]$/g, "");
   return {
     origin,
     mode: "live",
-    async get(requested2) {
+    async get(requested2, guard) {
       const hops = [];
       let url = requested2;
       for (let i = 0; i <= MAX_HOPS; i++) {
+        const refusal = guard?.(url);
+        if (refusal) return failed(requested2, refusal, hops);
         const wait = last + delayMs - Date.now();
         if (wait > 0) await new Promise((done) => setTimeout(done, wait));
         last = Date.now();
-        let response;
         try {
-          response = await fetch(url, {
-            redirect: "manual",
-            headers: { "user-agent": USER_AGENT, accept: "text/html,application/xhtml+xml,*/*" },
-            signal: AbortSignal.timeout(2e4)
+          const response = await requestOnce(url, {
+            userAgent: USER_AGENT,
+            trustedHost,
+            maxBytes: MAX_BODY,
+            timeoutMs: 2e4,
+            wantBody: (contentType) => /html|xml|text\/plain/i.test(contentType)
           });
+          hops.push({ url, status: response.status });
+          if (response.status >= 300 && response.status < 400 && response.location) {
+            url = new URL(response.location, url).href;
+            continue;
+          }
+          return {
+            requested: requested2,
+            hops,
+            status: response.status,
+            finalUrl: url,
+            contentType: response.contentType,
+            xRobotsTag: response.xRobotsTag,
+            body: response.body
+          };
         } catch (error) {
           return failed(requested2, error.message, hops);
         }
-        hops.push({ url, status: response.status });
-        const location = response.headers.get("location");
-        if (response.status >= 300 && response.status < 400 && location) {
-          await response.body?.cancel();
-          url = new URL(location, url).href;
-          continue;
-        }
-        const contentType = response.headers.get("content-type") ?? "";
-        const readable = /html|xml|text\/plain/i.test(contentType);
-        const body = readable ? (await response.text()).slice(0, MAX_BODY) : "";
-        if (!readable) await response.body?.cancel();
-        return {
-          requested: requested2,
-          hops,
-          status: response.status,
-          finalUrl: url,
-          contentType,
-          xRobotsTag: response.headers.get("x-robots-tag") ?? "",
-          body
-        };
       }
       return failed(requested2, `more than ${MAX_HOPS} redirects`, hops);
     }
   };
 }
 function directorySource(dir, origin = "http://site.local") {
-  const root = resolve(dir);
+  const root = realpathSync(resolve(dir));
+  const read = (requested2) => {
+    const url = new URL(requested2);
+    if (url.origin !== origin) return failed(requested2, "external");
+    const path = decodeURIComponent(url.pathname);
+    const candidates = path.endsWith("/") ? [join(root, path, "index.html")] : [join(root, path), join(root, `${path}.html`), join(root, path, "index.html")];
+    let file = null;
+    let indexOfFolder = false;
+    for (const candidate of candidates) {
+      if (!existsSync(candidate) || !statSync(candidate).isFile()) continue;
+      const real = realpathSync(candidate);
+      if (!real.startsWith(root + sep)) continue;
+      file = real;
+      indexOfFolder = candidate === join(root, path, "index.html") && !path.endsWith("/");
+      break;
+    }
+    if (!file) {
+      return { ...failed(requested2, ""), hops: [{ url: requested2, status: 404 }], status: 404 };
+    }
+    const contentType = file.endsWith(".xml") ? "application/xml" : file.endsWith(".txt") ? "text/plain" : file.endsWith(".html") ? "text/html" : "application/octet-stream";
+    const readable = contentType !== "application/octet-stream";
+    return {
+      requested: requested2,
+      hops: [{ url: requested2, status: 200 }],
+      status: 200,
+      // /faq and /faq/ are the same file here, so both map to one address and are not
+      // reported as two pages. Which of them a real server redirects cannot be known.
+      finalUrl: indexOfFolder ? `${origin}${url.pathname}/` : requested2,
+      contentType,
+      xRobotsTag: [],
+      body: readable ? readFileSync(file, "utf8").slice(0, MAX_BODY) : ""
+    };
+  };
   return {
     origin,
     mode: "directory",
     get(requested2) {
-      const url = new URL(requested2);
-      if (url.origin !== origin) return Promise.resolve(failed(requested2, "external"));
-      const path = decodeURIComponent(url.pathname);
-      const candidates = path.endsWith("/") ? [join(root, path, "index.html")] : [join(root, path), join(root, `${path}.html`), join(root, path, "index.html")];
-      const file = candidates.find(
-        (candidate) => resolve(candidate).startsWith(root + sep) && existsSync(candidate) && statSync(candidate).isFile()
-      );
-      if (!file) {
-        return Promise.resolve({
-          requested: requested2,
-          hops: [{ url: requested2, status: 404 }],
-          status: 404,
-          finalUrl: requested2,
-          contentType: "",
-          xRobotsTag: "",
-          body: ""
-        });
+      try {
+        return Promise.resolve(read(requested2));
+      } catch (error) {
+        return Promise.resolve(failed(requested2, error.message));
       }
-      const contentType = file.endsWith(".xml") ? "application/xml" : file.endsWith(".txt") ? "text/plain" : file.endsWith(".html") ? "text/html" : "application/octet-stream";
-      const readable = contentType !== "application/octet-stream";
-      const finalUrl = file === join(root, path, "index.html") && !path.endsWith("/") ? `${origin}${url.pathname}/` : requested2;
-      return Promise.resolve({
-        requested: requested2,
-        hops: [{ url: requested2, status: 200 }],
-        status: 200,
-        finalUrl,
-        contentType,
-        xRobotsTag: "",
-        body: readable ? readFileSync(file, "utf8").slice(0, MAX_BODY) : ""
-      });
     }
   };
 }
@@ -4574,37 +4746,64 @@ async function collect(source2, options) {
   };
   const targets = /* @__PURE__ */ new Map();
   const pages = /* @__PURE__ */ new Map();
+  const robotsResult = await source2.get(`${origin}/robots.txt`);
+  const robotsFound = robotsResult.status === 200 && !/html/i.test(robotsResult.contentType);
+  const robotsBody = robotsFound ? robotsResult.body : "";
+  const robots = {
+    found: robotsFound,
+    body: robotsBody,
+    status: robotsResult.status,
+    isHtml: robotsResult.status === 200 && /html/i.test(robotsResult.contentType),
+    bytes: Buffer.byteLength(robotsBody)
+  };
+  const robotsUnknown = robotsResult.status === 0 || robotsResult.status === 429 || robotsResult.status >= 500;
+  if (options.respectRobots && robotsUnknown) {
+    return {
+      origin,
+      mode: source2.mode,
+      pages,
+      targets,
+      sitemap: { url: "", found: false, entries: [] },
+      robots,
+      probes: { missingPageStatus: null, httpToHttps: null, altHost: null },
+      truncated: false,
+      refused: `robots.txt could not be read (${robotsResult.error || robotsResult.status}), so the site's crawl rules are unknown.`
+    };
+  }
+  const permitted = robotsMatcher(robotsBody, USER_AGENT);
+  const guard = options.respectRobots ? (url) => {
+    if (!sameOrigin(url)) return null;
+    const { pathname, search } = new URL(url);
+    return permitted(pathname + search) ? null : "disallowed by robots.txt";
+  } : void 0;
   const get = async (url) => {
     const known = targets.get(url);
     if (known) return known;
-    const result = await source2.get(url);
+    const result = await source2.get(url, guard);
     targets.set(url, result);
     return result;
   };
-  const robotsResult = await source2.get(`${origin}/robots.txt`);
-  const robotsFound = robotsResult.status === 200 && !/html/i.test(robotsResult.contentType);
-  const robotsIsHtml = robotsResult.status === 200 && /html/i.test(robotsResult.contentType);
-  const robotsBody = robotsFound ? robotsResult.body : "";
-  const allowed = (url) => !options.respectRobots || isAllowed(robotsBody, USER_AGENT, new URL(url).pathname);
-  const declared = [...robotsBody.matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1] ?? "");
+  const declared = [...robotsBody.matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((match) => resolveUrl(match[1] ?? "", `${origin}/`)).filter((url) => url !== null);
   const sitemapUrls = declared.length ? declared : [`${origin}/sitemap.xml`];
   const entries = [];
   let sitemapFound = false;
   for (let i = 0; i < sitemapUrls.length && i < 10; i++) {
     const url = sitemapUrls[i] ?? "";
-    const result = await source2.get(url);
+    const result = await source2.get(url, guard);
     if (result.status !== 200 || !/<(urlset|sitemapindex)/i.test(result.body)) continue;
     sitemapFound = true;
     const parsed = parseSitemap(result.body);
     entries.push(...parsed.entries);
-    sitemapUrls.push(...parsed.children.filter((child) => !sitemapUrls.includes(child)));
+    for (const child of parsed.children) {
+      const resolved = resolveUrl(child, url);
+      if (resolved && !sitemapUrls.includes(resolved)) sitemapUrls.push(resolved);
+    }
   }
   const queue = [`${origin}/`, ...entries.map((e) => e.loc).filter(sameOrigin)];
   const queued = new Set(queue);
   let truncated = false;
   while (queue.length) {
     const url = queue.shift() ?? "";
-    if (!allowed(url)) continue;
     if (targets.size >= options.maxPages) {
       truncated = true;
       break;
@@ -4623,7 +4822,7 @@ async function collect(source2, options) {
   }
   for (const { facts } of pages.values()) {
     const canonical = facts?.canonical;
-    if (canonical && sameOrigin(canonical) && allowed(canonical) && !targets.has(canonical)) {
+    if (canonical && sameOrigin(canonical) && !targets.has(canonical)) {
       if (targets.size >= options.maxPages) truncated = true;
       else await get(canonical);
     }
@@ -4634,14 +4833,16 @@ async function collect(source2, options) {
     altHost: null
   };
   if (source2.mode === "live") {
-    probes.missingPageStatus = (await source2.get(`${origin}/seo-site-agent-missing-page-check`)).status;
+    const missing = await source2.get(`${origin}/seo-site-agent-missing-page-check`, guard);
+    probes.missingPageStatus = missing.error ? null : missing.status;
     const url = new URL(origin);
     if (url.protocol === "https:") {
-      probes.httpToHttps = (await source2.get(`http://${url.host}/`)).hops;
+      const http = await source2.get(`http://${url.host}/`, guard);
+      probes.httpToHttps = http.error || http.hops.length === 0 ? null : http.hops;
     }
     const altHost = url.hostname.startsWith("www.") ? url.hostname.slice(4) : `www.${url.hostname}`;
-    const alt = await source2.get(`${url.protocol}//${altHost}/`);
-    probes.altHost = alt.error ? null : [...alt.hops, { url: alt.finalUrl, status: alt.status }];
+    const alt = await source2.get(`${url.protocol}//${altHost}/`, guard);
+    probes.altHost = alt.error || alt.hops.length === 0 ? null : alt.hops;
   }
   return {
     origin,
@@ -4649,40 +4850,93 @@ async function collect(source2, options) {
     pages,
     targets,
     sitemap: { url: sitemapUrls[0] ?? "", found: sitemapFound, entries },
-    robots: {
-      found: robotsFound,
-      body: robotsBody,
-      status: robotsResult.status,
-      isHtml: robotsIsHtml,
-      bytes: Buffer.byteLength(robotsBody)
-    },
+    robots,
     probes,
-    truncated
+    truncated,
+    refused: null
   };
 }
+
+// src/lib/diff.ts
+var LIVE_ONLY_RULES = [
+  "canonical-redirects",
+  "sitemap-url-redirects",
+  "link-redirects",
+  "redirect-chain",
+  "redirect-temporary",
+  "soft-404",
+  "http-not-redirected",
+  "host-not-consolidated",
+  "robots-unreachable"
+];
 
 // src/audit-site.ts
 var USAGE = `Usage:
   audit-site.mjs --url https://example.com [--max-pages 200] [--out findings.json]
-  audit-site.mjs --dir path/to/built/html   [--max-pages 200] [--out findings.json]
+  audit-site.mjs --dir path/to/built/html [--origin https://example.com] [--max-pages 200] [--out findings.json]
+  --origin       with --dir: the address the site is (or will be) served at. Worked out from
+                 the sitemap or the home page's canonical tag when left out
   --competitor   someone else's site: obey robots.txt, slower, 50 pages at most`;
+var fail = (message) => {
+  console.error(message);
+  process.exit(2);
+};
 var { values } = parseArgs({
   options: {
     url: { type: "string" },
     dir: { type: "string" },
+    origin: { type: "string" },
     out: { type: "string" },
     "max-pages": { type: "string" },
     competitor: { type: "boolean", default: false }
   }
 });
-if (!values.url === !values.dir) {
-  console.error(USAGE);
-  process.exit(2);
+if (!values.url === !values.dir) fail(USAGE);
+var requested = values["max-pages"] === void 0 ? 200 : Number(values["max-pages"]);
+if (!Number.isInteger(requested) || requested < 1) {
+  fail(`--max-pages must be a whole number of 1 or more.
+
+${USAGE}`);
 }
-var requested = Number(values["max-pages"] ?? 200);
 var maxPages = values.competitor ? Math.min(requested, 50) : requested;
-var source = values.url ? liveSource(new URL(values.url).origin, values.competitor ? 1e3 : 150) : directorySource(values.dir ?? "");
+var originOf = (address) => {
+  try {
+    const url = new URL(address ?? "");
+    return url.protocol === "http:" || url.protocol === "https:" ? url.origin : null;
+  } catch {
+    return null;
+  }
+};
+function inferOrigin(dir) {
+  const read = (name) => {
+    const file = join2(dir, name);
+    return existsSync2(file) ? readFileSync2(file, "utf8") : "";
+  };
+  const declared = /^\s*sitemap:\s*(\S+)/im.exec(read("robots.txt"))?.[1];
+  const firstEntry = parseSitemap(read("sitemap.xml")).entries[0]?.loc;
+  const home = read("index.html");
+  const facts = home ? extractPage("http://site.local/", home) : null;
+  const canonical = /^https?:\/\//i.test(facts?.canonicalRaw ?? "") ? facts?.canonicalRaw : null;
+  return originOf(declared) ?? originOf(firstEntry) ?? originOf(canonical) ?? originOf(facts?.ogUrl);
+}
+var source;
+if (values.url) {
+  const origin = originOf(values.url) ?? fail(`--url must be a full http or https address.
+
+${USAGE}`);
+  source = liveSource(origin, values.competitor ? 1e3 : 150);
+} else {
+  const dir = values.dir ?? "";
+  if (!existsSync2(dir)) fail(`No folder at ${dir}.`);
+  const given = values.origin === void 0 ? null : originOf(values.origin);
+  if (values.origin !== void 0 && !given) fail(`--origin must be a full http or https address.`);
+  source = directorySource(dir, given ?? inferOrigin(dir) ?? "http://site.local");
+}
 var input = await collect(source, { maxPages, respectRobots: values.competitor });
+if (input.refused) {
+  console.error(`Not crawled: ${input.refused}`);
+  process.exit(1);
+}
 var notRun = [];
 if (input.mode === "directory") {
   notRun.push(
@@ -4693,11 +4947,13 @@ if (input.truncated)
   notRun.push(`Stopped at ${maxPages} addresses; the rest of the site was not checked.`);
 notRun.push("Performance, and anything that needs JavaScript to run: not part of this script.");
 var output = {
-  schema: 1,
+  schema: 2,
   tool: "seo-site-agent audit-site",
   origin: input.origin,
   mode: input.mode,
   pagesChecked: [...input.pages.keys()].sort(),
+  checked: [.../* @__PURE__ */ new Set([...input.targets.keys(), ...input.pages.keys()])].sort(),
+  rulesNotRun: input.mode === "directory" ? LIVE_ONLY_RULES : [],
   truncated: input.truncated,
   notRun,
   findings: runChecks(input)
@@ -4708,7 +4964,7 @@ if (values.out) {
   writeFileSync(values.out, json);
   const count = (severity) => output.findings.filter((f) => f.severity === severity).length;
   console.log(
-    `${output.pagesChecked.length} pages checked. Findings: ${count("high")} high, ${count("medium")} medium, ${count("low")} low, ${count("info")} info. Written to ${values.out}`
+    `${output.pagesChecked.length} pages checked at ${output.origin}. Findings: ${count("high")} high, ${count("medium")} medium, ${count("low")} low, ${count("info")} info. Written to ${values.out}`
   );
 } else {
   process.stdout.write(json);

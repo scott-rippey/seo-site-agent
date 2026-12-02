@@ -51,7 +51,7 @@ Update: `skills/seo/references/structured-data.md`, `src/lib/structured-data.ts`
 
 ## After the threads
 
-1. `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`.
+1. Run the whole gate in the Pipeline section of `.claude/CLAUDE.md`. Every step, not a subset.
 2. Run the built script against a real site and read the findings for anything that looks wrong.
-3. Raise the version in `.claude-plugin/plugin.json` and add a line to `CHANGELOG.md` saying what
-   changed in the knowledge base.
+3. Release it by following the Releasing section of `.claude/CLAUDE.md`, which names every file
+   whose version has to change. Say in `CHANGELOG.md` what changed in the knowledge base.

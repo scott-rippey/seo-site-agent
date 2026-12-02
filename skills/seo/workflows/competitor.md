@@ -10,6 +10,9 @@ user's. It is their site, not the user's, so be a polite visitor.
    node <skill folder>/scripts/audit-site.mjs --url https://competitor.example --competitor --out seo/cache/competitor-<name>-<date>.json
    ```
 
+   If it prints "Not crawled", their robots.txt could not be read, so their crawl rules are
+   unknown. Stop there and tell the user. Do not fetch their pages another way.
+
 2. Compare what can be compared from the outside:
    - which kinds of pages they have that the user does not (guides, comparison pages, location
      pages, tools)

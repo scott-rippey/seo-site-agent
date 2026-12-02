@@ -8,7 +8,9 @@ const dir = "skills/seo/references";
 const urls = new Set();
 for (const file of readdirSync(dir).filter((name) => name.endsWith(".md"))) {
   for (const match of readFileSync(join(dir, file), "utf8").matchAll(/https?:\/\/[^\s|)`]+/g)) {
-    urls.add(match[0].replace(/[.,]$/, ""));
+    // Placeholders such as https://example.com/<name> are examples, not sources.
+    const url = match[0].replace(/[.,]$/, "");
+    if (!/[<>]|example\.|\.example/.test(url)) urls.add(url);
   }
 }
 

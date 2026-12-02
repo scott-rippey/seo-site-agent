@@ -32,6 +32,13 @@ Ordered by severity. One entry per cause, not per page.
 - What to change: <the fix, specific to this codebase>
 - Source: <the rule in references/facts.md, with its address>
 
+## Questions for the owner
+
+<Every finding the script marks `info`. These are not faults. Each is a choice that may be
+deliberate: a page kept out of search, a blocked AI crawler, markup for a search feature that no
+longer exists. State what was found and ask whether it is intended. Never relabel an `info`
+finding as a low-severity fault.>
+
 ## Judgment
 
 <Grades from references/judgment.md, with "unknown" where it applies. Each with its reason.>

@@ -1,7 +1,8 @@
 import { hasPath, jsonLdItems, jsonLdNodes, normalizeText } from "./html.ts";
 import { FEATURE_RULES, RETIRED_FEATURES } from "./structured-data.ts";
-import { isAllowed, namesAgent } from "./robots.ts";
-import { AI_CRAWLERS, UNLISTED_AI_TOKENS } from "./ai-crawlers.ts";
+import { createHash } from "node:crypto";
+import { blocksSnippet, googleDirectives, isAllowed, isNoindex, namesAgent } from "./robots.ts";
+import { AI_CRAWLERS, UNLISTED_AI_AGENTS } from "./ai-crawlers.ts";
 import type { AuditInput, Batch, Finding, PageFacts, Severity } from "./types.ts";
 
 const HTML_LIMIT_BYTES = 2_000_000;
@@ -19,7 +20,20 @@ export function runChecks(input: AuditInput): Finding[] {
     title: string,
     detail: string,
     evidence: Finding["evidence"],
-  ) => findings.push({ rule, key: `${rule}:${subject}`, severity, batch, title, detail, evidence });
+    // Defaults to the page the finding is about. Pass the full list when more than one
+    // address had to be fetched to judge it, and [] for a site-wide finding.
+    inputs: string[] = typeof evidence.url === "string" ? [evidence.url] : [],
+  ) =>
+    findings.push({
+      rule,
+      key: `${rule}:${subject}`,
+      severity,
+      batch,
+      title,
+      detail,
+      evidence,
+      inputs,
+    });
 
   const pages = [...input.pages.values()].flatMap((p) => (p.facts ? [p.facts] : []));
   const pageUrls = new Set(pages.map((p) => p.url));
@@ -33,9 +47,14 @@ export function runChecks(input: AuditInput): Finding[] {
     const target = input.targets.get(url);
     return target && target.status !== 200 ? target : null;
   };
-  const robotsRules = (page: PageFacts) =>
-    `${page.robotsMeta ?? ""}, ${input.pages.get(page.url)?.fetch.xRobotsTag ?? ""}`.toLowerCase();
-  const noindex = (page: PageFacts) => /\b(noindex|none)\b/.test(robotsRules(page));
+  // Only directives addressed to Google or to every crawler count. A header line for another
+  // crawler, or a value such as max-image-preview:none, must not read as noindex.
+  const directives = (page: PageFacts) =>
+    googleDirectives(page.robotsMeta, input.pages.get(page.url)?.fetch.xRobotsTag ?? []);
+  const robotsRules = (page: PageFacts) => [...directives(page)].join(", ");
+  const noindex = (page: PageFacts) => isNoindex(directives(page));
+  // Built once: sitemaps can hold tens of thousands of entries.
+  const sitemapFinals = new Set(input.sitemap.entries.map((e) => finalOf(e.loc)));
 
   for (const page of pages) {
     const at = path(page.url);
@@ -128,13 +147,14 @@ export function runChecks(input: AuditInput): Finding[] {
         "sitemap-and-robots",
         `${at} is in the sitemap but marked noindex`,
         "The sitemap asks for this page to be indexed and the page itself says not to.",
-        { url: page.url, robots: page.robotsMeta ?? "" },
+        { url: page.url, robots: robotsRules(page) },
       );
     }
 
     if (noindex(page)) {
-      const pathname = new URL(page.url).pathname;
-      const blocked = input.robots.found && !isAllowed(input.robots.body, "Googlebot", pathname);
+      const { pathname, search } = new URL(page.url);
+      const blocked =
+        input.robots.found && !isAllowed(input.robots.body, "Googlebot", pathname + search);
       if (blocked) {
         add(
           "noindex-blocked-by-robots",
@@ -157,7 +177,7 @@ export function runChecks(input: AuditInput): Finding[] {
         );
       }
     }
-    if (/\bnosnippet\b|max-snippet\s*:\s*0/.test(robotsRules(page))) {
+    if (blocksSnippet(directives(page))) {
       add(
         "snippet-blocked",
         at,
@@ -456,7 +476,7 @@ export function runChecks(input: AuditInput): Finding[] {
   if (input.sitemap.found) {
     for (const page of pages) {
       const selfCanonical = !page.canonical || finalOf(page.canonical) === page.url;
-      const listed = [...sitemapUrls].some((loc) => finalOf(loc) === page.url);
+      const listed = sitemapFinals.has(page.url);
       if (!listed && selfCanonical && !noindex(page)) {
         add(
           "page-not-in-sitemap",
@@ -497,6 +517,7 @@ export function runChecks(input: AuditInput): Finding[] {
         `Links to ${path(link)} are broken`,
         "Pages on the site link to an address that does not load. A missing page is not a penalty, but the link leads visitors and crawlers nowhere.",
         { url: link, status: dead.status, linkedFrom: [...from].map(path) },
+        [link, ...from],
       );
     } else if (hop) {
       add(
@@ -507,6 +528,7 @@ export function runChecks(input: AuditInput): Finding[] {
         `Links to ${path(link)} go through a redirect`,
         "Internal links should point straight at the final address.",
         { url: link, redirectsTo: hop.finalUrl, linkedFrom: [...from].map(path) },
+        [link, ...from],
       );
     }
   }
@@ -548,18 +570,21 @@ export function runChecks(input: AuditInput): Finding[] {
       const value = page[field];
       // A page that defers to another address is expected to share its text.
       if (!value || (page.canonical && finalOf(page.canonical) !== page.url)) continue;
-      groups.set(value, [...(groups.get(value) ?? []), path(page.url)]);
+      groups.set(value, [...(groups.get(value) ?? []), page.url]);
     }
     for (const [value, urls] of groups) {
       if (urls.length > 1) {
+        // Keyed on the shared text, not on the list of pages, so the finding keeps its
+        // identity between audits when a page joins or leaves the group.
         add(
           rule,
-          urls.sort().join(","),
+          createHash("sha256").update(value).digest("hex").slice(0, 12),
           "medium",
           "titles-and-descriptions",
           `${urls.length} pages share the same ${label}`,
           `Each page needs its own ${label} so search results can tell them apart.`,
-          { value, pages: urls },
+          { value, pages: urls.map(path).sort() },
+          urls,
         );
       }
     }
@@ -579,7 +604,7 @@ export function runChecks(input: AuditInput): Finding[] {
         { robots: input.robots.body.slice(0, 400) },
       );
     }
-    const unlisted = UNLISTED_AI_TOKENS.filter((bot) => namesAgent(input.robots.body, bot.token));
+    const unlisted = UNLISTED_AI_AGENTS.filter((bot) => namesAgent(input.robots.body, bot.agent));
     if (unlisted.length) {
       add(
         "robots-unlisted-ai-token",
@@ -588,10 +613,10 @@ export function runChecks(input: AuditInput): Finding[] {
         "ai-crawlers",
         `robots.txt has rules for ${unlisted.length} AI crawler name(s) the vendor does not list`,
         "These names are not on the vendor's current list of crawlers, so the rules do nothing for that vendor's crawlers today.",
-        { tokens: unlisted.map((bot) => `${bot.token} (${bot.vendor})`) },
+        { tokens: unlisted.map((bot) => `${bot.agent} (${bot.vendor})`) },
       );
     }
-    const blocked = AI_CRAWLERS.filter((bot) => !isAllowed(input.robots.body, bot.token, "/"));
+    const blocked = AI_CRAWLERS.filter((bot) => !isAllowed(input.robots.body, bot.agent, "/"));
     if (blocked.length) {
       add(
         "ai-crawlers-blocked",
@@ -600,7 +625,7 @@ export function runChecks(input: AuditInput): Finding[] {
         "ai-crawlers",
         `robots.txt blocks ${blocked.length} AI crawler(s)`,
         "This may be deliberate. Listed so the choice is a conscious one: search and user-request crawlers affect whether AI assistants can cite the site; training crawlers do not.",
-        { blocked: blocked.map((bot) => `${bot.token} (${bot.vendor}, ${bot.purpose})`) },
+        { blocked: blocked.map((bot) => `${bot.agent} (${bot.vendor}, ${bot.purpose})`) },
       );
     }
   }

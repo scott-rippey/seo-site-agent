@@ -1,0 +1,42 @@
+# Optional. Checks the built site on every pull request and fails when the change adds a new
+# high-severity SEO problem. Copy to .github/workflows/seo-check.yml in your project and set
+# the two values marked "change this".
+#
+# It runs the same script the audit uses, on the built pages, so it needs no account and no
+# secrets. It does not check redirects or status codes, which only exist on a live site.
+name: SEO check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/checkout@v7
+        with:
+          repository: scott-rippey/seo-site-agent
+          path: .seo-site-agent
+      - name: Build and audit this change
+        run: |
+          npm ci
+          npm run build                      # change this: your build command
+          node .seo-site-agent/skills/seo/scripts/audit-site.mjs --dir dist --out "$RUNNER_TEMP/after.json"   # change this: your build folder
+      - name: Build and audit the base branch
+        run: |
+          git checkout --quiet "${{ github.event.pull_request.base.sha }}"
+          npm ci
+          npm run build                      # change this: your build command
+          node .seo-site-agent/skills/seo/scripts/audit-site.mjs --dir dist --out "$RUNNER_TEMP/before.json"  # change this: your build folder
+      - name: Fail on new high-severity findings
+        run: |
+          node .seo-site-agent/skills/seo/scripts/diff-findings.mjs "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --fail-on-new high

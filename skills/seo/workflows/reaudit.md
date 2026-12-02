@@ -13,12 +13,21 @@ changed.
    ```
 
    It returns `fixed`, `new`, `stillOpen` and `notRechecked`. Report "fixed" only for what the
-   script lists as fixed. `notRechecked` means the page was not reached this time, which is not
-   the same as fixed.
+   script lists as fixed. `notRechecked` means this run did not look: the page was not reached, the
+   crawl stopped early, or the check needs a live site and this run used a folder. That is not
+   the same as fixed. If the script says a findings file was written by an older version, run
+   the audit again and compare the two new files.
 3. If `seo/strategy.md` exists, go through its checklist and mark each line met, not met, or
    cannot tell, with the evidence.
-4. If there are newer exports in `seo/data/`, compare them with the earlier ones: which searches
-   and pages gained or lost clicks and impressions. Before putting a change down to the fixes,
+4. If there are newer exports in `seo/data/`, compare them with the earlier ones of the same
+   kind (queries with queries, pages with pages):
+
+   ```
+   node <skill folder>/scripts/search-data.mjs seo/data/<earlier>.csv seo/data/<later>.csv
+   ```
+
+   It lists each search or page with its clicks, impressions and position in both periods,
+   largest change first. The two exports must cover periods of the same length. Before putting a change down to the fixes,
    check Google's Search Status Dashboard for ranking updates in the same period, and say if one
    overlaps. Search data lags, and a change in the first weeks proves little.
 5. Write the report from `templates/audit-report.md`, with the comparison at the top.

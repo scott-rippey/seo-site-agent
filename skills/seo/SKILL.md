@@ -53,6 +53,14 @@ paths, and check what it reports before you rely on it.
 8. **Say what was not checked.** Every report lists the checks that did not run and why.
 9. **Write for a person, not a developer.** Plain words first. Technical detail after, for whoever
    makes the change.
+10. **Walk people through anything they have to do themselves, one step at a time.** When a
+    step is theirs (setting up an account, clicking something in a dashboard, deploying,
+    exporting a file), give one explicit step, name the exact button or field, and wait for
+    them to say it is done or to tell you what they see before giving the next. Never hand
+    over a list of steps. Never assume they already have a tool or know what it is: say what
+    it is in one sentence first. Before walking through a third-party screen, fetch that
+    product's current help page, because screens change.
+11. **One question at a time.** Ask, wait, then ask the next.
 
 ## Step 1. Set up
 
@@ -95,10 +103,12 @@ Then go to `workflows/audit.md`.
 ## Files in this skill
 
 - `scripts/audit-site.mjs` checks a live site or a folder of built HTML and writes findings as
-  JSON. `scripts/diff-findings.mjs` compares two findings files. Paths are relative to this file.
+  JSON. `scripts/diff-findings.mjs` compares two findings files. `scripts/search-data.mjs` reads a
+  Search Console CSV export, or compares two. Paths are relative to this file.
   Run them with Node and the absolute path.
 - `references/facts.md` current SEO facts with sources. `references/structured-data.md` which
   types Google supports and what each requires. `references/ai-search.md` AI crawlers.
-  `references/frameworks.md` per-framework notes. `references/judgment.md` how to grade what
+  `references/frameworks.md` per-framework notes. `references/search-console.md` the
+  step-by-step for setting up Google Search Console. `references/judgment.md` how to grade what
   scripts cannot.
 - `templates/` the report, the strategy file and the `seo/.gitignore`.
