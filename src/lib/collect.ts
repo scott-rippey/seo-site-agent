@@ -42,7 +42,7 @@ export function liveSource(origin: string, delayMs = 150): Source {
       let url = requested;
       for (let i = 0; i <= MAX_HOPS; i++) {
         const refusal = guard?.(url);
-        if (refusal) return failed(requested, refusal, hops);
+        if (refusal) return { ...failed(requested, refusal, hops), refused: true };
         const wait = last + delayMs - Date.now();
         if (wait > 0) await new Promise((done) => setTimeout(done, wait));
         last = Date.now();
@@ -137,7 +137,12 @@ export function directorySource(dir: string, origin = "http://site.local"): Sour
       try {
         return Promise.resolve(read(requested));
       } catch (error) {
-        return Promise.resolve(failed(requested, (error as Error).message));
+        // An address that cannot name a file is a missing file.
+        return Promise.resolve({
+          ...failed(requested, (error as Error).message),
+          hops: [{ url: requested, status: 404 }],
+          status: 404,
+        });
       }
     },
   };
@@ -196,11 +201,14 @@ export async function collect(source: Source, options: CollectOptions): Promise<
         return permitted(pathname + search) ? null : "disallowed by robots.txt";
       }
     : undefined;
+  // Addresses the audit declined to fetch are kept apart from `targets`: they were not
+  // checked, so they must not count toward the page cap or be judged by any rule.
+  const declined = new Map<string, FetchResult>();
   const get = async (url: string) => {
-    const known = targets.get(url);
+    const known = targets.get(url) ?? declined.get(url);
     if (known) return known;
     const result = await source.get(url, guard);
-    targets.set(url, result);
+    (result.refused ? declined : targets).set(url, result);
     return result;
   };
 

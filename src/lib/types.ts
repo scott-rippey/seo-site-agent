@@ -43,6 +43,8 @@ export interface FetchResult {
   xRobotsTag: string[];
   body: string;
   error?: string;
+  /** True when the audit chose not to make the request (robots.txt, for example). */
+  refused?: boolean;
 }
 
 export interface JsonLdBlock {
@@ -119,7 +121,7 @@ export interface AuditOutput {
   origin: string;
   mode: "live" | "directory";
   pagesChecked: string[];
-  /** Every address that was fetched, pages and non-pages alike. */
+  /** Every address that answered successfully (status 200), pages and non-pages alike. */
   checked: string[];
   /** Rules that could not run in this audit, so their absence proves nothing. */
   rulesNotRun: string[];

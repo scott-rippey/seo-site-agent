@@ -66,8 +66,8 @@ person gave for a rejection. A rejected batch is not raised again on the next au
 If the project is on GitHub and has a build command, offer to add a check that runs on every
 pull request and fails when a change adds a new high-severity problem. It is
 `templates/github-action.yml`. It is a file in their repository like any other change, so it
-needs their approval, and the two lines marked "change this" must be set to their build command
-and build folder. If they decline, record that in `seo/decisions.md` and do not offer again.
+needs their approval. Two values at the top of the file, `BUILD_COMMAND` and `BUILD_DIR`, must be
+set to their build command and the folder it writes to. Nothing else in it needs editing. If they decline, record that in `seo/decisions.md` and do not offer again.
 
 Then tell the person what was changed, what was verified, what still needs a deploy to confirm,
 and that running the skill again later will show what moved.

@@ -3832,7 +3832,7 @@ function runChecks(input2) {
   };
   const broken = (url) => {
     const target = input2.targets.get(url);
-    return target && target.status !== 200 ? target : null;
+    return target && target.status >= 400 ? target : null;
   };
   const directives = (page) => googleDirectives(page.robotsMeta, input2.pages.get(page.url)?.fetch.xRobotsTag ?? []);
   const robotsRules = (page) => [...directives(page)].join(", ");
@@ -4623,6 +4623,8 @@ function requestOnce(target, options) {
       }
     );
     req.setTimeout(options.timeoutMs, () => req.destroy(new Error("timed out")));
+    const deadline = setTimeout(() => req.destroy(new Error("timed out")), options.timeoutMs * 3);
+    req.on("close", () => clearTimeout(deadline));
     req.on("error", reject);
     req.end();
   });
@@ -4655,7 +4657,7 @@ function liveSource(origin, delayMs = 150) {
       let url = requested2;
       for (let i = 0; i <= MAX_HOPS; i++) {
         const refusal = guard?.(url);
-        if (refusal) return failed(requested2, refusal, hops);
+        if (refusal) return { ...failed(requested2, refusal, hops), refused: true };
         const wait = last + delayMs - Date.now();
         if (wait > 0) await new Promise((done) => setTimeout(done, wait));
         last = Date.now();
@@ -4730,7 +4732,11 @@ function directorySource(dir, origin = "http://site.local") {
       try {
         return Promise.resolve(read(requested2));
       } catch (error) {
-        return Promise.resolve(failed(requested2, error.message));
+        return Promise.resolve({
+          ...failed(requested2, error.message),
+          hops: [{ url: requested2, status: 404 }],
+          status: 404
+        });
       }
     }
   };
@@ -4776,11 +4782,12 @@ async function collect(source2, options) {
     const { pathname, search } = new URL(url);
     return permitted(pathname + search) ? null : "disallowed by robots.txt";
   } : void 0;
+  const declined = /* @__PURE__ */ new Map();
   const get = async (url) => {
-    const known = targets.get(url);
+    const known = targets.get(url) ?? declined.get(url);
     if (known) return known;
     const result = await source2.get(url, guard);
-    targets.set(url, result);
+    (result.refused ? declined : targets).set(url, result);
     return result;
   };
   const declared = [...robotsBody.matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((match) => resolveUrl(match[1] ?? "", `${origin}/`)).filter((url) => url !== null);
@@ -4952,7 +4959,14 @@ var output = {
   origin: input.origin,
   mode: input.mode,
   pagesChecked: [...input.pages.keys()].sort(),
-  checked: [.../* @__PURE__ */ new Set([...input.targets.keys(), ...input.pages.keys()])].sort(),
+  // Only addresses that answered with a page or file. One that timed out or errored was not
+  // looked at, so a finding about it cannot be called fixed.
+  checked: [
+    .../* @__PURE__ */ new Set([
+      ...[...input.targets].filter(([, result]) => result.status === 200).map(([url]) => url),
+      ...input.pages.keys()
+    ])
+  ].sort(),
   rulesNotRun: input.mode === "directory" ? LIVE_ONLY_RULES : [],
   truncated: input.truncated,
   notRun,

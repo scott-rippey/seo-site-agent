@@ -5,7 +5,16 @@
 - First version. One skill, `seo`, with a fixed flow: audit, interview, strategy, changes in
   approved batches, re-audit.
 - `audit-site` script: page checks and whole-site checks against a live site or a folder of built
-  HTML. `diff-findings` script: compares two audits. `search-data` script: reads
-  and compares Search Console CSV exports.
+  HTML. `diff-findings` script: compares two audits, and with `--fail-on-new`
+  exits with an error when the later one has new findings at or above a severity. `search-data`
+  script: reads and compares Search Console CSV exports.
+- Folder audits work out the site's real address from its sitemap or home page, or take it from
+  `--origin`.
+- A competitor crawl obeys robots.txt on every request and refuses to run when robots.txt cannot
+  be read.
+- Requests to private network addresses are refused for every host except the audited site.
+- `templates/github-action.yml`: an optional check a user can add to their own project that fails
+  a pull request when it introduces a new high-severity finding.
+- A step-by-step walk-through for setting up Google Search Console.
 - Knowledge base read from primary sources on 2026-12-02: `facts.md`, `structured-data.md`,
   `ai-search.md`.

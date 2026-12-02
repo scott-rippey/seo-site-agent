@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -281,7 +281,12 @@ test("a live audit will not be steered into the private network, and obeys robot
     const polite = await collect(liveSource(origin, 0), { maxPages: 50, respectRobots: true });
     // Neither the blocked page nor a redirect that leads into it is requested.
     assert.ok(!requests.includes("/blocked"));
-    assert.match(polite.targets.get(`${origin}/detour`)?.error ?? "", /robots\.txt/);
+    // Addresses the audit declined to fetch were not checked, so no rule may judge them.
+    assert.equal(polite.targets.has(`${origin}/detour`), false);
+    assert.equal(polite.targets.has(`${origin}/blocked`), false);
+    assert.ok(!runChecks(polite).some((f) => f.rule === "link-broken"));
+    // The same holds for the address the audit would not follow into the private network.
+    assert.ok(!runChecks(own).some((f) => f.rule === "link-broken"));
     assert.equal(internalHits, 0);
 
     robotsStatus = 503;
@@ -442,4 +447,21 @@ test("the built script: page cap is validated and a folder's real address is wor
   assert.ok(!rules.includes("page-not-in-sitemap"));
   assert.ok(!rules.includes("canonical-broken"));
   assert.ok(output.rulesNotRun.includes("canonical-redirects"));
+  // An address that did not answer with a page is not listed as checked.
+  writeFileSync(join(dir, "index.html"), page("Home", "https://shop.example/", "/nope"));
+  const second = JSON.parse(
+    execFileSync("node", [script, "--dir", dir], { encoding: "utf8" }),
+  ) as AuditOutput;
+  assert.ok(second.findings.some((f) => f.key === "link-broken:/nope"));
+  assert.ok(!second.checked.includes("https://shop.example/nope"));
+  assert.ok(second.checked.includes("https://shop.example/"));
+});
+
+test("the pull request check a user copies is pinned to the current release", () => {
+  const { version } = JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8")) as {
+    version: string;
+  };
+  const template = readFileSync("skills/seo/templates/github-action.yml", "utf8");
+  assert.ok(template.includes(`ref: v${version}\n`), `template must pin ref: v${version}`);
+  assert.equal(JSON.parse(readFileSync("package.json", "utf8")).version, version);
 });

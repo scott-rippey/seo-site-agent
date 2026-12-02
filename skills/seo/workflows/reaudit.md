@@ -15,8 +15,10 @@ changed.
    It returns `fixed`, `new`, `stillOpen` and `notRechecked`. Report "fixed" only for what the
    script lists as fixed. `notRechecked` means this run did not look: the page was not reached, the
    crawl stopped early, or the check needs a live site and this run used a folder. That is not
-   the same as fixed. If the script says a findings file was written by an older version, run
-   the audit again and compare the two new files.
+   the same as fixed. If the script says the earlier findings file was written by an older
+   version, it cannot be compared. Do not run the audit twice and compare the results, since
+   both would describe today's code. Use today's audit as the new starting point, and tell the
+   person this run has no before-and-after comparison.
 3. If `seo/strategy.md` exists, go through its checklist and mark each line met, not met, or
    cannot tell, with the evidence.
 4. If there are newer exports in `seo/data/`, compare them with the earlier ones of the same

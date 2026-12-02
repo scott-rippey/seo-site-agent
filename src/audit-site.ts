@@ -99,7 +99,14 @@ const output: AuditOutput = {
   origin: input.origin,
   mode: input.mode,
   pagesChecked: [...input.pages.keys()].sort(),
-  checked: [...new Set([...input.targets.keys(), ...input.pages.keys()])].sort(),
+  // Only addresses that answered with a page or file. One that timed out or errored was not
+  // looked at, so a finding about it cannot be called fixed.
+  checked: [
+    ...new Set([
+      ...[...input.targets].filter(([, result]) => result.status === 200).map(([url]) => url),
+      ...input.pages.keys(),
+    ]),
+  ].sort(),
   rulesNotRun: input.mode === "directory" ? LIVE_ONLY_RULES : [],
   truncated: input.truncated,
   notRun,

@@ -1,9 +1,10 @@
-# Optional. Checks the built site on every pull request and fails when the change adds a new
-# high-severity SEO problem. Copy to .github/workflows/seo-check.yml in your project and set
-# the two values marked "change this".
+# Optional. Fails a pull request when the change adds a new high-severity SEO problem.
+# Copy to .github/workflows/seo-check.yml in your project and set the two values below.
 #
-# It runs the same script the audit uses, on the built pages, so it needs no account and no
-# secrets. It does not check redirects or status codes, which only exist on a live site.
+# How it works: the pull request and the branch it targets are each built in their own job.
+# A third job, which runs none of the project's code, audits both sets of built pages and
+# compares them. It needs no account and no secrets. It checks built pages, so it does not see
+# redirects or status codes, which only exist on a live site.
 name: SEO check
 
 on:
@@ -12,31 +13,51 @@ on:
 permissions:
   contents: read
 
+env:
+  BUILD_COMMAND: npm run build # your build command
+  BUILD_DIR: dist # the folder your build writes to
+
 jobs:
-  seo:
+  build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - side: after
+            ref: ${{ github.event.pull_request.head.sha }}
+          - side: before
+            ref: ${{ github.event.pull_request.base.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          ref: ${{ matrix.ref }}
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - run: npm ci
+      - run: ${{ env.BUILD_COMMAND }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site-${{ matrix.side }}
+          path: ${{ env.BUILD_DIR }}
+
+  audit:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      # Only the audit tool is checked out here, at a fixed release. No code from the pull
+      # request runs in this job, so the pull request cannot alter the check that judges it.
       - uses: actions/checkout@v7
         with:
           repository: scott-rippey/seo-site-agent
-          path: .seo-site-agent
-      - name: Build and audit this change
-        run: |
-          npm ci
-          npm run build                      # change this: your build command
-          node .seo-site-agent/skills/seo/scripts/audit-site.mjs --dir dist --out "$RUNNER_TEMP/after.json"   # change this: your build folder
-      - name: Build and audit the base branch
-        run: |
-          git checkout --quiet "${{ github.event.pull_request.base.sha }}"
-          npm ci
-          npm run build                      # change this: your build command
-          node .seo-site-agent/skills/seo/scripts/audit-site.mjs --dir dist --out "$RUNNER_TEMP/before.json"  # change this: your build folder
-      - name: Fail on new high-severity findings
-        run: |
-          node .seo-site-agent/skills/seo/scripts/diff-findings.mjs "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --fail-on-new high
+          ref: v0.1.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/sites
+      - run: |
+          node skills/seo/scripts/audit-site.mjs --dir "$RUNNER_TEMP/sites/site-before" --out "$RUNNER_TEMP/before.json"
+          node skills/seo/scripts/audit-site.mjs --dir "$RUNNER_TEMP/sites/site-after" --out "$RUNNER_TEMP/after.json"
+          node skills/seo/scripts/diff-findings.mjs "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" --fail-on-new high

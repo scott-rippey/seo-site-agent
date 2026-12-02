@@ -111,4 +111,5 @@ Then go to `workflows/audit.md`.
   `references/frameworks.md` per-framework notes. `references/search-console.md` the
   step-by-step for setting up Google Search Console. `references/judgment.md` how to grade what
   scripts cannot.
-- `templates/` the report, the strategy file and the `seo/.gitignore`.
+- `templates/` the report, the strategy file, the `seo/.gitignore`, and `github-action.yml`, the
+  optional pull request check.

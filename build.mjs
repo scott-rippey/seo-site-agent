@@ -27,14 +27,16 @@ const result = await esbuild.build({
 });
 
 // The notice is built from what esbuild actually bundled, so it cannot drift from the code.
+// Keyed by the package's own folder, taken from the last node_modules segment of each input,
+// so a second copy nested inside another package is listed too.
 const packages = new Set();
 for (const input of Object.keys(result.metafile.inputs)) {
-  const match = /node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(input);
+  const match = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(input);
   if (match) packages.add(match[1]);
 }
 let notice = "The scripts in this folder bundle the following open-source packages.\n";
-for (const name of [...packages].sort()) {
-  const dir = join("node_modules", name);
+for (const dir of [...packages].sort()) {
+  const name = dir.slice(dir.lastIndexOf("node_modules/") + "node_modules/".length);
   const { version } = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
   const file = readdirSync(dir).find((entry) => /^licen[cs]e/i.test(entry));
   if (!file) throw new Error(`No licence file found for bundled package ${name}`);

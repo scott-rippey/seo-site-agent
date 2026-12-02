@@ -162,7 +162,11 @@ export function requestOnce(target: string, options: RequestOptions): Promise<Ra
         res.on("error", (error: Error) => (finished ? undefined : reject(error)));
       },
     );
+    // Two limits: the socket going quiet, and the request as a whole. Without the second, a
+    // server that sends a byte every few seconds could hold the audit open indefinitely.
     req.setTimeout(options.timeoutMs, () => req.destroy(new Error("timed out")));
+    const deadline = setTimeout(() => req.destroy(new Error("timed out")), options.timeoutMs * 3);
+    req.on("close", () => clearTimeout(deadline));
     req.on("error", reject);
     req.end();
   });

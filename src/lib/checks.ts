@@ -45,7 +45,9 @@ export function runChecks(input: AuditInput): Finding[] {
   };
   const broken = (url: string) => {
     const target = input.targets.get(url);
-    return target && target.status !== 200 ? target : null;
+    // Broken means the server answered with an error. No answer at all (a timeout, an address
+    // the audit declined to fetch) is unknown, and unknown is never reported as a fault.
+    return target && target.status >= 400 ? target : null;
   };
   // Only directives addressed to Google or to every crawler count. A header line for another
   // crawler, or a value such as max-image-preview:none, must not read as noindex.
