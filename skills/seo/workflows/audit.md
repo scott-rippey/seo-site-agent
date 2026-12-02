@@ -37,7 +37,8 @@ re-run with a higher `--max-pages`.
 ### Performance, when the site is live
 
 The audit script does not measure speed. If the site is live, measure the home page and one or
-two of the pages that matter most:
+two of the pages that matter most. Run this on the user's own site only, never on a competitor's:
+it opens the address in a real browser.
 
 ```
 node <skill folder>/scripts/performance.mjs --url https://example.com/ --out seo/cache/performance-home.json
@@ -50,6 +51,10 @@ thresholds in `references/facts.md`. The first run downloads Lighthouse, which t
 Say what this is when you report it: a lab test from this machine, not what real visitors
 experienced. Google ranks on real-visitor data. A lab result is good for spotting a problem and
 for comparing before and after a change. It is not a pass or fail from Google.
+
+If the result has `redirected: true`, the numbers are for `measuredUrl`, not the address you
+asked for. Check that it is the page you meant before reporting them. Each metric has `runsUsed`:
+if it is lower than `runs`, say so.
 
 If it prints "Performance not measured", put that in the report's "Not checked" section with the
 reason, and carry on. Never estimate these numbers.

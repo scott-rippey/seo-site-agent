@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { summarise } from "./lib/performance.ts";
+import { runFailure, summarise } from "./lib/performance.ts";
 import type { LighthouseResult } from "./lib/performance.ts";
 
 const USAGE = `Usage: performance.mjs --url https://example.com/page [--runs 3] [--desktop] [--out file.json]
@@ -40,11 +40,27 @@ if (
   process.exit(2);
 }
 
+// On Windows npx is a .cmd file, which Node only runs through the command shell. The shell
+// gives several characters a meaning of its own, so an address containing any of them is
+// refused there instead of being quoted and hoped for.
+const windows = process.platform === "win32";
+if (windows && /[&|<>^%"!\s]/.test(target.href)) {
+  console.error(
+    "Performance not measured: on Windows this address contains characters the command shell would misread. Test a simpler address for the same page.",
+  );
+  process.exit(1);
+}
+
+const notMeasured = (reason: string): never => {
+  console.error(`Performance not measured: ${reason}`);
+  process.exit(1);
+};
+
 const results: LighthouseResult[] = [];
 for (let i = 0; i < runs; i++) {
-  // Arguments are passed as a list, never through a shell, so the address cannot inject a command.
+  // Arguments are passed as a list. Off Windows no shell is involved at all.
   const run = spawnSync(
-    "npx",
+    windows ? "npx.cmd" : "npx",
     [
       "--yes",
       LIGHTHOUSE,
@@ -56,23 +72,26 @@ for (let i = 0; i < runs; i++) {
       "--chrome-flags=--headless=new",
       ...(values.desktop ? ["--preset=desktop"] : []),
     ],
-    { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 180_000 },
+    { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, timeout: 180_000, shell: windows },
   );
   if (run.error || run.status !== 0) {
     const reason = `${run.error?.message ?? ""}\n${run.stderr ?? ""}`;
-    console.error(
+    notMeasured(
       /chrome/i.test(reason) && /not found|no chrome|unable to find|ENOENT/i.test(reason)
-        ? "Performance not measured: Lighthouse needs Google Chrome installed on this machine."
-        : `Performance not measured: Lighthouse did not finish.\n${reason.trim().slice(0, 600)}`,
+        ? "Lighthouse needs Google Chrome installed on this machine."
+        : `Lighthouse did not finish.\n${reason.trim().slice(0, 600)}`,
     );
-    process.exit(1);
   }
+  let result: LighthouseResult;
   try {
-    results.push(JSON.parse(run.stdout) as LighthouseResult);
+    result = JSON.parse(run.stdout) as LighthouseResult;
   } catch {
-    console.error("Performance not measured: Lighthouse returned something that was not JSON.");
-    process.exit(1);
+    result = notMeasured("Lighthouse returned something that was not JSON.");
   }
+  // Lighthouse can exit normally and still report that the page never loaded or painted.
+  const failure = runFailure(result);
+  if (failure) notMeasured(`the page could not be measured (${failure}).`);
+  results.push(result);
 }
 
 const summary = summarise(target.href, values.desktop ? "desktop" : "mobile", results);

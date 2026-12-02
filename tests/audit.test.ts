@@ -11,7 +11,7 @@ import { collect, directorySource, liveSource } from "../src/lib/collect.ts";
 import { diffAudits } from "../src/lib/diff.ts";
 import { extractPage, parseSitemap } from "../src/lib/html.ts";
 import { isPrivateAddress } from "../src/lib/net.ts";
-import { summarise } from "../src/lib/performance.ts";
+import { runFailure, summarise } from "../src/lib/performance.ts";
 import {
   blocksSnippet,
   googleDirectives,
@@ -492,6 +492,33 @@ test("performance summary: median of the runs, rated against the published thres
   assert.equal(summary.metrics.cumulativeLayoutShift.rating, "needs improvement");
   assert.equal(summary.metrics.totalBlockingTimeMs.median, 300);
   assert.equal(summary.kind, "lab");
+  assert.equal(summary.metrics.largestContentfulPaintSeconds.runsUsed, 3);
+  assert.equal(summary.redirected, false);
+  // A run where the page failed is not a measurement.
+  assert.match(
+    runFailure({ runtimeError: { code: "NO_FCP", message: "The page did not paint" } }) ?? "",
+    /did not paint/,
+  );
+  assert.equal(runFailure(run(1, 0, 0)), null);
+  // The count says how many runs each number really came from.
+  const partial = summarise("https://a.test/", "mobile", [
+    run(2000, 0, 0),
+    { audits: { "cumulative-layout-shift": { numericValue: 0 } } },
+  ]);
+  assert.equal(partial.metrics.largestContentfulPaintSeconds.runsUsed, 1);
+  assert.equal(partial.metrics.cumulativeLayoutShift.runsUsed, 2);
+  // A redirect to another page is called out, with the page that was really measured.
+  const moved = summarise("https://a.test/", "mobile", [
+    { ...run(1000, 0, 0), finalDisplayedUrl: "https://a.test/login" },
+  ]);
+  assert.equal(moved.redirected, true);
+  assert.match(moved.note, /a\.test\/login/);
+  assert.equal(
+    summarise("https://a.test", "mobile", [
+      { ...run(1000, 0, 0), finalDisplayedUrl: "https://a.test/" },
+    ]).redirected,
+    false,
+  );
   // A run that measured nothing is reported as not measured, never as good.
   const empty = summarise("https://a.test/", "mobile", [{ audits: {} }]);
   assert.equal(empty.metrics.largestContentfulPaintSeconds.rating, "not measured");

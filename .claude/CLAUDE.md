@@ -71,6 +71,9 @@ copies only that folder.
    network addresses for any host except the site being audited. Folder audits resolve
    symlinks and never read outside the folder. A malformed address fails that one lookup, not
    the audit. Do not add a second way to fetch.
+   The one exception is `performance.mjs`, which hands an address to Lighthouse so that a real
+   browser loads it. It is for the user's own site only, never a competitor's, and the workflow
+   says so. Chrome then follows redirects and loads the page's files as any browser would.
 10. **Do not name a field `token`, `secret`, `key` or `password`** unless it holds one. Secret
     scanners flag the name.
 
@@ -122,6 +125,7 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 
 - The Search Console import is tested on made-up files only. It has not read a real export yet.
 - Real-visitor speed data. `performance.mjs` gives a lab measurement only.
+- `performance.mjs` on Windows. It has a Windows code path that has never been run on Windows.
 - The GitHub Action template has never run on GitHub. Its scripts and the comparison are tested
   locally.
 - Eval cases for `claude plugin eval`.

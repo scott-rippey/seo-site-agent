@@ -11,7 +11,8 @@ still open.
 ## Install and run, step by step
 
 You need [Claude Code](https://claude.com/claude-code) and Node.js 22.19 or newer. There is no
-account to create and nothing else to install.
+account to create. The optional speed test also needs Google Chrome, and downloads Google's
+Lighthouse the first time it runs.
 
 **1. Open Claude Code in your website's project folder.**
 
