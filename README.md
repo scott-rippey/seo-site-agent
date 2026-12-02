@@ -87,7 +87,17 @@ Then ask the agent to run an SEO audit on the project.
 
 ### Updating and removing
 
-In a terminal (not inside Claude Code):
+**Easiest: turn on automatic updates, once.** Claude Code keeps automatic updates off for plugins
+like this one until you switch them on.
+
+1. In Claude Code, type `/plugin`.
+2. Open the **Marketplaces** tab.
+3. Select `seo-site-agent`.
+4. Switch auto-update on.
+
+New versions then arrive on their own, shortly after you start a session.
+
+**Or update by hand**, in a terminal (not inside Claude Code):
 
 ```
 claude plugin marketplace update seo-site-agent

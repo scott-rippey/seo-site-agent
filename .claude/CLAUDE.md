@@ -166,3 +166,7 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 - From the coverage research, still to do: robots.txt blocking the CSS and JavaScript pages need,
   redirects to the home page for removed pages, sitemap size limits, title rewrite triggers,
   site name data, lazy-loading pitfalls, and the paginated-series exception for duplicate titles.
+- Unproven: whether `claude plugin update` alone finds a new version, or needs
+  `claude plugin marketplace update` first. Claude Code's docs do not say. Test at the next
+  release by running `update` alone on a machine still on the old version, then make the README
+  list only what is needed.
