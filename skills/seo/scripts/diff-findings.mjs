@@ -22,14 +22,11 @@ function diffAudits(before, after) {
   const checked = new Set(after.checked);
   const skipped = new Set(after.rulesNotRun);
   const referenced = after.referenced ? new Set(after.referenced) : null;
-  const sitemapRead = !after.findings.some((f) => f.rule === "sitemap-missing");
+  const read2 = after.read ? new Set(after.read) : null;
   const inputsRechecked = (finding) => {
     const [target, ...sources] = finding.inputs;
-    if (referenced && finding.rule.startsWith("sitemap-url-") && target !== void 0 && sources.length === 0) {
-      return checked.has(target) || sitemapRead && !referenced.has(target);
-    }
-    if (referenced && REFERENCE_RULES.has(finding.rule) && target !== void 0 && sources.length > 0 && !referenced.has(target)) {
-      return sources.every((url) => checked.has(url));
+    if (referenced && read2 && REFERENCE_RULES.has(finding.rule) && target !== void 0 && sources.length > 0 && !referenced.has(target)) {
+      return sources.every((url) => read2.has(url));
     }
     return finding.inputs.every((url) => checked.has(url));
   };

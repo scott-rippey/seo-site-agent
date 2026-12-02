@@ -17,7 +17,8 @@ From the notes of the first full run on a real site:
 - Fixed: a link or sitemap entry that went through a redirect was never reported as fixed. Once
   the site stopped pointing at the old address the audit no longer requested it, so the
   comparison called it "not rechecked". The findings file now records every address the site
-  points at, and the comparison uses it.
+  points at and every page it actually read, and the comparison uses both. A sitemap finding
+  from a file written by an earlier version still shows as not rechecked the first time.
 - The Search Console reader is now proven on a real export. When an export mixes hosts (a
   Domain property covers every subdomain) it gives totals for each host.
 - The interview asks about place in a way a service business will not wave away, asks how the

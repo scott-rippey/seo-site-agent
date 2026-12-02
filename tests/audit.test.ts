@@ -372,36 +372,33 @@ test("comparison: fixed only when the later audit actually looked", () => {
   // A link that went through a redirect is fixed by pointing the pages at the final address.
   // After that the audit never requests the old address, so it is not in `checked`.
   const redirect = audit(["/a", "/b"], [finding("link-redirects", ["/old", "/a", "/b"])]);
-  const keys = (later: AuditOutput) => ({
+  const counts = (later: AuditOutput) => ({
     fixed: diffAudits(redirect, later).fixed.length,
     notRechecked: diffAudits(redirect, later).notRechecked.length,
   });
+  const both = ["/a", "/b"];
   // Both linking pages were read and neither points at /old any more.
-  assert.deepEqual(keys(audit(["/a", "/b"], [], { referenced: ["/new"] })), {
+  assert.deepEqual(counts(audit(both, [], { referenced: ["/new"], read: both })), {
     fixed: 1,
     notRechecked: 0,
   });
-  // Trap: one linking page was not read, so it may still carry the link.
-  assert.deepEqual(keys(audit(["/a"], [], { referenced: ["/new"] })), {
+  // Trap: /b was requested and failed to load. Its links were not read, so it may still
+  // carry the link.
+  assert.deepEqual(counts(audit(both, [], { referenced: ["/new"], read: ["/a"] })), {
     fixed: 0,
     notRechecked: 1,
   });
   // Trap: the site still points at /old and the audit got no answer from it.
-  assert.deepEqual(keys(audit(["/a", "/b"], [], { referenced: ["/old"] })), {
+  assert.deepEqual(counts(audit(both, [], { referenced: ["/old"], read: both })), {
     fixed: 0,
     notRechecked: 1,
   });
-  // Trap: a findings file from before `referenced` existed proves nothing either way.
-  assert.deepEqual(keys(audit(["/a", "/b"], [])), { fixed: 0, notRechecked: 1 });
-
-  // An older file's sitemap finding lists only the address. It is fixed when the sitemap was
-  // read again and no longer lists it.
+  // Trap: a findings file from before these lists existed proves nothing either way.
+  assert.deepEqual(counts(audit(both, [])), { fixed: 0, notRechecked: 1 });
+  // Trap: an older sitemap finding names no sitemap file, so nothing shows which one to reread.
   const oldSitemap = audit(["/a"], [finding("sitemap-url-redirects", ["/old"])]);
-  assert.equal(diffAudits(oldSitemap, audit(["/a"], [], { referenced: ["/a"] })).fixed.length, 1);
-  // Trap: the later audit found no sitemap at all, so it read nothing.
   assert.equal(
-    diffAudits(oldSitemap, audit(["/a"], [finding("sitemap-missing", [])], { referenced: ["/a"] }))
-      .fixed.length,
+    diffAudits(oldSitemap, audit(["/a"], [], { referenced: ["/a"], read: ["/a"] })).fixed.length,
     0,
   );
 

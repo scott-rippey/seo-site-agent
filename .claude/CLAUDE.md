@@ -72,8 +72,8 @@ copies only that folder.
    them. A rule that needs a live server goes in `LIVE_ONLY_RULES` in `src/lib/diff.ts`.
    A finding about an address that other places point at (a link, a sitemap entry) lists the
    address first and then each place that pointed at it, and its rule goes in
-   `REFERENCE_RULES`. It is fixed when those places were read again and the audit's
-   `referenced` list no longer holds the address.
+   `REFERENCE_RULES`. It is fixed when each of those places is in the later audit's `read` list
+   (parsed, not merely requested) and its `referenced` list no longer holds the address.
 6. **Skill files use only the open-standard frontmatter fields** (name, description, license,
    compatibility, metadata, allowed-tools), and refer to scripts by path relative to `SKILL.md`.
 7. **No em dashes** in anything a user reads: README, skill files, templates, script output.

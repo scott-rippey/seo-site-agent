@@ -4980,6 +4980,12 @@ var output = {
       ...input.sitemap.files
     ])
   ].sort(),
+  read: [
+    .../* @__PURE__ */ new Set([
+      ...[...input.pages].filter(([, page]) => page.facts !== null).map(([url]) => url),
+      ...input.sitemap.files
+    ])
+  ].sort(),
   referenced: [
     .../* @__PURE__ */ new Set([
       ...input.sitemap.entries.map((entry) => entry.loc),

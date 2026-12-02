@@ -46,29 +46,24 @@ export function diffAudits(before: AuditOutput, after: AuditOutput): AuditDiff {
   const checked = new Set(after.checked);
   const skipped = new Set(after.rulesNotRun);
   // A finding that has gone counts as fixed only when the later audit ran its rule and
-  // fetched every address the finding was judged from.
+  // fetched every address the finding was judged from. The one exception is a REFERENCE_RULES
+  // finding whose address the site no longer points at: there the places that used to point at
+  // it must each have been read and parsed again, which is what `read` records. A page that
+  // was requested and failed has no links to show, so it proves nothing. Files written before
+  // 0.1.6 carry neither list and get no exception.
   const referenced = after.referenced ? new Set(after.referenced) : null;
-  // Files written before 0.1.7 recorded a sitemap finding with the listed address alone. The
-  // sitemap was read again unless the later audit says it found none.
-  const sitemapRead = !after.findings.some((f) => f.rule === "sitemap-missing");
+  const read = after.read ? new Set(after.read) : null;
   const inputsRechecked = (finding: Finding) => {
     const [target, ...sources] = finding.inputs;
     if (
       referenced &&
-      finding.rule.startsWith("sitemap-url-") &&
-      target !== undefined &&
-      sources.length === 0
-    ) {
-      return checked.has(target) || (sitemapRead && !referenced.has(target));
-    }
-    if (
-      referenced &&
+      read &&
       REFERENCE_RULES.has(finding.rule) &&
       target !== undefined &&
       sources.length > 0 &&
       !referenced.has(target)
     ) {
-      return sources.every((url) => checked.has(url));
+      return sources.every((url) => read.has(url));
     }
     return finding.inputs.every((url) => checked.has(url));
   };

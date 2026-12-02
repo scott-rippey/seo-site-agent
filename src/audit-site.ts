@@ -120,6 +120,12 @@ const output: AuditOutput = {
       ...input.sitemap.files,
     ]),
   ].sort(),
+  read: [
+    ...new Set([
+      ...[...input.pages].filter(([, page]) => page.facts !== null).map(([url]) => url),
+      ...input.sitemap.files,
+    ]),
+  ].sort(),
   referenced: [
     ...new Set([
       ...input.sitemap.entries.map((entry) => entry.loc),

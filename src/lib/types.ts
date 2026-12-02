@@ -127,9 +127,15 @@ export interface AuditOutput {
   /**
    * Every address the site itself points at: links between its pages, canonical tags, sitemap
    * entries. An address that is no longer here is one the site has stopped pointing at.
-   * Absent in files written before 0.1.7.
+   * Absent in files written before 0.1.6.
    */
   referenced?: string[];
+  /**
+   * Addresses whose content was parsed: pages that loaded as HTML, and sitemap files. Narrower
+   * than `checked`, which also holds pages that were requested and failed.
+   * Absent in files written before 0.1.6.
+   */
+  read?: string[];
   /** Rules that could not run in this audit, so their absence proves nothing. */
   rulesNotRun: string[];
   truncated: boolean;
