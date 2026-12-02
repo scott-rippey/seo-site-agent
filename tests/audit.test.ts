@@ -526,6 +526,20 @@ test("performance summary: median of the runs, rated against the published thres
     ]).redirected,
     true,
   );
+  // /page and /page/, and http and https, are not assumed to be the same page.
+  assert.equal(
+    summarise("https://a.test/p", "mobile", [
+      { ...run(1, 0, 0), finalDisplayedUrl: "https://a.test/p/" },
+    ]).redirected,
+    true,
+  );
+  assert.deepEqual(
+    mixedDestinations("https://a.test/p", [
+      { ...run(1, 0, 0), finalDisplayedUrl: "http://a.test/p" },
+      { ...run(1, 0, 0), finalDisplayedUrl: "https://a.test/p" },
+    ]),
+    ["http://a.test/p", "https://a.test/p"],
+  );
   // Runs that ended on different pages are never combined.
   assert.deepEqual(
     mixedDestinations("https://a.test/", [

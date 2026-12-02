@@ -59,12 +59,13 @@ export function runFailure(result: LighthouseResult): string | null {
   return result.audits ? null : "no audits in the result";
 }
 
+// Exact comparison: scheme, host, path and query. /page and /page/ can be different pages,
+// and so can http and https, so nothing is treated as equivalent beyond what URL parsing
+// itself normalises (an empty path becomes "/").
 const samePage = (a: string, b: string) => {
   try {
     const [x, y] = [new URL(a), new URL(b)];
-    const path = (url: URL) => url.pathname.replace(/\/$/, "");
-    // The query string selects the page on many sites, so it is part of "the same page".
-    return x.host === y.host && path(x) === path(y) && x.search === y.search;
+    return x.origin === y.origin && x.pathname === y.pathname && x.search === y.search;
   } catch {
     return false;
   }

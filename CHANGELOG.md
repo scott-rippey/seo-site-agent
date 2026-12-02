@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.2 (2026-12-02)
+## 0.1.3 (2026-12-02)
+
+Version 0.1.2 was never tagged or released. Its changes are part of this one.
 
 - `performance` script: a lab speed test of a live page with Lighthouse, three runs, median
   reported and rated against the Core Web Vitals thresholds. Clearly labelled as lab data.

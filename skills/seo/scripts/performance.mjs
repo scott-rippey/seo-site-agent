@@ -22,8 +22,7 @@ function runFailure(result) {
 var samePage = (a, b) => {
   try {
     const [x, y] = [new URL(a), new URL(b)];
-    const path = (url) => url.pathname.replace(/\/$/, "");
-    return x.host === y.host && path(x) === path(y) && x.search === y.search;
+    return x.origin === y.origin && x.pathname === y.pathname && x.search === y.search;
   } catch {
     return false;
   }
