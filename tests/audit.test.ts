@@ -11,7 +11,7 @@ import { collect, directorySource, liveSource } from "../src/lib/collect.ts";
 import { diffAudits } from "../src/lib/diff.ts";
 import { extractPage, parseSitemap } from "../src/lib/html.ts";
 import { isPrivateAddress } from "../src/lib/net.ts";
-import { runFailure, summarise } from "../src/lib/performance.ts";
+import { mixedDestinations, runFailure, summarise } from "../src/lib/performance.ts";
 import {
   blocksSnippet,
   googleDirectives,
@@ -518,6 +518,28 @@ test("performance summary: median of the runs, rated against the published thres
       { ...run(1000, 0, 0), finalDisplayedUrl: "https://a.test/" },
     ]).redirected,
     false,
+  );
+  // A different query string is a different page.
+  assert.equal(
+    summarise("https://a.test/p?id=1", "mobile", [
+      { ...run(1, 0, 0), finalDisplayedUrl: "https://a.test/p?id=2" },
+    ]).redirected,
+    true,
+  );
+  // Runs that ended on different pages are never combined.
+  assert.deepEqual(
+    mixedDestinations("https://a.test/", [
+      run(1, 0, 0),
+      { ...run(1, 0, 0), finalDisplayedUrl: "https://a.test/login" },
+    ]),
+    ["https://a.test/", "https://a.test/login"],
+  );
+  assert.equal(
+    mixedDestinations("https://a.test/", [
+      run(1, 0, 0),
+      { ...run(1, 0, 0), finalDisplayedUrl: "https://a.test" },
+    ]),
+    null,
   );
   // A run that measured nothing is reported as not measured, never as good.
   const empty = summarise("https://a.test/", "mobile", [{ audits: {} }]);

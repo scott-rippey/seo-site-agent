@@ -63,13 +63,27 @@ const samePage = (a: string, b: string) => {
   try {
     const [x, y] = [new URL(a), new URL(b)];
     const path = (url: URL) => url.pathname.replace(/\/$/, "");
-    return x.host === y.host && path(x) === path(y);
+    // The query string selects the page on many sites, so it is part of "the same page".
+    return x.host === y.host && path(x) === path(y) && x.search === y.search;
   } catch {
     return false;
   }
 };
 
-/** Expects only runs for which runFailure() returned null. */
+const landedOn = (result: LighthouseResult, fallback: string) =>
+  result.finalDisplayedUrl ?? result.finalUrl ?? fallback;
+
+/**
+ * The pages the runs ended on, when they did not all end on the same one. Runs that measured
+ * different pages cannot be combined into one median.
+ */
+export function mixedDestinations(url: string, results: LighthouseResult[]): string[] | null {
+  const pages = results.map((result) => landedOn(result, url));
+  const first = pages[0] ?? url;
+  return pages.every((page) => samePage(page, first)) ? null : [...new Set(pages)];
+}
+
+/** Expects only runs for which runFailure() returned null and mixedDestinations() is null. */
 export function summarise(
   url: string,
   device: "mobile" | "desktop",
@@ -87,7 +101,7 @@ export function summarise(
   const clsRaw = median(clsValues);
   const cls = clsRaw === null ? null : Math.round(clsRaw * 1000) / 1000;
   const tbt = median(tbtValues);
-  const measuredUrl = results[0]?.finalDisplayedUrl ?? results[0]?.finalUrl ?? url;
+  const measuredUrl = results[0] ? landedOn(results[0], url) : url;
   const redirected = !samePage(url, measuredUrl);
   return {
     url,

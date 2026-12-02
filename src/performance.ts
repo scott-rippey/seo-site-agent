@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import { runFailure, summarise } from "./lib/performance.ts";
+import { mixedDestinations, runFailure, summarise } from "./lib/performance.ts";
 import type { LighthouseResult } from "./lib/performance.ts";
 
 const USAGE = `Usage: performance.mjs --url https://example.com/page [--runs 3] [--desktop] [--out file.json]
@@ -92,6 +92,13 @@ for (let i = 0; i < runs; i++) {
   const failure = runFailure(result);
   if (failure) notMeasured(`the page could not be measured (${failure}).`);
   results.push(result);
+}
+
+const mixed = mixedDestinations(target.href, results);
+if (mixed) {
+  notMeasured(
+    `the runs ended on different pages (${mixed.join(", ")}), so they cannot be combined. The address may lead to a login or consent page some of the time.`,
+  );
 }
 
 const summary = summarise(target.href, values.desktop ? "desktop" : "mobile", results);

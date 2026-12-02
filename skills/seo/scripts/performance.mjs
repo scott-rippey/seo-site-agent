@@ -23,11 +23,17 @@ var samePage = (a, b) => {
   try {
     const [x, y] = [new URL(a), new URL(b)];
     const path = (url) => url.pathname.replace(/\/$/, "");
-    return x.host === y.host && path(x) === path(y);
+    return x.host === y.host && path(x) === path(y) && x.search === y.search;
   } catch {
     return false;
   }
 };
+var landedOn = (result, fallback) => result.finalDisplayedUrl ?? result.finalUrl ?? fallback;
+function mixedDestinations(url, results2) {
+  const pages = results2.map((result) => landedOn(result, url));
+  const first = pages[0] ?? url;
+  return pages.every((page) => samePage(page, first)) ? null : [...new Set(pages)];
+}
 function summarise(url, device, results2) {
   const values2 = (audit) => results2.map((result) => result.audits?.[audit]?.numericValue).filter((value) => typeof value === "number" && Number.isFinite(value));
   const lcpValues = values2("largest-contentful-paint");
@@ -38,7 +44,7 @@ function summarise(url, device, results2) {
   const clsRaw = median(clsValues);
   const cls = clsRaw === null ? null : Math.round(clsRaw * 1e3) / 1e3;
   const tbt = median(tbtValues);
-  const measuredUrl = results2[0]?.finalDisplayedUrl ?? results2[0]?.finalUrl ?? url;
+  const measuredUrl = results2[0] ? landedOn(results2[0], url) : url;
   const redirected = !samePage(url, measuredUrl);
   return {
     url,
@@ -139,6 +145,12 @@ ${reason.trim().slice(0, 600)}`
   const failure = runFailure(result);
   if (failure) notMeasured(`the page could not be measured (${failure}).`);
   results.push(result);
+}
+var mixed = mixedDestinations(target.href, results);
+if (mixed) {
+  notMeasured(
+    `the runs ended on different pages (${mixed.join(", ")}), so they cannot be combined. The address may lead to a login or consent page some of the time.`
+  );
 }
 var summary = summarise(target.href, values.desktop ? "desktop" : "mobile", results);
 var json = `${JSON.stringify(summary, null, 2)}

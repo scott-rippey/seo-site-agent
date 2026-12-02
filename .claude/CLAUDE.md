@@ -100,6 +100,10 @@ files and opens an issue when one has moved or gone. That issue means: run
 
 ## Releasing
 
+A version is released when its tag is pushed. Commits made before the tag exists are part of that
+version, so they do not need a further bump. Once a version is tagged, any change to what users
+receive needs a new version.
+
 1. Gate passes.
 2. Raise `version` in `.claude-plugin/plugin.json` and `package.json`. Users only get an update
    when the version changes.
