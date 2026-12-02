@@ -119,8 +119,16 @@ https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-lin
 
 **Store.** Each product page needs its own description, with price and availability on the page.
 Category pages need a purpose and some text of their own. Filters that create many near-identical
-addresses are the usual hidden problem: Google's advice is to keep them out of crawling, for
-example with robots.txt, when they do not need to be indexed.
+addresses are the usual hidden problem. Two different tools apply, and they must not be mixed up:
+
+- To stop Google spending its time crawling filter addresses, Google's advice is to disallow them
+  in robots.txt. That controls crawling. It does not remove anything from search results.
+- To get filter addresses that are already in search results taken out, they need a `noindex` or
+  a canonical tag pointing at the main page, and Google has to be able to crawl them to see it.
+  Blocking them in robots.txt at the same time stops that from ever happening. Leave them
+  crawlable until they have dropped out, and only then consider blocking.
+
+Check which situation the store is in before recommending either.
 Source: https://developers.google.com/crawling/docs/faceted-navigation
 
 **Local business.** Google says local results are "mainly based on relevance, distance, and
