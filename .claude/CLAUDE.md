@@ -70,6 +70,10 @@ copies only that folder.
    **Every finding lists its `inputs`**: each address that had to be fetched to judge it. The
    comparison calls a finding fixed only when the later audit ran its rule and fetched all of
    them. A rule that needs a live server goes in `LIVE_ONLY_RULES` in `src/lib/diff.ts`.
+   A finding about an address that other places point at (a link, a sitemap entry) lists the
+   address first and then each place that pointed at it, and its rule goes in
+   `REFERENCE_RULES`. It is fixed when those places were read again and the audit's
+   `referenced` list no longer holds the address.
 6. **Skill files use only the open-standard frontmatter fields** (name, description, license,
    compatibility, metadata, allowed-tools), and refer to scripts by path relative to `SKILL.md`.
 7. **No em dashes** in anything a user reads: README, skill files, templates, script output.
@@ -150,6 +154,8 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 
 ## Not built yet
 
+- The interview, Search Console and Business Profile changes that came from the first live run
+  (0.1.6) are written but have not been through a second live run.
 - `workflows/new-page.md` has been run only against a test project, not through a real owner's
   page from start to publish.
 - Real-visitor speed data. `performance.mjs` gives a lab measurement only.

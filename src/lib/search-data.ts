@@ -75,6 +75,32 @@ export function readSearchTable(csv: string): SearchTable | null {
   };
 }
 
+export interface HostTotals {
+  host: string;
+  rows: number;
+  clicks: number;
+  impressions: number;
+}
+
+/**
+ * Totals per host, for a table whose rows are page addresses. A Domain property covers every
+ * subdomain, so one export can hold several sites and a single total would describe none of
+ * them. Empty unless the rows are addresses on more than one host.
+ */
+export function totalsByHost(table: SearchTable): HostTotals[] {
+  const hosts = new Map<string, HostTotals>();
+  for (const row of table.rows) {
+    if (!URL.canParse(row.key)) return [];
+    const host = new URL(row.key).host;
+    const sum = hosts.get(host) ?? { host, rows: 0, clicks: 0, impressions: 0 };
+    sum.rows++;
+    sum.clicks += row.clicks;
+    sum.impressions += row.impressions;
+    hosts.set(host, sum);
+  }
+  return hosts.size > 1 ? [...hosts.values()].sort((a, b) => b.impressions - a.impressions) : [];
+}
+
 export interface SearchChange {
   key: string;
   clicksBefore: number;

@@ -104,9 +104,17 @@ Do not put the draft in the project yet. Save it beside the brief as
 `seo/briefs/<page-slug>-draft.md`.
 
 Message: the draft is ready and where it is, how many `[NEEDED]` markers it has, and the first
-one as a question. Clear the markers one at a time.
+one as a question. Clear the markers one at a time. A marker is cleared by the owner's answer, or
+by cutting the passage that needed it. Never by filling it in yourself.
+
+When no marker is left, grade the draft against the seven answer-readiness questions in
+`references/ai-search.md` and make what improvements the brief allows, in the draft. All
+wording changes happen here, before approval. Note in the brief what you could not improve.
 
 ## 7. Approval, then add it
+
+Do not ask while the draft holds a `[NEEDED]` marker. Search the draft file for `[NEEDED` and
+go back to part 6 if there is one.
 
 Adding the page is a batch like any other in `workflows/changes.md`. One message: the page, the
 files it adds or changes (the page itself, the sitemap, the links from other pages), and one
@@ -123,11 +131,11 @@ On a yes:
 2. Build the site and run the audit script on the result, writing to
    `seo/cache/recheck-<date>-<page-slug>.json`. The new page must be reached, be in the sitemap,
    have at least one page linking to it, and raise no finding of its own.
-3. Grade it against the seven answer-readiness questions in `references/ai-search.md`. Fix what
-   you can from the brief. Report what you cannot.
+3. Search the built page for `[NEEDED`. If one is there, the page is not finished: tell the
+   person and do not record it as added.
 4. In `seo/strategy.md`, change the search's row from "to write" to the new address, and move
    the page from "Write" to "Keep and improve".
-5. Record it in `seo/decisions.md`.
+5. Record it in `seo/decisions.md`, with what the grading could not improve.
 6. Do not commit, push or deploy.
 
 On a no, record the reason in `seo/decisions.md`. The brief stays in `seo/briefs/` in case they

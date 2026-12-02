@@ -10,12 +10,30 @@ var WHOLE_SITE = /* @__PURE__ */ new Set([
   "description-duplicate",
   "page-not-in-sitemap"
 ]);
+var REFERENCE_RULES = /* @__PURE__ */ new Set([
+  "link-redirects",
+  "link-broken",
+  "sitemap-url-redirects",
+  "sitemap-url-broken"
+]);
 function diffAudits(before, after) {
   const afterKeys = new Set(after.findings.map((f) => f.key));
   const beforeKeys = new Set(before.findings.map((f) => f.key));
   const checked = new Set(after.checked);
   const skipped = new Set(after.rulesNotRun);
-  const rechecked = (finding) => !skipped.has(finding.rule) && finding.inputs.every((url) => checked.has(url)) && !(after.truncated && (WHOLE_SITE.has(finding.rule) || finding.inputs.length === 0));
+  const referenced = after.referenced ? new Set(after.referenced) : null;
+  const sitemapRead = !after.findings.some((f) => f.rule === "sitemap-missing");
+  const inputsRechecked = (finding) => {
+    const [target, ...sources] = finding.inputs;
+    if (referenced && finding.rule.startsWith("sitemap-url-") && target !== void 0 && sources.length === 0) {
+      return checked.has(target) || sitemapRead && !referenced.has(target);
+    }
+    if (referenced && REFERENCE_RULES.has(finding.rule) && target !== void 0 && sources.length > 0 && !referenced.has(target)) {
+      return sources.every((url) => checked.has(url));
+    }
+    return finding.inputs.every((url) => checked.has(url));
+  };
+  const rechecked = (finding) => !skipped.has(finding.rule) && inputsRechecked(finding) && !(after.truncated && (WHOLE_SITE.has(finding.rule) || finding.inputs.length === 0));
   const gone = before.findings.filter((f) => !afterKeys.has(f.key));
   return {
     fixed: gone.filter(rechecked),

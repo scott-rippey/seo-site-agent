@@ -12,6 +12,32 @@
 - Re-checks made after a batch are saved in `seo/cache/`, so `seo/findings/` holds one file per
   audit and the next run compares against the right one.
 
+From the notes of the first full run on a real site:
+
+- Fixed: a link or sitemap entry that went through a redirect was never reported as fixed. Once
+  the site stopped pointing at the old address the audit no longer requested it, so the
+  comparison called it "not rechecked". The findings file now records every address the site
+  points at, and the comparison uses it.
+- The Search Console reader is now proven on a real export. When an export mixes hosts (a
+  Domain property covers every subdomain) it gives totals for each host.
+- The interview asks about place in a way a service business will not wave away, asks how the
+  owner describes what they sell before any page is recommended, and checks the Google Business
+  Profile of any business that names the places it serves.
+- For Search Console the person looks first, so an existing property is found before any set-up
+  step. Every step carries its full link. There is a fallback for when Google's help page will
+  not load, a note on being signed in to the wrong Google account, and closing checks so a
+  sitemap is submitted even when the property already existed.
+- Information-only findings are sorted into questions and notes. A note is not put to the owner
+  as a decision.
+- A speed measurement worse than "good" becomes a finding with a code and a batch, and is
+  measured again after the fix.
+- One progress line at each part of the audit.
+- A batch that turns out bigger than described stops and says so.
+- Set-up handles a `seo/` folder left by another tool, and a project `.gitignore` that already
+  ignores `seo/`.
+- The project's own rules and the person's direct requests come before the skill's defaults on
+  where to write and whether to commit.
+
 ## 0.1.5 (2026-12-02)
 
 - The agent now talks in turns. One subject per message, kept short, ending with one thing to

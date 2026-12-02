@@ -462,6 +462,7 @@ export function runChecks(input: AuditInput): Finding[] {
         `Sitemap lists ${path(entry.loc)}, which fails`,
         "A sitemap should list only pages that load.",
         { url: entry.loc, status: dead.status },
+        [entry.loc, ...input.sitemap.files],
       );
     } else if (hop) {
       add(
@@ -472,6 +473,7 @@ export function runChecks(input: AuditInput): Finding[] {
         `Sitemap lists ${path(entry.loc)}, which redirects`,
         "A sitemap should list the final address of each page, not one that redirects.",
         { url: entry.loc, redirectsTo: hop.finalUrl },
+        [entry.loc, ...input.sitemap.files],
       );
     }
   }

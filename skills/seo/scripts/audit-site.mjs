@@ -4220,7 +4220,8 @@ function runChecks(input2) {
         "sitemap-and-robots",
         `Sitemap lists ${path(entry.loc)}, which fails`,
         "A sitemap should list only pages that load.",
-        { url: entry.loc, status: dead.status }
+        { url: entry.loc, status: dead.status },
+        [entry.loc, ...input2.sitemap.files]
       );
     } else if (hop) {
       add(
@@ -4230,7 +4231,8 @@ function runChecks(input2) {
         "sitemap-and-robots",
         `Sitemap lists ${path(entry.loc)}, which redirects`,
         "A sitemap should list the final address of each page, not one that redirects.",
-        { url: entry.loc, redirectsTo: hop.finalUrl }
+        { url: entry.loc, redirectsTo: hop.finalUrl },
+        [entry.loc, ...input2.sitemap.files]
       );
     }
   }
@@ -4769,7 +4771,7 @@ async function collect(source2, options) {
       mode: source2.mode,
       pages,
       targets,
-      sitemap: { url: "", found: false, entries: [] },
+      sitemap: { url: "", found: false, files: [], entries: [] },
       robots,
       probes: { missingPageStatus: null, httpToHttps: null, altHost: null },
       truncated: false,
@@ -4794,11 +4796,13 @@ async function collect(source2, options) {
   const sitemapUrls = declared.length ? declared : [`${origin}/sitemap.xml`];
   const entries = [];
   let sitemapFound = false;
+  const sitemapFiles = [];
   for (let i = 0; i < sitemapUrls.length && i < 10; i++) {
     const url = sitemapUrls[i] ?? "";
     const result = await source2.get(url, guard);
     if (result.status !== 200 || !/<(urlset|sitemapindex)/i.test(result.body)) continue;
     sitemapFound = true;
+    sitemapFiles.push(url);
     const parsed = parseSitemap(result.body);
     entries.push(...parsed.entries);
     for (const child of parsed.children) {
@@ -4856,7 +4860,7 @@ async function collect(source2, options) {
     mode: source2.mode,
     pages,
     targets,
-    sitemap: { url: sitemapUrls[0] ?? "", found: sitemapFound, entries },
+    sitemap: { url: sitemapUrls[0] ?? "", found: sitemapFound, files: sitemapFiles, entries },
     robots,
     probes,
     truncated,
@@ -4972,7 +4976,16 @@ var output = {
   checked: [
     .../* @__PURE__ */ new Set([
       ...[...input.targets].filter(([, result]) => result.status === 200).map(([url]) => url),
-      ...input.pages.keys()
+      ...input.pages.keys(),
+      ...input.sitemap.files
+    ])
+  ].sort(),
+  referenced: [
+    .../* @__PURE__ */ new Set([
+      ...input.sitemap.entries.map((entry) => entry.loc),
+      ...[...input.pages.values()].flatMap(
+        ({ facts }) => facts ? [...facts.links, ...facts.canonical ? [facts.canonical] : []] : []
+      )
     ])
   ].sort(),
   rulesNotRun: input.mode === "directory" ? LIVE_ONLY_RULES : [],

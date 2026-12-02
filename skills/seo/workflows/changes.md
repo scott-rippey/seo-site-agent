@@ -61,13 +61,21 @@ get from the site or the person.
 
 ## 4. Apply the approved batches
 
-- Edit only what the approved batch covers.
+- Edit only what the approved batch covers. If doing it properly turns out to need more than
+  you described (more files, a moved piece of content, a new file), stop and say so in one
+  message before going further. The approval was for what you described.
+- Do not write a claim into a code comment or a doc until you have checked it.
 - One batch at a time, as each is approved. After each, re-run the script and confirm the
   findings it targeted are gone and nothing new appeared. Write these re-checks to
   `seo/cache/recheck-<date>-<batch>.json`, never to `seo/findings/`. That folder holds one file
   per audit, and the next run compares against it. A re-check saved there would become the
   starting point, and the next run would show nothing as fixed. If the site has to be rebuilt for that, rebuild it. If the fix
   only shows on the live site after a deploy, say so and do not claim it as fixed.
+  Redirect findings are the usual case: a re-check against a folder of built files cannot see
+  redirects, so the comparison lists them as not rechecked. That is expected, not a failure.
+  They are confirmed by an audit of the live site after the deploy.
+- If a batch targeted a speed finding, run `performance.mjs` on that page again once the change
+  is live, and report the before and after. Until then it is unconfirmed.
 - Run the project's own checks (typecheck, lint, tests, build) if it has them.
 - Do not commit, push or deploy. Tell the person what changed and leave that to them.
 - Never create pages in bulk.

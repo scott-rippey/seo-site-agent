@@ -186,7 +186,7 @@ export async function collect(source: Source, options: CollectOptions): Promise<
       mode: source.mode,
       pages,
       targets,
-      sitemap: { url: "", found: false, entries: [] },
+      sitemap: { url: "", found: false, files: [], entries: [] },
       robots,
       probes: { missingPageStatus: null, httpToHttps: null, altHost: null },
       truncated: false,
@@ -218,11 +218,13 @@ export async function collect(source: Source, options: CollectOptions): Promise<
   const sitemapUrls = declared.length ? declared : [`${origin}/sitemap.xml`];
   const entries: SitemapEntry[] = [];
   let sitemapFound = false;
+  const sitemapFiles: string[] = [];
   for (let i = 0; i < sitemapUrls.length && i < 10; i++) {
     const url = sitemapUrls[i] ?? "";
     const result = await source.get(url, guard);
     if (result.status !== 200 || !/<(urlset|sitemapindex)/i.test(result.body)) continue;
     sitemapFound = true;
+    sitemapFiles.push(url);
     const parsed = parseSitemap(result.body);
     entries.push(...parsed.entries);
     for (const child of parsed.children) {
@@ -286,7 +288,7 @@ export async function collect(source: Source, options: CollectOptions): Promise<
     mode: source.mode,
     pages,
     targets,
-    sitemap: { url: sitemapUrls[0] ?? "", found: sitemapFound, entries },
+    sitemap: { url: sitemapUrls[0] ?? "", found: sitemapFound, files: sitemapFiles, entries },
     robots,
     probes,
     truncated,

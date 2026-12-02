@@ -19,7 +19,12 @@ import {
   isNoindex,
   namesAgent,
 } from "../src/lib/robots.ts";
-import { compareSearchTables, parseCsv, readSearchTable } from "../src/lib/search-data.ts";
+import {
+  compareSearchTables,
+  parseCsv,
+  readSearchTable,
+  totalsByHost,
+} from "../src/lib/search-data.ts";
 import type { AuditOutput, Finding } from "../src/lib/types.ts";
 
 const input = await collect(directorySource("tests/fixtures/site"), {
@@ -364,6 +369,42 @@ test("comparison: fixed only when the later audit actually looked", () => {
     ["image-alt-missing:/c", "link-broken:/x,/a,/c"],
   );
 
+  // A link that went through a redirect is fixed by pointing the pages at the final address.
+  // After that the audit never requests the old address, so it is not in `checked`.
+  const redirect = audit(["/a", "/b"], [finding("link-redirects", ["/old", "/a", "/b"])]);
+  const keys = (later: AuditOutput) => ({
+    fixed: diffAudits(redirect, later).fixed.length,
+    notRechecked: diffAudits(redirect, later).notRechecked.length,
+  });
+  // Both linking pages were read and neither points at /old any more.
+  assert.deepEqual(keys(audit(["/a", "/b"], [], { referenced: ["/new"] })), {
+    fixed: 1,
+    notRechecked: 0,
+  });
+  // Trap: one linking page was not read, so it may still carry the link.
+  assert.deepEqual(keys(audit(["/a"], [], { referenced: ["/new"] })), {
+    fixed: 0,
+    notRechecked: 1,
+  });
+  // Trap: the site still points at /old and the audit got no answer from it.
+  assert.deepEqual(keys(audit(["/a", "/b"], [], { referenced: ["/old"] })), {
+    fixed: 0,
+    notRechecked: 1,
+  });
+  // Trap: a findings file from before `referenced` existed proves nothing either way.
+  assert.deepEqual(keys(audit(["/a", "/b"], [])), { fixed: 0, notRechecked: 1 });
+
+  // An older file's sitemap finding lists only the address. It is fixed when the sitemap was
+  // read again and no longer lists it.
+  const oldSitemap = audit(["/a"], [finding("sitemap-url-redirects", ["/old"])]);
+  assert.equal(diffAudits(oldSitemap, audit(["/a"], [], { referenced: ["/a"] })).fixed.length, 1);
+  // Trap: the later audit found no sitemap at all, so it read nothing.
+  assert.equal(
+    diffAudits(oldSitemap, audit(["/a"], [finding("sitemap-missing", [])], { referenced: ["/a"] }))
+      .fixed.length,
+    0,
+  );
+
   // A later folder audit cannot see redirects, and a crawl that stopped early cannot speak
   // for the whole site.
   const folder = diffAudits(
@@ -563,4 +604,25 @@ test("performance summary: median of the runs, rated against the published thres
       .largestContentfulPaintSeconds.rating,
     "good",
   );
+});
+
+test("search data: an export that mixes hosts is totalled per host", () => {
+  const read = (csv: string) => {
+    const table = readSearchTable(csv);
+    assert.ok(table);
+    return totalsByHost(table);
+  };
+  assert.deepEqual(
+    read(
+      "Top pages,Clicks,Impressions\nhttps://a.example/,3,10\nhttps://news.a.example/,1,80\nhttps://a.example/x/,0,5\n",
+    ),
+    [
+      { host: "news.a.example", rows: 1, clicks: 1, impressions: 80 },
+      { host: "a.example", rows: 2, clicks: 3, impressions: 15 },
+    ],
+  );
+  // Trap: one host is not a mix.
+  assert.deepEqual(read("Top pages,Clicks,Impressions\nhttps://a.example/,3,10\n"), []);
+  // Trap: searches are not addresses, even when one looks like a domain.
+  assert.deepEqual(read("Top queries,Clicks,Impressions\na.example,3,10\nroofing,1,2\n"), []);
 });

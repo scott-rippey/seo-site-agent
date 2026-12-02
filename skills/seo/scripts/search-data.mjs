@@ -56,6 +56,19 @@ function readSearchTable(csv) {
     }))
   };
 }
+function totalsByHost(table) {
+  const hosts = /* @__PURE__ */ new Map();
+  for (const row of table.rows) {
+    if (!URL.canParse(row.key)) return [];
+    const host = new URL(row.key).host;
+    const sum = hosts.get(host) ?? { host, rows: 0, clicks: 0, impressions: 0 };
+    sum.rows++;
+    sum.clicks += row.clicks;
+    sum.impressions += row.impressions;
+    hosts.set(host, sum);
+  }
+  return hosts.size > 1 ? [...hosts.values()].sort((a, b) => b.impressions - a.impressions) : [];
+}
 function compareSearchTables(before, after) {
   const earlier = new Map(before.rows.map((row) => [row.key, row]));
   const later = new Map(after.rows.map((row) => [row.key, row]));
@@ -114,6 +127,8 @@ if (first && second) {
     }),
     { clicks: 0, impressions: 0 }
   );
-  process.stdout.write(`${JSON.stringify({ ...first, totals }, null, 2)}
+  const hosts = totalsByHost(first);
+  const output = hosts.length ? { ...first, totals, hosts } : { ...first, totals };
+  process.stdout.write(`${JSON.stringify(output, null, 2)}
 `);
 }

@@ -117,6 +117,15 @@ const output: AuditOutput = {
     ...new Set([
       ...[...input.targets].filter(([, result]) => result.status === 200).map(([url]) => url),
       ...input.pages.keys(),
+      ...input.sitemap.files,
+    ]),
+  ].sort(),
+  referenced: [
+    ...new Set([
+      ...input.sitemap.entries.map((entry) => entry.loc),
+      ...[...input.pages.values()].flatMap(({ facts }) =>
+        facts ? [...facts.links, ...(facts.canonical ? [facts.canonical] : [])] : [],
+      ),
     ]),
   ].sort(),
   rulesNotRun: input.mode === "directory" ? LIVE_ONLY_RULES : [],

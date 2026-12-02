@@ -32,12 +32,17 @@ Ordered by severity. One entry per cause, not per page.
 - What to change: <the fix, specific to this codebase>
 - Source: <the rule in references/facts.md, with its address>
 
-## Questions for the owner
+## Notes and questions
 
-<Every finding the script marks `info`. These are not faults. Each is a choice that may be
-deliberate: a page kept out of search, a blocked AI crawler, markup for a search feature that no
-longer exists. State what was found and ask whether it is intended. Never relabel an `info`
-finding as a low-severity fault.>
+<Every finding the script marks `info`. These are not faults. Never relabel one as a
+low-severity fault. Sort each into one of two kinds, in plain words with no search jargon:
+
+**Questions**, where the owner's answer changes what happens: a page kept out of search, a
+blocked AI crawler. State what was found and ask whether it is intended.
+
+**Notes**, where there is nothing to decide: markup for a search feature that no longer exists
+and does no harm. Say what it is, that nothing needs doing, and stop. Do not put a note to the
+owner as a question.>
 
 ## Judgment
 

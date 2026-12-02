@@ -30,6 +30,16 @@ export const LIVE_ONLY_RULES = [
   "robots-unreachable",
 ];
 
+// Findings about one address that other places point at. Their `inputs` are the address first,
+// then each place that pointed at it. Once nothing points at the address the audit never
+// requests it again, so it cannot appear in `checked`. It is fixed all the same.
+const REFERENCE_RULES = new Set([
+  "link-redirects",
+  "link-broken",
+  "sitemap-url-redirects",
+  "sitemap-url-broken",
+]);
+
 export function diffAudits(before: AuditOutput, after: AuditOutput): AuditDiff {
   const afterKeys = new Set(after.findings.map((f) => f.key));
   const beforeKeys = new Set(before.findings.map((f) => f.key));
@@ -37,9 +47,34 @@ export function diffAudits(before: AuditOutput, after: AuditOutput): AuditDiff {
   const skipped = new Set(after.rulesNotRun);
   // A finding that has gone counts as fixed only when the later audit ran its rule and
   // fetched every address the finding was judged from.
+  const referenced = after.referenced ? new Set(after.referenced) : null;
+  // Files written before 0.1.7 recorded a sitemap finding with the listed address alone. The
+  // sitemap was read again unless the later audit says it found none.
+  const sitemapRead = !after.findings.some((f) => f.rule === "sitemap-missing");
+  const inputsRechecked = (finding: Finding) => {
+    const [target, ...sources] = finding.inputs;
+    if (
+      referenced &&
+      finding.rule.startsWith("sitemap-url-") &&
+      target !== undefined &&
+      sources.length === 0
+    ) {
+      return checked.has(target) || (sitemapRead && !referenced.has(target));
+    }
+    if (
+      referenced &&
+      REFERENCE_RULES.has(finding.rule) &&
+      target !== undefined &&
+      sources.length > 0 &&
+      !referenced.has(target)
+    ) {
+      return sources.every((url) => checked.has(url));
+    }
+    return finding.inputs.every((url) => checked.has(url));
+  };
   const rechecked = (finding: Finding) =>
     !skipped.has(finding.rule) &&
-    finding.inputs.every((url) => checked.has(url)) &&
+    inputsRechecked(finding) &&
     !(after.truncated && (WHOLE_SITE.has(finding.rule) || finding.inputs.length === 0));
   const gone = before.findings.filter((f) => !afterKeys.has(f.key));
   return {

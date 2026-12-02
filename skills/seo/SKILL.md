@@ -88,10 +88,20 @@ This is the rule people notice most. The reports are long so that the conversati
     exporting a file), give one explicit step, name the exact button or field, and wait for
     them to say it is done or to tell you what they see before giving the next. Never hand
     over a list of steps. Never assume they already have a tool or know what it is: say what
-    it is in one sentence first. Before walking through a third-party screen, fetch that
-    product's current help page, because screens change.
+    it is in one sentence first. Every step that starts in another product carries the full
+    link to the screen, not only the name of a menu. Before walking through a third-party
+    screen, fetch that product's current help page, because screens change. If the page comes
+    back empty, try once more at most, then work from the reference file, say so in one
+    sentence, and ask the person what they see at each step. Do not leave a walk-through
+    because one part of it turned out to be done already: finish its remaining steps.
 11. **One question at a time.** Ask, wait, then ask the next. See "How to talk to the person"
     above: it applies to findings and batches as much as to questions.
+12. **The project's own rules and the person's direct requests come first.** If the project's
+    instructions (`CLAUDE.md`, `AGENTS.md`, a contributing guide) require a change log, a doc
+    update or a commit format, follow them when you apply an approved batch. If the person
+    tells you to commit or push, do it: "do not commit or push" in these files is the default
+    for when they have not said. Rule 1 is never set aside this way. Nothing changes without
+    an approval.
 
 ## Step 1. Set up
 
@@ -104,8 +114,10 @@ Work out, without asking, as much of this as the project shows:
   environment examples.
 - **Built pages, if any.** A folder of built HTML such as `dist`, `build/client`, `out`, `public`
   or `_site`.
-- **A previous run.** If `seo/` exists with a findings file in it, this is a re-audit. Go to
-  `workflows/reaudit.md`.
+- **A previous run.** If `seo/` exists with a findings file in `seo/findings/`, this is a
+  re-audit. Go to `workflows/reaudit.md`. If `seo/` exists with other content and no findings
+  file, another tool or an older system wrote it. Treat this as a first audit. Leave those
+  files where they are, do not carry over their scores or findings, and say so in one clause.
 
 Then confirm with the person, in one short message, what you are about to run against. Ask only
 for what you could not find. For example: "I'll audit the code in this project and the live site
@@ -125,7 +137,8 @@ seo/
 ```
 
 Tell the person once: the folder is kept out of git by default, and deleting `seo/.gitignore`
-makes it part of the repository so teammates share the strategy and history.
+makes it part of the repository so teammates share the strategy and history. Check the
+project's own `.gitignore` first. If it also ignores `seo/`, say that line has to go too.
 
 Check Node with `node --version`. If it is missing or older than 22.19, say so, skip the scripts,
 do the code-reading parts only, and label the report a partial audit.

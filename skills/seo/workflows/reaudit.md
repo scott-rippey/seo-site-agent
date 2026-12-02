@@ -4,13 +4,16 @@ The project already has a `seo/` folder with at least one findings file. This ru
 changed.
 
 1. Run the audit as in `workflows/audit.md`, parts 1 to 4, writing a new dated findings file.
-   If one already exists for today, add a number: `2026-01-31-2.json`. Use
+   If one already exists for today, add a number: `2026-01-31-2.json`, then `-3`. Use
    the same target as last time (live address or built folder) so the two runs compare like with
    like. If the target changed, say so.
-2. Compare with the most recent earlier audit in `seo/findings/`. If that folder holds several
-   files for one date with extra words in their names (`-after`, `-final`, `-live`), an older
-   version of this skill saved its re-checks there. Use the plain dated file for that date: it
-   is the audit.
+2. Compare with the most recent earlier audit in `seo/findings/`. Work out which that is from
+   the names, not from the order a file listing shows them in:
+   - The latest date wins.
+   - Within one date, the plain file (`2026-01-31.json`) is the first audit and a numbered file
+     (`-2`, `-3`) is a later one. The highest number is the latest.
+   - A file with a word after the date (`-after`, `-final`, `-live`) is not an audit. An older
+     version of this skill saved its re-checks there. Ignore those files.
 
    ```
    node <skill folder>/scripts/diff-findings.mjs seo/findings/<earlier>.json seo/findings/<today>.json

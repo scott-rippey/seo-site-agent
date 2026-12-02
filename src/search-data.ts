@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { compareSearchTables, readSearchTable } from "./lib/search-data.ts";
+import { compareSearchTables, readSearchTable, totalsByHost } from "./lib/search-data.ts";
 
 const USAGE = `Usage:
   search-data.mjs <export.csv>                    read one performance export
@@ -39,5 +39,8 @@ if (first && second) {
     }),
     { clicks: 0, impressions: 0 },
   );
-  process.stdout.write(`${JSON.stringify({ ...first, totals }, null, 2)}\n`);
+  const hosts = totalsByHost(first);
+  // Present only when the export mixes hosts: the overall total then belongs to no one site.
+  const output = hosts.length ? { ...first, totals, hosts } : { ...first, totals };
+  process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
 }

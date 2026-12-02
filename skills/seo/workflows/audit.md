@@ -2,6 +2,10 @@
 
 The audit has five parts, in this order. Do not write the report until part 5.
 
+The audit takes a while and the person sees nothing until it ends. At the start of each part,
+send one line saying which part you are on, such as "Checks done. Now finding the causes in the
+code." One line, no findings yet.
+
 ## 1. Scripted checks
 
 Run the script against the best target available. Use today's date in the file name.
@@ -28,7 +32,7 @@ run it again with `--origin https://the-real-address`.
 
 The output has `findings`, `pagesChecked`, `notRun` and `rulesNotRun`. Each finding has a `rule`,
 a `severity` (`high`, `medium`, `low`, or `info`), a `batch`, and `evidence`. An `info` finding is
-not a fault. It is a choice the owner should confirm, and it goes in the report as a question. Read the whole file. Do not re-derive these checks by hand, and do not
+not a fault. It goes in the report's "Notes and questions" section. Ask the owner about it only when their answer would change what happens next. Otherwise it is a note, in plain words. Read the whole file. Do not re-derive these checks by hand, and do not
 drop a finding because it looks minor.
 
 If the script stops at its page limit (`truncated: true`), say so in the report and offer to
@@ -55,6 +59,12 @@ for comparing before and after a change. It is not a pass or fail from Google.
 If the result has `redirected: true`, the numbers are for `measuredUrl`, not the address you
 asked for. Check that it is the page you meant before reporting them. Each metric has `runsUsed`:
 if it is lower than `runs`, say so.
+
+A metric the script rates worse than "good" is a finding like any other. Give it a code in the
+report (F-number), the page, the measured value, the threshold, and a batch (`performance`),
+and find its cause in part 2. Without that, nothing carries it into the fixes. If the cause is
+something the owner has said stays (an animation, a 3D scene), record that in the report and do
+not propose a batch.
 
 If it prints "Performance not measured", put that in the report's "Not checked" section with the
 reason, and carry on. Never estimate these numbers.

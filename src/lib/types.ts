@@ -102,7 +102,8 @@ export interface AuditInput {
   pages: Map<string, { fetch: FetchResult; facts: PageFacts | null }>;
   /** Resolution of every URL the site points at (links, canonicals, sitemap entries). */
   targets: Map<string, FetchResult>;
-  sitemap: { url: string; found: boolean; entries: SitemapEntry[] };
+  /** `files` are the sitemap addresses that were read, index files and their children. */
+  sitemap: { url: string; found: boolean; files: string[]; entries: SitemapEntry[] };
   robots: { found: boolean; body: string; status: number; isHtml: boolean; bytes: number };
   probes: {
     missingPageStatus: number | null;
@@ -123,6 +124,12 @@ export interface AuditOutput {
   pagesChecked: string[];
   /** Every address that answered successfully (status 200), pages and non-pages alike. */
   checked: string[];
+  /**
+   * Every address the site itself points at: links between its pages, canonical tags, sitemap
+   * entries. An address that is no longer here is one the site has stopped pointing at.
+   * Absent in files written before 0.1.7.
+   */
+  referenced?: string[];
   /** Rules that could not run in this audit, so their absence proves nothing. */
   rulesNotRun: string[];
   truncated: boolean;

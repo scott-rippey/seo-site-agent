@@ -11,6 +11,26 @@ Google changes this screen from time to time. Before walking someone through it,
 property" and "verify ownership" pages above and follow what they say today. If a step below does
 not match what the person sees, believe the person and the page, not this file.
 
+**When a help page will not load.** Google's help pages sometimes return an empty page to an
+automated fetch. Try once. If it comes back empty, work from this file, tell the person in one
+sentence that you are working from notes checked on the date above, and ask them to say what
+they see whenever a step does not match. Do not keep retrying, and do not skip the step.
+
+## Rules for every step here
+
+- **Give the full link with the step.** Never "click Sitemaps in the left menu" on its own. The
+  person may not have the tool open, or may be on a different screen. Say where to go, with the
+  address, then what to click.
+- **Look before setting up.** The first step is always to open
+  https://search.google.com/search-console and say what is on the screen. A property may
+  already exist.
+- **More than one Google account.** If the link opens a marketing page, or shows no property
+  when there should be one, the browser is probably signed in to a different Google account.
+  Ask which account owns the site's property and have them switch with the account picture at
+  the top right. Practice, not documented by Google: once a screenshot or a pasted address
+  shows the account number (`/u/1/`) and the property's `resource_id`, give links that include
+  both, so every later link lands in the right place.
+
 ## When to offer this
 
 In the interview, when the person says they do not have Search Console or does not know what it
@@ -32,8 +52,10 @@ which takes a few minutes, and data starts to build up over the following days.
 One step per message. After each step, stop and wait for the person to say it is done or to say
 what they see. Never give two steps at once. Use the exact names of the buttons, in bold.
 
-1. **Sign in.** Ask them to open https://search.google.com/search-console/about, choose **Start now**, and sign in with the
-   Google account they want to own this. Wait.
+1. **Look first.** Ask them to open https://search.google.com/search-console, sign in with the
+   Google account they want to own this, and tell you what they see. If their site is already
+   listed, there is nothing to set up: go to "Closing checks" below. If they see a welcome or
+   add-property screen, carry on. Wait.
 2. **Add the site.** Ask them to open the property selector drop-down and choose **+ Add property**. If this is their first time, the add-property
    screen may already be showing. Wait.
 3. **Choose the type.** Recommend **URL prefix** and tell them to type the site's full address,
@@ -74,6 +96,20 @@ what they see. Never give two steps at once. Use the exact names of the buttons,
     (https://support.google.com/webmasters/answer/7451001) and walk them through what it says,
     using the sitemap address the audit found.
 
+## Closing checks
+
+Run these before leaving Search Console, whether you set it up just now or found it already
+there. A property that already exists skips the set-up steps, and these are what gets missed.
+One per message.
+
+1. **Is the site's property verified, and in which account?** Note the account for later links.
+2. **Which kind of property is it?** A Domain property covers every subdomain, so its numbers
+   can mix several sites. Note it in the strategy.
+3. **Is the sitemap submitted, and when was it last read?** Give the link to the Sitemaps
+   report. If it was never submitted, or was last read long before the sitemap last changed,
+   walk them through submitting the address the audit found.
+4. **Is there data?** If the Performance report shows any, go to the export below.
+
 ## Getting the data later
 
 When there is data (a few weeks is better than a few days), walk them through the export the
@@ -83,7 +119,8 @@ same way, one step at a time:
 2. Set the date range to the last 3 months.
 3. Use the report's export button and choose CSV. Ask what they got: one file or several,
    zipped or not.
-4. Put the CSV files (unzipped, if they came zipped) in the project's `seo/data/` folder.
+4. Ask where the download landed. It is usually a zip in their downloads folder. Unzip it
+   yourself into `seo/data/<date>/` in the project.
 
 Then read them with `scripts/search-data.mjs`. Record the date range in the strategy file, since
 the files themselves may not say it.
