@@ -50,8 +50,10 @@ This is the rule people notice most. The reports are long so that the conversati
   the most serious finding, F2 the next, and so on. B1 is the most valuable batch. Then go
   through them in that order, 1, 2, 3, 4, 5, with no jumps and no going back. Never bring up F4
   before F2. If the person asks for one out of turn, give it, then return to the lowest number
-  not yet covered and say which that is. Never renumber once a code has been shown. Something
-  found later takes the next free number, even if it is serious, and you say so.
+  not yet covered and say which that is. Within one run, never renumber once a code has
+  been shown: something found later in the same run takes the next free number, and you say
+  so. A new audit on a later run starts again from F1 and B1, sorted afresh, so the order
+  always holds. When you mention a code from an earlier run, give that audit's date with it.
 - **Say how many are left.** End with "(3 more)" so they know where they are.
 - **If they ask for the whole list, give it**, as one line per item. The rule is about what you
   volunteer, not about what you refuse.

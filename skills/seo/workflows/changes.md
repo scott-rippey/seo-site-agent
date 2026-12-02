@@ -26,8 +26,7 @@ If it has, say what changed.
 ## 2. Rank them
 
 Order the batches by what they are worth, most valuable first, and number them in that order:
-B1 is the most valuable, B2 the next. On a later run, continue from the highest batch code in
-`seo/decisions.md`. For each, state:
+B1 is the most valuable, B2 the next. Each run numbers its batches from B1. For each, state:
 
 - **What it fixes**, in one plain sentence.
 - **Why it matters**: what goes wrong today because of it.
@@ -89,7 +88,8 @@ get from the site or the person.
 
 ## 5. Record the decisions
 
-Append to `seo/decisions.md`: the date, each batch, approved or rejected, and the reason the
+Append to `seo/decisions.md` under a heading with the date of the audit the codes come from,
+since each audit numbers from F1 and B1: each batch by code and name, approved or rejected, and the reason the
 person gave for a rejection. A rejected batch is not raised again on the next audit.
 
 ## 6. Offer the guard, once

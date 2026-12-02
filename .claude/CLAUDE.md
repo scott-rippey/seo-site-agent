@@ -57,7 +57,9 @@ copies only that folder.
    **Codes are the order.** F1 is the most serious finding and B1 the most valuable batch, and
    the agent goes through them 1, 2, 3 with no jumps. Decided by the owner after a tester got
    findings out of order. Any step that lists items must say how they are sorted before they
-   are numbered.
+   are numbered. Each audit numbers afresh from F1 and B1 (default I picked, so the order
+   holds on a re-audit too). The script's `key` identifies a finding across audits, and
+   `seo/decisions.md` dates its codes.
 
 1. **A fact needs a primary source.** Google Search Central, web.dev, the HTML standard, or the
    vendor's own page, fetched on the day. No SEO blogs. Add the address and update the checked

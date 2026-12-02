@@ -22,9 +22,11 @@ evidence.>
 ## Findings
 
 One entry per cause, not per page. Sorted most serious first, then numbered in that order, so
-F1 is the most important and the codes run F1, F2, F3 down the page with none skipped.
+F1 is the most important and the codes run F1, F2, F3 down the page with none skipped. Every
+report numbers from F1. On a re-audit, a finding that was in the last report shows its old code
+and that report's date in brackets after the title.
 
-### F1. <Finding title>
+### F1. <Finding title> <(F3 in the audit of <date>), on a re-audit only>
 
 - Severity: <high, medium, low>
 - Pages affected: <list or count>

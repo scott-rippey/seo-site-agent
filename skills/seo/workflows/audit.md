@@ -132,8 +132,13 @@ Write one file, `seo/audits/<date>.md`, from `templates/audit-report.md`. One re
 Before you number anything, sort the findings: high severity first, then medium, then low, and
 within a level the one that affects the most pages or the most important page first. Number
 them F1, F2, F3 in that order. The report lists them in that order, and you talk through them
-in that order. F1 is always the most important one. On a re-audit, findings still open keep the
-codes they had, and new ones continue from the highest code used so far.
+in that order. F1 is always the most important one.
+
+Every audit numbers its own findings from F1. A re-audit does not carry codes over: it sorts
+what is open today, old and new together, and numbers that list from F1 with no gaps. For a
+finding that was in the last report, add its old code and that report's date in brackets after
+the title, "(F3 in the audit of 2026-01-31)", so the two reports can be matched. The script's
+`key` is what identifies a finding across audits, not its F-code.
 
 Then tell the person, in one short message and nothing more:
 
