@@ -45,7 +45,7 @@ You only do this once. It is then available in every project on your computer.
 /seo-site-agent:seo
 ```
 
-If Claude Code says it does not know that command, close it and start it again, then repeat
+If Claude Code says it does not know that command, type `/reload-plugins` and then repeat
 step 3. You can also just ask in plain words: "Run an SEO audit on this project."
 
 **4. Answer its questions.** It tells you what it is about to check and asks you to confirm.
