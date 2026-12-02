@@ -3,10 +3,14 @@
 The project already has a `seo/` folder with at least one findings file. This run measures what
 changed.
 
-1. Run the audit as in `workflows/audit.md`, parts 1 to 4, writing a new dated findings file. Use
+1. Run the audit as in `workflows/audit.md`, parts 1 to 4, writing a new dated findings file.
+   If one already exists for today, add a number: `2026-01-31-2.json`. Use
    the same target as last time (live address or built folder) so the two runs compare like with
    like. If the target changed, say so.
-2. Compare with the most recent earlier file:
+2. Compare with the most recent earlier audit in `seo/findings/`. If that folder holds several
+   files for one date with extra words in their names (`-after`, `-final`, `-live`), an older
+   version of this skill saved its re-checks there. Use the plain dated file for that date: it
+   is the audit.
 
    ```
    node <skill folder>/scripts/diff-findings.mjs seo/findings/<earlier>.json seo/findings/<today>.json
@@ -40,4 +44,5 @@ changed.
 
 Report to the person in one short message: how many were fixed, how many are new, how many are
 still open, and the one that matters most. Offer the rest one at a time. Then go to
-`workflows/changes.md` for anything new or still open.
+`workflows/changes.md` for anything new or still open. When nothing is, and the strategy's
+"Write" list still has a page in it, offer the first one as in part 7 of that file.

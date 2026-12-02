@@ -13,9 +13,12 @@ only common practice.
    Console export, decide which existing page should answer it. One page per search intent. Where
    two pages compete for one intent, say which should win. Where no page fits, record it as a
    page to write.
-2. **Look at what ranks.** For the handful of searches that matter most, fetch the live results
-   and note what kind of page holds the top places (a guide, a product page, a tool, a local
-   listing). A page of the wrong kind will not rank however well it is tuned. Record the date.
+2. **Look at what ranks.** For the two or three searches that matter most, search the phrase
+   with your web search tool and note what kind of page holds the top places (a guide, a product
+   page, a tool, a local listing). A page of the wrong kind will not rank however well it is
+   tuned. Record the date, and call it a sample: results differ by place and by person. If you
+   have no search tool, write "not checked" in that section. Do not skip it silently, and do
+   not guess. `workflows/new-page.md` checks again for each page before it is written.
 3. **Set requirements the next audit can check.** Each line in the checklist must be something a
    later run can mark met, not met, or cannot tell. "Home page title names the service and the
    area" can be checked. "Improve SEO" cannot.
@@ -37,4 +40,5 @@ what it could bring. Give your recommendation.
 Tell the person the strategy is written and where. Give its core in three or four lines: the
 searches it goes after, and the one or two things the site most lacks. Ask one question: does
 that match what they want? Do not recite the file. Take corrections one at a time. It is their
-strategy. Then go to `workflows/changes.md`.
+strategy. Then go to `workflows/changes.md`. Pages the strategy says to write are handled after
+the fixes, by `workflows/new-page.md`.

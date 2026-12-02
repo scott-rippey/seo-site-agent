@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.6 (2026-12-02)
+
+- New step: writing a page the strategy says is missing. One page at a time. The agent checks
+  what kind of page ranks, asks the owner for what only they know (real cases, their own
+  numbers, their views), agrees an outline, and drafts from that material alone. It marks any
+  missing fact instead of inventing it, and recommends not writing a page that would have
+  nothing first-hand in it. Adding the page is an approved batch, re-checked like any other.
+- The playbook now carries what Google says about writing with AI, with sources.
+- The strategy step says how to check what ranks, and to write "not checked" when it cannot.
+- Re-checks made after a batch are saved in `seo/cache/`, so `seo/findings/` holds one file per
+  audit and the next run compares against the right one.
+
 ## 0.1.5 (2026-12-02)
 
 - The agent now talks in turns. One subject per message, kept short, ending with one thing to

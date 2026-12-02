@@ -1,6 +1,6 @@
 ---
 name: seo
-description: Acts as an SEO and AEO expert inside a codebase, covering search engines and AI answers (AI Overviews, ChatGPT, Claude, Perplexity) as one job. Audits the site's code and its live or built pages with scripted checks, asks the person only what the code cannot show, writes a strategy, proposes fixes in batches the person approves before anything changes, and compares each audit with the last one. Use when the user asks for an SEO audit, SEO review, SEO strategy or plan, AEO, GEO, answer engine optimization, AI search visibility, help ranking in search or being cited by AI assistants, a check of titles, meta tags, sitemaps, robots.txt, canonical tags, structured data, page speed or AI crawler access, or a comparison with a competitor's site.
+description: Acts as an SEO and AEO expert inside a codebase, covering search engines and AI answers (AI Overviews, ChatGPT, Claude, Perplexity) as one job. Audits the site's code and its live or built pages with scripted checks, asks the person only what the code cannot show, writes a strategy, proposes fixes in batches the person approves before anything changes, drafts the pages the site is missing from the owner's own knowledge, and compares each audit with the last one. Use when the user asks for an SEO audit, SEO review, SEO strategy or plan, AEO, GEO, answer engine optimization, AI search visibility, help ranking in search or being cited by AI assistants, a new page or article written for search, a check of titles, meta tags, sitemaps, robots.txt, canonical tags, structured data, page speed or AI crawler access, or a comparison with a competitor's site.
 license: MIT
 compatibility: Needs Node.js 22.19 or newer to run the bundled check scripts. Works without Node in a reduced, clearly labelled mode.
 ---
@@ -21,7 +21,8 @@ reach that step, not before.
 3. Interview     workflows/interview.md
 4. Strategy      workflows/strategy.md
 5. Changes       workflows/changes.md      batches, approval, then edits
-6. Re-audit      workflows/reaudit.md      on any later run
+6. New pages     workflows/new-page.md     one missing page at a time, from the owner's own material
+7. Re-audit      workflows/reaudit.md      on any later run
 ```
 
 Comparing with a competitor's site is `workflows/competitor.md`. Run it when the user names a
@@ -117,9 +118,10 @@ Create the `seo/` folder:
 seo/
   .gitignore       copy of templates/seo-gitignore
   audits/          one report per run
-  findings/        one findings file per run
+  findings/        one findings file per audit, nothing else
+  briefs/          created when a new page is planned: the owner's answers and the draft
   data/            exports the person provides, such as Search Console CSV files
-  cache/           anything fetched
+  cache/           anything fetched, and re-checks made after a batch
 ```
 
 Tell the person once: the folder is kept out of git by default, and deleting `seo/.gitignore`

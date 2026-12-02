@@ -11,7 +11,9 @@ guide says they are. `references/ai-search.md` holds what is particular to AI an
 2. Interview: asks only what the code cannot show.
 3. Strategy: writes `seo/strategy.md` in the user's project.
 4. Changes: proposes batches, the user approves or rejects each, approved batches are applied.
-5. Re-audit: any later run compares with the last one.
+5. New pages: one page from the strategy's "Write" list at a time, drafted only from what the
+   owner tells it (`workflows/new-page.md`).
+6. Re-audit: any later run compares with the last one.
 
 ## Decisions that are settled
 
@@ -83,6 +85,14 @@ copies only that folder.
 10. **Do not name a field `token`, `secret`, `key` or `password`** unless it holds one. Secret
     scanners flag the name.
 
+11. **`seo/findings/` holds one file per audit.** Re-checks after a batch or a new page go to
+    `seo/cache/recheck-*.json`. The re-audit compares against the latest file in `findings/`, so
+    anything else saved there breaks the before-and-after.
+12. **The skill never supplies the substance of a page.** Drafted content comes from the owner's
+    answers in `seo/briefs/`. A missing fact is marked `[NEEDED: ...]`, never filled in. Decided
+    after the first live run, where the strategy named a page to write and the tool had no step
+    for it.
+
 ## Pipeline
 
 Before every commit, all of these pass with zero errors and zero warnings:
@@ -140,7 +150,8 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 
 ## Not built yet
 
-- The Search Console import is tested on made-up files only. It has not read a real export yet.
+- `workflows/new-page.md` has been run only against a test project, not through a real owner's
+  page from start to publish.
 - Real-visitor speed data. `performance.mjs` gives a lab measurement only.
 - `performance.mjs` on Windows. It has a Windows code path that has never been run on Windows.
 - The GitHub Action template has never run on GitHub. Its scripts and the comparison are tested

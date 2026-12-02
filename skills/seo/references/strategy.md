@@ -81,6 +81,24 @@ content helps nobody.
 **Google says** creating many pages mainly to rank, however they are made, is spam.
 Source: https://developers.google.com/search/docs/essentials/spam-policies
 
+**Google says** this about writing with AI. It does not forbid it: generative AI "can be
+particularly useful when researching a topic, and to add structure to original content."
+Generating "many pages without adding value for users" may break the scaled content abuse
+policy. The owner has to "focus on accuracy, quality, and relevance", because output "may contain
+inaccuracies", and that review covers titles, descriptions, structured data and image alt text as
+well as the page. Google also suggests telling readers how content was made where they would
+expect to know.
+Source: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+
+**Google says** to ask whether a page is "mainly summarizing what others have to say without
+adding much value", and whether it shows "first-hand expertise". Inventing an author, credentials
+or a profile to make content look expert-written "is a form of deception".
+Source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+So when this skill drafts a page, the substance comes from the owner (their cases, numbers and
+views) and the skill supplies structure and wording. A page with nothing first-hand in it is not
+drafted. `workflows/new-page.md` is the procedure.
+
 **Google says** its AI answers work by running several related searches for one question and
 reading the pages that come back, and that this is no reason to make a page for every variation:
 doing so mainly to influence rankings or AI answers is scaled content abuse. One good page that

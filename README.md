@@ -4,7 +4,8 @@ An SEO and AEO expert that works inside your codebase. It is a free plugin for C
 skill for other coding agents.
 
 It audits your site's code and its pages with scripted checks, asks you only what the code cannot
-show, writes a strategy, and proposes fixes in batches. Nothing in your project changes until
+show, writes a strategy, proposes fixes in batches, and drafts the pages your site is missing
+from what you know. Nothing in your project changes until
 you approve a batch. Run it again later and it shows what was fixed, what is new, and what is
 still open.
 
@@ -111,7 +112,11 @@ claude plugin uninstall seo-site-agent@seo-site-agent
 3. **Strategy.** A file that maps searches to pages and lists requirements the next audit checks.
 4. **Fixes in batches.** Ranked by what they are worth. You approve or reject each batch. Approved
    batches are applied and re-checked. Rejected ones are remembered and not raised again.
-5. **Re-audit.** Any later run compares against the last one.
+5. **New pages.** For a page the strategy says is missing, it asks you for what only you know
+   (real cases, your own numbers, your views), agrees an outline, and drafts from that alone. One
+   page at a time. It marks a missing fact instead of making one up, and tells you when a page
+   is not worth writing.
+6. **Re-audit.** Any later run compares against the last one.
 
 ## What it writes
 
@@ -122,7 +127,8 @@ seo/
   strategy.md
   decisions.md
   audits/      one report per run
-  findings/    the raw results of each run
+  findings/    the raw results of each audit
+  briefs/      your answers and the draft for each new page
   data/        exports you add, such as Search Console CSV files
   cache/
 ```

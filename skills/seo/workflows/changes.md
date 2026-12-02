@@ -63,7 +63,10 @@ get from the site or the person.
 
 - Edit only what the approved batch covers.
 - One batch at a time, as each is approved. After each, re-run the script and confirm the
-  findings it targeted are gone and nothing new appeared. If the site has to be rebuilt for that, rebuild it. If the fix
+  findings it targeted are gone and nothing new appeared. Write these re-checks to
+  `seo/cache/recheck-<date>-<batch>.json`, never to `seo/findings/`. That folder holds one file
+  per audit, and the next run compares against it. A re-check saved there would become the
+  starting point, and the next run would show nothing as fixed. If the site has to be rebuilt for that, rebuild it. If the fix
   only shows on the live site after a deploy, say so and do not claim it as fixed.
 - Run the project's own checks (typecheck, lint, tests, build) if it has them.
 - Do not commit, push or deploy. Tell the person what changed and leave that to them.
@@ -85,3 +88,10 @@ set to their build command and the folder it writes to. Nothing else in it needs
 Then close with one short message: which batches were applied, what was verified, what still
 needs a deploy to confirm, and that running the skill again later will show what moved. A few
 lines. The detail is in `seo/decisions.md` and the report.
+
+## 7. Pages to write
+
+If the strategy's "Write" list has a page in it that `seo/decisions.md` does not mark as
+rejected, end that closing message with one question: work on the first of them now? Name the
+page. On a yes, go to `workflows/new-page.md`. On a no, leave it. It is offered again on the
+next run, once.
