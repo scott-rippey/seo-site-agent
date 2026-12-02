@@ -26,7 +26,11 @@ If it has, say what changed.
 ## 2. Rank them
 
 Order the batches by what they are worth, most valuable first, and number them in that order:
-B1 is the most valuable, B2 the next. Each run numbers its batches from B1. For each, state:
+B1 is the most valuable, B2 the next. Batch codes belong to the audit, like finding codes: each
+audit's batches number from B1. If you come back to the same audit in a later session, with no
+new audit in between, read that audit's heading in `seo/decisions.md` first. Batches already
+recorded there keep their codes, and any batch you add takes the next free number. One code
+never means two different batches under one audit. For each, state:
 
 - **What it fixes**, in one plain sentence.
 - **Why it matters**: what goes wrong today because of it.

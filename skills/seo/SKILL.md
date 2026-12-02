@@ -52,8 +52,8 @@ This is the rule people notice most. The reports are long so that the conversati
   before F2. If the person asks for one out of turn, give it, then return to the lowest number
   not yet covered and say which that is. Within one run, never renumber once a code has
   been shown: something found later in the same run takes the next free number, and you say
-  so. A new audit on a later run starts again from F1 and B1, sorted afresh, so the order
-  always holds. When you mention a code from an earlier run, give that audit's date with it.
+  so. A new audit starts again from F1 and B1, sorted afresh, so the order always holds.
+  Codes belong to the audit: returning to the same audit in a later session keeps its codes. When you mention a code from an earlier run, give that audit's date with it.
 - **Say how many are left.** End with "(3 more)" so they know where they are.
 - **If they ask for the whole list, give it**, as one line per item. The rule is about what you
   volunteer, not about what you refuse.

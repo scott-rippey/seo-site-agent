@@ -58,7 +58,8 @@ copies only that folder.
    the agent goes through them 1, 2, 3 with no jumps. Decided by the owner after a tester got
    findings out of order. Any step that lists items must say how they are sorted before they
    are numbered. Each audit numbers afresh from F1 and B1 (default I picked, so the order
-   holds on a re-audit too). The script's `key` identifies a finding across audits, and
+   holds on a re-audit too). The unit is the audit, never the session: a later session on the
+   same audit keeps its codes and continues from the next free one. The script's `key` identifies a finding across audits, and
    `seo/decisions.md` dates its codes.
 
 1. **A fact needs a primary source.** Google Search Central, web.dev, the HTML standard, or the
