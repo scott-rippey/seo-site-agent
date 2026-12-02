@@ -64,12 +64,15 @@ site does not have to be live.
 Turn on automatic updates once: type `/plugin`, open the **Marketplaces** tab, select
 `seo-site-agent`, and switch auto-update on.
 
-Or update by hand, in a terminal (not inside Claude Code):
+Or update by hand, in a terminal (not inside Claude Code). Both lines are needed: the first
+fetches the list of versions, the second installs the new one.
 
 ```
 claude plugin marketplace update seo-site-agent
 claude plugin update seo-site-agent@seo-site-agent
 ```
+
+Then type `/reload-plugins` in Claude Code, or restart it.
 
 To remove it: `claude plugin uninstall seo-site-agent@seo-site-agent`
 

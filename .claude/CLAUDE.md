@@ -127,6 +127,11 @@ it afterwards removes the installed plugin too.
 
 ## Releasing
 
+Users on a manual update need both commands, in this order: `claude plugin marketplace update
+seo-site-agent`, then `claude plugin update seo-site-agent@seo-site-agent`. Tested on 2026-12-02
+in an isolated config folder: with the catalog at the old version, `update` alone answered
+"already at the latest version". Do not shorten the README to one command.
+
 A version is released when its tag is pushed. Commits made before the tag exists are part of that
 version, so they do not need a further bump. Once a version is tagged, any change to what users
 receive needs a new version.
@@ -166,7 +171,3 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 - From the coverage research, still to do: robots.txt blocking the CSS and JavaScript pages need,
   redirects to the home page for removed pages, sitemap size limits, title rewrite triggers,
   site name data, lazy-loading pitfalls, and the paginated-series exception for duplicate titles.
-- Unproven: whether `claude plugin update` alone finds a new version, or needs
-  `claude plugin marketplace update` first. Claude Code's docs do not say. Test at the next
-  release by running `update` alone on a machine still on the old version, then make the README
-  list only what is needed.
