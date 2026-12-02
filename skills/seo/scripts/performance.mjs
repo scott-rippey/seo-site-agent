@@ -47,6 +47,7 @@ function summarise(url, device, results2) {
       values: numbers,
       worst: worstOf(numbers),
       rating: rate(mid, good, poor),
+      bestRating: rate(numbers.length ? Math.min(...numbers) : null, good, poor),
       worstRating: rate(worstOf(numbers), good, poor)
     };
   };
@@ -56,8 +57,8 @@ function summarise(url, device, results2) {
   const unstable = [
     ["Largest contentful paint", lcp, " s"],
     ["Cumulative layout shift", cls, ""]
-  ].filter(([, metric]) => metric.rating !== metric.worstRating).map(
-    ([name, metric, unit]) => `${name} was ${metric.values.join(", ")}${unit} across the runs: the median rates "${metric.rating}" and the worst run rates "${metric.worstRating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`
+  ].filter(([, metric]) => metric.bestRating !== metric.worstRating).map(
+    ([name, metric, unit]) => `${name} was ${metric.values.join(", ")}${unit} across the runs: the best run rates "${metric.bestRating}", the worst rates "${metric.worstRating}", and the median rates "${metric.rating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`
   );
   const measuredUrl = results2[0] ? landedOn(results2[0], url) : url;
   const redirected = !samePage(url, measuredUrl);

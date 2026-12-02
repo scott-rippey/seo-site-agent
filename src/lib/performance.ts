@@ -20,7 +20,8 @@ interface Metric {
 
 interface RatedMetric extends Metric {
   rating: Rating;
-  /** The rating of the worst run. Differs from `rating` when the runs disagree. */
+  /** The ratings of the best and worst runs. They differ when the runs cross a threshold. */
+  bestRating: Rating;
   worstRating: Rating;
 }
 
@@ -121,6 +122,7 @@ export function summarise(
       values: numbers,
       worst: worstOf(numbers),
       rating: rate(mid, good, poor),
+      bestRating: rate(numbers.length ? Math.min(...numbers) : null, good, poor),
       worstRating: rate(worstOf(numbers), good, poor),
     };
   };
@@ -133,10 +135,12 @@ export function summarise(
       ["Cumulative layout shift", cls, ""],
     ] as const
   )
-    .filter(([, metric]) => metric.rating !== metric.worstRating)
+    // Best against worst, not median against worst: two bad runs and one good one have a bad
+    // median and a bad worst, and the good run is still the sign of a timing-dependent cause.
+    .filter(([, metric]) => metric.bestRating !== metric.worstRating)
     .map(
       ([name, metric, unit]) =>
-        `${name} was ${metric.values.join(", ")}${unit} across the runs: the median rates "${metric.rating}" and the worst run rates "${metric.worstRating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`,
+        `${name} was ${metric.values.join(", ")}${unit} across the runs: the best run rates "${metric.bestRating}", the worst rates "${metric.worstRating}", and the median rates "${metric.rating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`,
     );
   const measuredUrl = results[0] ? landedOn(results[0], url) : url;
   const redirected = !samePage(url, measuredUrl);

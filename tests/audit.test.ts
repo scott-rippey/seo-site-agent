@@ -544,6 +544,15 @@ test("performance summary: median of the runs, rated against the published thres
   assert.equal(flicker.metrics.cumulativeLayoutShift.rating, "good");
   assert.equal(flicker.metrics.cumulativeLayoutShift.worstRating, "needs improvement");
   assert.equal(flicker.unstable.length, 1);
+  // A bad median does not hide it either: two poor loads and one good one still disagree.
+  const mostlyBad = summarise("https://a.test/", "mobile", [
+    run(1000, 0.3, 10),
+    run(1000, 0.3, 10),
+    run(1000, 0.05, 10),
+  ]);
+  assert.equal(mostlyBad.metrics.cumulativeLayoutShift.rating, "poor");
+  assert.equal(mostlyBad.metrics.cumulativeLayoutShift.bestRating, "good");
+  assert.equal(mostlyBad.unstable.length, 1);
   // Trap: runs that differ but stay on the same side of the threshold are ordinary variation.
   assert.deepEqual(
     summarise("https://a.test/", "mobile", [run(900, 0.01, 10), run(1400, 0.04, 90)]).unstable,
