@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.7 (2026-12-02)
+
+- The speed test now lists every run's value and the worst run, not only the median, and says
+  when the runs fall on different sides of a threshold. On a real site a layout shift that
+  happened on some loads and not others was measured, re-tested clean, and wrongly taken as
+  fixed. A problem that comes and goes is now reported as one.
+- A speed finding counts as fixed only when its cause was found and removed. A better number
+  on a re-test with no change to explain it stays open.
+- README shortened to the steps needed to start, with tested update steps.
+
 ## 0.1.6 (2026-12-02)
 
 - New step: writing a page the strategy says is missing. One page at a time. The agent checks

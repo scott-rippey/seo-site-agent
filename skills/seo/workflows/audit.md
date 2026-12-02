@@ -48,7 +48,8 @@ it opens the address in a real browser.
 node <skill folder>/scripts/performance.mjs --url https://example.com/ --out seo/cache/performance-home.json
 ```
 
-It runs Google's Lighthouse three times in headless Chrome and gives the median: largest
+It runs Google's Lighthouse three times in headless Chrome and gives, for each measure, the
+median, every run's value and the worst run: largest
 contentful paint, cumulative layout shift, and total blocking time, each rated against the
 thresholds in `references/facts.md`. The first run downloads Lighthouse, which takes a minute.
 
@@ -60,7 +61,13 @@ If the result has `redirected: true`, the numbers are for `measuredUrl`, not the
 asked for. Check that it is the page you meant before reporting them. Each metric has `runsUsed`:
 if it is lower than `runs`, say so.
 
-A metric the script rates worse than "good" is a finding like any other. Give it a code in the
+Read `unstable` first. If it has a line, the runs fell on different sides of a threshold: the
+page was fine on some loads and not on others. That is a real problem that the median hides.
+Treat the worst run as the measurement, say that it happens on some loads, and look in part 2
+for a cause that depends on timing: something sized or placed by JavaScript after the page
+first appears, a late-loading font or image, a banner that arrives after the content.
+
+A metric the script rates worse than "good", in its median or its worst run, is a finding like any other. Give it a code in the
 report (F-number), the page, the measured value, the threshold, and a batch (`performance`),
 and find its cause in part 2. Without that, nothing carries it into the fixes. If the cause is
 something the owner has said stays (an animation, a 3D scene), record that in the report and do

@@ -529,6 +529,26 @@ test("performance summary: median of the runs, rated against the published thres
   assert.equal(summary.metrics.cumulativeLayoutShift.median, 0.11);
   assert.equal(summary.metrics.cumulativeLayoutShift.rating, "needs improvement");
   assert.equal(summary.metrics.totalBlockingTimeMs.median, 300);
+  // Every run is listed, so a value that comes and goes is visible.
+  assert.deepEqual(summary.metrics.cumulativeLayoutShift.values, [0.3, 0.05, 0.11]);
+  assert.equal(summary.metrics.cumulativeLayoutShift.worst, 0.3);
+  assert.equal(summary.metrics.cumulativeLayoutShift.worstRating, "poor");
+  assert.equal(summary.unstable.length, 2);
+  assert.match(summary.unstable[1] ?? "", /0\.3, 0\.05, 0\.11/);
+  // The case from a real site: a layout shift on one load in three. The median alone says good.
+  const flicker = summarise("https://a.test/", "mobile", [
+    run(1000, 0, 10),
+    run(1000, 0.146, 10),
+    run(1000, 0, 10),
+  ]);
+  assert.equal(flicker.metrics.cumulativeLayoutShift.rating, "good");
+  assert.equal(flicker.metrics.cumulativeLayoutShift.worstRating, "needs improvement");
+  assert.equal(flicker.unstable.length, 1);
+  // Trap: runs that differ but stay on the same side of the threshold are ordinary variation.
+  assert.deepEqual(
+    summarise("https://a.test/", "mobile", [run(900, 0.01, 10), run(1400, 0.04, 90)]).unstable,
+    [],
+  );
   assert.equal(summary.kind, "lab");
   assert.equal(summary.metrics.largestContentfulPaintSeconds.runsUsed, 3);
   assert.equal(summary.redirected, false);

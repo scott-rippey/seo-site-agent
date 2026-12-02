@@ -13,6 +13,15 @@ interface Metric {
   median: number | null;
   /** How many of the runs produced this metric. The median is taken over these only. */
   runsUsed: number;
+  /** Each run's value, in the order the runs were made. */
+  values: number[];
+  worst: number | null;
+}
+
+interface RatedMetric extends Metric {
+  rating: Rating;
+  /** The rating of the worst run. Differs from `rating` when the runs disagree. */
+  worstRating: Rating;
 }
 
 export interface PerformanceSummary {
@@ -26,10 +35,15 @@ export interface PerformanceSummary {
   kind: "lab";
   note: string;
   metrics: {
-    largestContentfulPaintSeconds: Metric & { rating: Rating };
-    cumulativeLayoutShift: Metric & { rating: Rating };
+    largestContentfulPaintSeconds: RatedMetric;
+    cumulativeLayoutShift: RatedMetric;
     totalBlockingTimeMs: Metric;
   };
+  /**
+   * One line for each metric whose runs fell on different sides of a threshold. The median
+   * hides a problem that shows on only some loads, so these must reach the report.
+   */
+  unstable: string[];
 }
 
 const median = (numbers: number[]): number | null => {
@@ -94,14 +108,36 @@ export function summarise(
     results
       .map((result) => result.audits?.[audit]?.numericValue)
       .filter((value): value is number => typeof value === "number" && Number.isFinite(value));
-  const lcpValues = values("largest-contentful-paint");
-  const clsValues = values("cumulative-layout-shift");
-  const tbtValues = values("total-blocking-time");
-  const lcpMs = median(lcpValues);
-  const lcp = lcpMs === null ? null : Math.round(lcpMs / 10) / 100;
-  const clsRaw = median(clsValues);
-  const cls = clsRaw === null ? null : Math.round(clsRaw * 1000) / 1000;
+  const worstOf = (numbers: number[]) => (numbers.length ? Math.max(...numbers) : null);
+  // Rounded once per run, so the median, the worst and the listed values all agree.
+  const lcpValues = values("largest-contentful-paint").map((ms) => Math.round(ms / 10) / 100);
+  const clsValues = values("cumulative-layout-shift").map((v) => Math.round(v * 1000) / 1000);
+  const tbtValues = values("total-blocking-time").map((ms) => Math.round(ms));
+  const rated = (numbers: number[], good: number, poor: number): RatedMetric => {
+    const mid = median(numbers);
+    return {
+      median: mid === null ? null : Math.round(mid * 1000) / 1000,
+      runsUsed: numbers.length,
+      values: numbers,
+      worst: worstOf(numbers),
+      rating: rate(mid, good, poor),
+      worstRating: rate(worstOf(numbers), good, poor),
+    };
+  };
+  const lcp = rated(lcpValues, 2.5, 4);
+  const cls = rated(clsValues, 0.1, 0.25);
   const tbt = median(tbtValues);
+  const unstable = (
+    [
+      ["Largest contentful paint", lcp, " s"],
+      ["Cumulative layout shift", cls, ""],
+    ] as const
+  )
+    .filter(([, metric]) => metric.rating !== metric.worstRating)
+    .map(
+      ([name, metric, unit]) =>
+        `${name} was ${metric.values.join(", ")}${unit} across the runs: the median rates "${metric.rating}" and the worst run rates "${metric.worstRating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`,
+    );
   const measuredUrl = results[0] ? landedOn(results[0], url) : url;
   const redirected = !samePage(url, measuredUrl);
   return {
@@ -118,20 +154,15 @@ export function summarise(
         : "") +
       "A lab test run from this machine on a simulated connection. It is not what real visitors experienced. Interaction to Next Paint cannot be measured in a lab; total blocking time is the nearest lab measure. Google uses real-visitor data, which needs Search Console or the Chrome UX Report.",
     metrics: {
-      largestContentfulPaintSeconds: {
-        median: lcp,
-        runsUsed: lcpValues.length,
-        rating: rate(lcp, 2.5, 4),
-      },
-      cumulativeLayoutShift: {
-        median: cls,
-        runsUsed: clsValues.length,
-        rating: rate(cls, 0.1, 0.25),
-      },
+      largestContentfulPaintSeconds: lcp,
+      cumulativeLayoutShift: cls,
       totalBlockingTimeMs: {
         median: tbt === null ? null : Math.round(tbt),
         runsUsed: tbtValues.length,
+        values: tbtValues,
+        worst: worstOf(tbtValues),
       },
     },
+    unstable,
   };
 }

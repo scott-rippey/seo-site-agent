@@ -76,6 +76,10 @@ get from the site or the person.
   They are confirmed by an audit of the live site after the deploy.
 - If a batch targeted a speed finding, run `performance.mjs` on that page again once the change
   is live, and report the before and after. Until then it is unconfirmed.
+- A speed finding is fixed when its cause was found and removed, and the measurement then
+  agrees. A better number on a re-test, with no change that explains it, is not a fix: lab
+  measurements vary from run to run, and a problem that depends on timing comes and goes. Say
+  "measured better, cause not found" and keep the finding open.
 - Run the project's own checks (typecheck, lint, tests, build) if it has them.
 - Do not commit, push or deploy. Tell the person what changed and leave that to them.
 - Never create pages in bulk.
