@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-02)
+
+- A strategy playbook, `references/strategy.md`, rebuilt from the original system's knowledge
+  base. It keeps what Google documents apart from common practice and leaves out advice Google's
+  documentation does not support.
+- The strategy step explains the trade-off behind each real choice and gives a recommendation.
+
 ## 0.1.0 (2026-12-02)
 
 - First version. One skill, `seo`, with a fixed flow: audit, interview, strategy, changes in

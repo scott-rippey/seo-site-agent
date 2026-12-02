@@ -108,6 +108,7 @@ Then go to `workflows/audit.md`.
   Run them with Node and the absolute path.
 - `references/facts.md` current SEO facts with sources. `references/structured-data.md` which
   types Google supports and what each requires. `references/ai-search.md` AI crawlers.
+  `references/strategy.md` the playbook for choosing searches and planning pages.
   `references/frameworks.md` per-framework notes. `references/search-console.md` the
   step-by-step for setting up Google Search Console. `references/judgment.md` how to grade what
   scripts cannot.

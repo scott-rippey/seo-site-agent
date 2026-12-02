@@ -3,6 +3,10 @@
 Write `seo/strategy.md` from `templates/strategy.md`, using the audit and the interview together.
 Neither alone is enough: the audit shows what exists, the interview shows what it is for.
 
+Read `references/strategy.md` first. It is the playbook: how to pick searches, match them to
+pages, and what applies to each kind of site, with what Google says kept apart from what is
+only common practice.
+
 ## How to build it
 
 1. **Map searches to pages.** For each phrase the person gave, and each query in their Search
@@ -25,6 +29,10 @@ Neither alone is enough: the audit shows what exists, the interview shows what i
   none of these.
 - Estimated search volumes or difficulty scores without a named source.
 - Advice that `references/facts.md` marks as retired.
+
+Where there is a real choice to make (which search a page should serve, whether to merge two
+pages, whether to write something new), explain the trade-off in a sentence: what it costs and
+what it could bring. Give your recommendation.
 
 Show the person the strategy in a short summary and ask for corrections before moving on. It is
 their strategy. Then go to `workflows/changes.md`.

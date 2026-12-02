@@ -107,6 +107,17 @@ files and opens an issue when one has moved or gone. That issue means: run
 6. Tag that commit `vX.Y.Z` and push the tag. The pull request check that users copy is pinned to
    it, so the tag must exist.
 
+## Where the old system went
+
+The original two-part system (a Claude Desktop strategist and a Claude Code audit agent) was
+rebuilt into this one. Its audit prompt became `workflows/audit.md` and the scripts. Its
+strategist prompt became `workflows/interview.md` and `workflows/strategy.md`. Its knowledge base
+and reasoning notes became `references/strategy.md`, with every claim either tied to a primary
+source or labelled as practice. Left out because Google's documentation contradicts or does not
+support them: word-count targets per content type, a fixed number of pages per topic cluster,
+"LSI keywords", volume and difficulty bands presented as data, FAQ and How-to markup for rich
+results, and domain authority, bounce rate and dwell time as ranking factors.
+
 ## Not built yet
 
 - The Search Console import is tested on made-up files only. It has not read a real export yet.
