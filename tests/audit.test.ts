@@ -421,6 +421,11 @@ test("the built script: page cap is validated and a folder's real address is wor
   assert.equal(bad.status, 2);
   assert.match(String(bad.stderr), /whole number/);
 
+  // An empty folder is an error, never a clean audit.
+  const empty = spawnSync("node", [script, "--dir", tempDir()]);
+  assert.equal(empty.status, 1);
+  assert.match(String(empty.stderr), /No pages found/);
+
   // Pages that name a production address are matched to the files in the folder.
   const dir = tempDir();
   mkdirSync(join(dir, "about"));

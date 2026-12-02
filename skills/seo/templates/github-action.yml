@@ -40,6 +40,8 @@ jobs:
         with:
           name: site-${{ matrix.side }}
           path: ${{ env.BUILD_DIR }}
+          # A build that produces nothing must fail here, not pass as "no problems found".
+          if-no-files-found: error
 
   audit:
     needs: build

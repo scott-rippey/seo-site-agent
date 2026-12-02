@@ -83,6 +83,16 @@ if (input.refused) {
   process.exit(1);
 }
 
+// An audit of nothing must not read as a clean result.
+if (input.pages.size === 0) {
+  console.error(
+    input.mode === "directory"
+      ? `No pages found in ${values.dir}. Expected an index.html there.`
+      : `No pages could be read at ${input.origin}.`,
+  );
+  process.exit(1);
+}
+
 const notRun: string[] = [];
 if (input.mode === "directory") {
   notRun.push(

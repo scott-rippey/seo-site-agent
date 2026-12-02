@@ -111,7 +111,8 @@ files and opens an issue when one has moved or gone. That issue means: run
 
 - The Search Console import is tested on made-up files only. It has not read a real export yet.
 - A performance check (Core Web Vitals are not measured).
-- The GitHub Action template has been tested as two local script runs only, never on GitHub.
+- The GitHub Action template has never run on GitHub. Its scripts and the comparison are tested
+  locally.
 - Eval cases for `claude plugin eval`.
 - From the coverage research, still to do: robots.txt blocking the CSS and JavaScript pages need,
   redirects to the home page for removed pages, sitemap size limits, title rewrite triggers,
