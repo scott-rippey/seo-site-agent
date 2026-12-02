@@ -5,6 +5,8 @@ cannot rank the fixes or say which pages matter.
 
 ## How to ask
 
+- Number the questions as you ask them, Q1, Q2, Q3, in the order asked, and say roughly how
+  many are left.
 - One question at a time, in one short message. Wait for the answer. Do not explain why you are
   asking unless they ask.
 - Never ask what the audit or the code already answered. Say what you found and ask the person to

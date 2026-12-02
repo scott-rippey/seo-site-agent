@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8 (2026-12-02)
+
+- Findings, batches and questions are now numbered in the order they are gone through. F1 is
+  the most serious finding, B1 the most valuable batch, and the agent takes them 1, 2, 3 with
+  no jumps. Before, the codes were given in one order and talked through in another.
+
 ## 0.1.7 (2026-12-02)
 
 - The speed test now lists every run's value and the worst run, not only the median, and says

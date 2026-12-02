@@ -25,7 +25,9 @@ If it has, say what changed.
 
 ## 2. Rank them
 
-Order the batches by what they are worth, most valuable first. For each, state:
+Order the batches by what they are worth, most valuable first, and number them in that order:
+B1 is the most valuable, B2 the next. On a later run, continue from the highest batch code in
+`seo/decisions.md`. For each, state:
 
 - **What it fixes**, in one plain sentence.
 - **Why it matters**: what goes wrong today because of it.
@@ -36,7 +38,8 @@ Do not attach a traffic or ranking number to a batch. You do not have one.
 
 ## 3. Ask
 
-Take the batches one at a time, most valuable first. Never show them all at once.
+Take the batches one at a time, in number order: B1, B2, B3. Never show them all at once, and
+never skip ahead or go back.
 
 First say how many batches there are, in one line. Then, for each batch, one short message:
 

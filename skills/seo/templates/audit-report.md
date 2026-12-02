@@ -21,9 +21,10 @@ evidence.>
 
 ## Findings
 
-Ordered by severity. One entry per cause, not per page.
+One entry per cause, not per page. Sorted most serious first, then numbered in that order, so
+F1 is the most important and the codes run F1, F2, F3 down the page with none skipped.
 
-### <Finding title>
+### F1. <Finding title>
 
 - Severity: <high, medium, low>
 - Pages affected: <list or count>

@@ -54,6 +54,10 @@ copies only that folder.
    person to answer. Decided by the owner after the first live run, where a long summary was
    hard to manage. Any new step added to a workflow must say what its one short message is. Do
    not add a step that reports several things at once.
+   **Codes are the order.** F1 is the most serious finding and B1 the most valuable batch, and
+   the agent goes through them 1, 2, 3 with no jumps. Decided by the owner after a tester got
+   findings out of order. Any step that lists items must say how they are sorted before they
+   are numbered.
 
 1. **A fact needs a primary source.** Google Search Central, web.dev, the HTML standard, or the
    vendor's own page, fetched on the day. No SEO blogs. Add the address and update the checked

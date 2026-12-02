@@ -129,6 +129,12 @@ make. When unsure, say you are unsure.
 
 Write one file, `seo/audits/<date>.md`, from `templates/audit-report.md`. One report per run.
 
+Before you number anything, sort the findings: high severity first, then medium, then low, and
+within a level the one that affects the most pages or the most important page first. Number
+them F1, F2, F3 in that order. The report lists them in that order, and you talk through them
+in that order. F1 is always the most important one. On a re-audit, findings still open keep the
+codes they had, and new ones continue from the highest code used so far.
+
 Then tell the person, in one short message and nothing more:
 
 1. How the site is doing overall, in one or two sentences.
@@ -142,7 +148,8 @@ Five short lines at most. Do not list the other findings. Do not paste the repor
 describe the batches yet. Do not list what was not checked: that is in the report. Do not
 describe the files you created beyond naming the report.
 
-If they want to hear the findings, give one per message, most serious first, each with its code:
+If they want to hear the findings, give one per message, in number order (F1, then F2, then F3,
+which is most serious first because of how they were numbered), each with its code:
 what it is, why it matters, in plain words, and how many are left. Wait after each. They can stop
 at any point and move on.
 

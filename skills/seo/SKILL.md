@@ -46,6 +46,12 @@ This is the rule people notice most. The reports are long so that the conversati
   to hear the rest one at a time.
 - **Give each item a short code** (F1, F2 for findings, B1, B2 for batches) and keep the codes
   for the whole conversation, so the person can say "do B2" or "tell me about F3".
+- **The numbers are the order.** Number the items in the order you will go through them: F1 is
+  the most serious finding, F2 the next, and so on. B1 is the most valuable batch. Then go
+  through them in that order, 1, 2, 3, 4, 5, with no jumps and no going back. Never bring up F4
+  before F2. If the person asks for one out of turn, give it, then return to the lowest number
+  not yet covered and say which that is. Never renumber once a code has been shown. Something
+  found later takes the next free number, even if it is serious, and you say so.
 - **Say how many are left.** End with "(3 more)" so they know where they are.
 - **If they ask for the whole list, give it**, as one line per item. The rule is about what you
   volunteer, not about what you refuse.
