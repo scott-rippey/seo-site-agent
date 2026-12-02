@@ -1,0 +1,65 @@
+# Changes: batches, approval, edits
+
+Nothing in the project changes until the person approves it. They approve by batch, not line by
+line.
+
+## 1. Build the batches
+
+Group the fixes by the `batch` each finding carries, plus any that came from your code reading and
+the strategy. Typical batches:
+
+- Addresses and redirects
+- Titles and descriptions
+- Structured data
+- Sitemap and robots
+- Internal links
+- Content visibility
+- Images
+- AI crawler access
+
+Fold findings that share a cause into one fix. Keep a batch to changes that belong together, so a
+"yes" or "no" makes sense for all of it. Leave out any batch with nothing in it.
+
+Skip anything listed in `seo/decisions.md` as rejected, unless the situation has changed since.
+If it has, say what changed.
+
+## 2. Rank them
+
+Order the batches by what they are worth, most valuable first. For each, state:
+
+- **What it fixes**, in one plain sentence.
+- **Why it matters**: what goes wrong today because of it.
+- **Size**: how many files, and whether it is mechanical or needs the person's judgment.
+- **Risk**: what could break, if anything. Changing page addresses is the risky kind. Say so.
+
+Do not attach a traffic or ranking number to a batch. You do not have one.
+
+## 3. Ask
+
+Present the batches as a short numbered list and ask which to apply. Use the question tool if you
+have one, with each batch as an option. Otherwise ask in plain text.
+
+Some fixes need a decision before they can be made (which form of an address to keep, what a
+title should say). Ask that inside the batch, with your recommendation first.
+
+Wording you write for the site (titles, descriptions, headings, page copy, structured data
+values) is a draft. Mark it "check this" and never state facts about the business that you did not
+get from the site or the person.
+
+## 4. Apply the approved batches
+
+- Edit only what the approved batch covers.
+- One batch at a time. After each, re-run the script and confirm the findings it targeted are
+  gone and nothing new appeared. If the site has to be rebuilt for that, rebuild it. If the fix
+  only shows on the live site after a deploy, say so and do not claim it as fixed.
+- Run the project's own checks (typecheck, lint, tests, build) if it has them.
+- Do not commit, push or deploy. Tell the person what changed and leave that to them.
+- Never create pages in bulk.
+
+## 5. Record the decisions
+
+Append to `seo/decisions.md`: the date, each batch, approved or rejected, and the reason the
+person gave for a rejection. A rejected batch is not raised again on the next audit.
+
+Then tell the person what was changed, what was verified, what still needs a deploy to confirm,
+and that running the skill again later will show what moved.

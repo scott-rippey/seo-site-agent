@@ -1,0 +1,31 @@
+name: Source check
+
+# Once a month, fetch every source address the reference files cite. A page that has moved or
+# gone is the sign that a fact may be out of date and the research pass should be run.
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: check
+        run: node maintenance/check-sources.mjs > report.txt 2>&1
+        continue-on-error: true
+      - if: steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Source pages changed: run the research pass" \
+            --body "$(printf 'The monthly source check found pages that moved or no longer load.\n\n```\n%s\n```\n\nSee maintenance/research-pass.md.' "$(cat report.txt)")"

@@ -1,0 +1,117 @@
+export type Severity = "high" | "medium" | "low" | "info";
+
+export type Batch =
+  | "urls-and-redirects"
+  | "titles-and-descriptions"
+  | "structured-data"
+  | "sitemap-and-robots"
+  | "internal-links"
+  | "content-visibility"
+  | "images"
+  | "ai-crawlers";
+
+export interface Finding {
+  /** Stable rule id, e.g. "canonical-redirects". */
+  rule: string;
+  /** rule + subject. Two audits are compared on this, so it must not contain dates or counts. */
+  key: string;
+  severity: Severity;
+  batch: Batch;
+  title: string;
+  detail: string;
+  evidence: Record<string, string | number | string[]>;
+}
+
+export interface Hop {
+  url: string;
+  status: number;
+}
+
+export interface FetchResult {
+  requested: string;
+  /** Every response in order; the last one is the final answer. */
+  hops: Hop[];
+  status: number;
+  finalUrl: string;
+  contentType: string;
+  /** The X-Robots-Tag response header, when the final response had one. */
+  xRobotsTag: string;
+  body: string;
+  error?: string;
+}
+
+export interface JsonLdBlock {
+  raw: string;
+  data?: unknown;
+  error?: string;
+}
+
+export interface PageFacts {
+  url: string;
+  htmlBytes: number;
+  lang: string | null;
+  title: string | null;
+  titleCount: number;
+  description: string | null;
+  /** Every robots rule in the page: meta robots and meta googlebot, joined. */
+  robotsMeta: string | null;
+  canonical: string | null;
+  canonicalCount: number;
+  /** The canonical href exactly as written. */
+  canonicalRaw: string | null;
+  canonicalInHead: boolean;
+  /** First element in <head> that does not belong there, if tags that matter come after it. */
+  headBrokenBy: string | null;
+  hreflang: { lang: string; href: string }[];
+  hasFavicon: boolean;
+  metaRefresh: string | null;
+  /** <a> elements a crawler cannot follow: no href, or a javascript: href. */
+  uncrawlableLinks: number;
+  /** Scripts, stylesheets and frames loaded over http from an https page. */
+  insecureResources: string[];
+  ogUrl: string | null;
+  ogImage: string | null;
+  h1: string[];
+  /** Words of visible text in the HTML as served, before any JavaScript runs. */
+  words: number;
+  visibleText: string;
+  scripts: number;
+  /** Absolute URLs, fragment removed, as written in the page (not followed). */
+  links: string[];
+  images: { src: string; alt: string | null; hasSize: boolean }[];
+  jsonLd: JsonLdBlock[];
+}
+
+export interface SitemapEntry {
+  loc: string;
+  lastmod: string | null;
+  hasPriority: boolean;
+  hasChangefreq: boolean;
+}
+
+export interface AuditInput {
+  origin: string;
+  mode: "live" | "directory";
+  pages: Map<string, { fetch: FetchResult; facts: PageFacts | null }>;
+  /** Resolution of every URL the site points at (links, canonicals, sitemap entries). */
+  targets: Map<string, FetchResult>;
+  sitemap: { url: string; found: boolean; entries: SitemapEntry[] };
+  robots: { found: boolean; body: string; status: number; isHtml: boolean; bytes: number };
+  probes: {
+    missingPageStatus: number | null;
+    httpToHttps: Hop[] | null;
+    altHost: Hop[] | null;
+  };
+  truncated: boolean;
+}
+
+export interface AuditOutput {
+  schema: 1;
+  tool: string;
+  origin: string;
+  mode: "live" | "directory";
+  pagesChecked: string[];
+  truncated: boolean;
+  notRun: string[];
+  findings: Finding[];
+}

@@ -1,0 +1,12 @@
+{
+  "name": "seo-site-agent",
+  "version": "0.1.0",
+  "description": "An SEO expert for your codebase. Audits the code and the live site with scripted checks, asks what the code cannot show, writes a strategy, and applies fixes in batches you approve.",
+  "license": "MIT",
+  "keywords": ["seo", "audit", "sitemap", "structured-data", "technical-seo"],
+  "author": {
+    "name": "Scott Rippey",
+    "url": "https://github.com/scott-rippey"
+  },
+  "repository": "https://github.com/scott-rippey/seo-site-agent"
+}

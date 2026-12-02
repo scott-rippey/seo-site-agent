@@ -1,0 +1,83 @@
+# Audit
+
+The audit has five parts, in this order. Do not write the report until part 5.
+
+## 1. Scripted checks
+
+Run the script against the best target available. Use today's date in the file name.
+
+Live site:
+
+```
+node <skill folder>/scripts/audit-site.mjs --url https://example.com --out seo/findings/2026-01-31.json
+```
+
+Not live, but there is a folder of built HTML (build the site first if the project has a build
+command and the folder is missing or stale):
+
+```
+node <skill folder>/scripts/audit-site.mjs --dir build/client --out seo/findings/2026-01-31.json
+```
+
+If both exist, run the live one. It sees redirects and status codes, which a folder cannot show.
+
+The output has `findings`, `pagesChecked` and `notRun`. Each finding has a `rule`, a `severity`, a
+`batch`, and `evidence`. Read the whole file. Do not re-derive these checks by hand, and do not
+drop a finding because it looks minor.
+
+If the script stops at its page limit (`truncated: true`), say so in the report and offer to
+re-run with a higher `--max-pages`.
+
+## 2. Find the cause in the code
+
+A finding says what is wrong on the page. The fix lives in the code. For each rule that fired,
+find where the value comes from and record the file and line. Use `references/frameworks.md` to
+know where to look.
+
+Group findings that share one cause. Seven pages with a canonical that redirects are usually one
+line in one helper, and that is one fix, not seven.
+
+Also read the code for what a page fetch cannot show:
+
+- Is the sitemap written by hand or generated at build time? Compare its dates with the git
+  history of the pages they describe.
+- Are titles and descriptions set per page, or inherited from one default?
+- Are there routes that exist in the code but that no page links to and the sitemap omits?
+- Is anything set to `noindex`, or blocked, by an environment check that could fire in production?
+
+Fetch the framework's own documentation for the version in the project before you say how
+something should be done in it. `references/frameworks.md` has the addresses.
+
+## 3. Judgment
+
+Grade what scripts cannot, using `references/judgment.md`. It covers whether each page's title and
+heading say what the page is about, whether the content answers what a searcher would want,
+whether it shows first-hand knowledge, and whether pages compete with each other for the same
+search. "Unknown" is an allowed grade. Use it when you cannot tell.
+
+Fit the audit to the kind of site. Work out which it is (a store, a local business, a blog or
+content site, a software product, a portfolio or service site) and apply the matching section of
+`references/judgment.md`.
+
+## 4. Verify
+
+Before writing anything, go through every finding and every recommendation you intend to make:
+
+- Open the evidence again. Does it still say what you think it says?
+- Is the thing you are about to recommend already in place? If yes, drop it.
+- Is it something `references/facts.md` marks as retired or as having no effect? If yes, drop it,
+  or say plainly that it is harmless and not worth doing.
+- Could this be a deliberate choice (a blocked crawler, a page left out of the sitemap)? Then
+  report it as a question, not a fault.
+
+Recommending a fix for something that is not broken is the most damaging mistake an audit can
+make. When unsure, say you are unsure.
+
+## 5. Report
+
+Write one file, `seo/audits/<date>.md`, from `templates/audit-report.md`. One report per run.
+
+Then give the person a short summary in the conversation: the three or four things that matter
+most in plain words, what was not checked, and the path to the report. Do not paste the report.
+
+Go to `workflows/interview.md`.

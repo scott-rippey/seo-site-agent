@@ -1,0 +1,6 @@
+# Working material, never published
+source/
+docs/
+
+node_modules/
+.DS_Store

@@ -1,0 +1,8 @@
+skills/seo/scripts/
+node_modules/
+source/
+docs/
+package-lock.json
+*.md
+tests/fixtures/
+evals/fixtures/
