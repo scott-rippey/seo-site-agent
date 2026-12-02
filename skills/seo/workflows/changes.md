@@ -36,11 +36,24 @@ Do not attach a traffic or ranking number to a batch. You do not have one.
 
 ## 3. Ask
 
-Present the batches as a short numbered list and ask which to apply. Use the question tool if you
-have one, with each batch as an option. Otherwise ask in plain text.
+Take the batches one at a time, most valuable first. Never show them all at once.
 
-Some fixes need a decision before they can be made (which form of an address to keep, what a
-title should say). Ask that inside the batch, with your recommendation first.
+First say how many batches there are, in one line. Then, for each batch, one short message:
+
+- its code and name ("B1, addresses")
+- what it fixes, in one sentence
+- why it matters, in one sentence
+- how big it is and whether anything could break
+- one question: apply it, skip it, or hear more?
+
+Then wait. Use the question tool if you have one. Otherwise ask in plain text.
+
+If a batch needs a decision before it can be made (which form of an address to keep, what a title
+should say), ask that first, on its own, with your recommendation. Then ask about the batch.
+
+When they approve a batch, apply it and re-check it (section 4) before you bring up the next one.
+Tell them the result in a line or two, then move to the next batch. When they skip or reject
+one, ask for the reason in a few words if they did not give it, record it, and move on.
 
 Wording you write for the site (titles, descriptions, headings, page copy, structured data
 values) is a draft. Mark it "check this" and never state facts about the business that you did not
@@ -49,8 +62,8 @@ get from the site or the person.
 ## 4. Apply the approved batches
 
 - Edit only what the approved batch covers.
-- One batch at a time. After each, re-run the script and confirm the findings it targeted are
-  gone and nothing new appeared. If the site has to be rebuilt for that, rebuild it. If the fix
+- One batch at a time, as each is approved. After each, re-run the script and confirm the
+  findings it targeted are gone and nothing new appeared. If the site has to be rebuilt for that, rebuild it. If the fix
   only shows on the live site after a deploy, say so and do not claim it as fixed.
 - Run the project's own checks (typecheck, lint, tests, build) if it has them.
 - Do not commit, push or deploy. Tell the person what changed and leave that to them.
@@ -69,5 +82,6 @@ pull request and fails when a change adds a new high-severity problem. It is
 needs their approval. Two values at the top of the file, `BUILD_COMMAND` and `BUILD_DIR`, must be
 set to their build command and the folder it writes to. Nothing else in it needs editing. If they decline, record that in `seo/decisions.md` and do not offer again.
 
-Then tell the person what was changed, what was verified, what still needs a deploy to confirm,
-and that running the skill again later will show what moved.
+Then close with one short message: which batches were applied, what was verified, what still
+needs a deploy to confirm, and that running the skill again later will show what moved. A few
+lines. The detail is in `seo/decisions.md` and the report.

@@ -5,7 +5,8 @@ cannot rank the fixes or say which pages matter.
 
 ## How to ask
 
-- One question at a time. Wait for the answer.
+- One question at a time, in one short message. Wait for the answer. Do not explain why you are
+  asking unless they ask.
 - Never ask what the audit or the code already answered. Say what you found and ask the person to
   confirm or correct it: "From the site, this looks like a consultancy selling AI automation work
   to small businesses. Is that right?"

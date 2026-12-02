@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5 (2026-12-02)
+
+- The agent now talks in turns. One subject per message, kept short, ending with one thing to
+  answer. After the audit it gives a count and the single most important finding, and offers
+  the rest one at a time. Batches are presented, approved and applied one at a time. Findings
+  and batches carry short codes so they are easy to refer to.
+
 ## 0.1.4 (2026-12-02)
 
 - Search and AI answers (AEO) are covered as one job. `references/ai-search.md` is rebuilt from

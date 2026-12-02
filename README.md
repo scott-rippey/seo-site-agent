@@ -48,9 +48,11 @@ You only do this once. It is then available in every project on your computer.
 If Claude Code says it does not know that command, type `/reload-plugins` and then repeat
 step 3. You can also just ask in plain words: "Run an SEO audit on this project."
 
-**4. Answer its questions.** It tells you what it is about to check and asks you to confirm.
-After the audit it asks a few questions, one at a time. Then it shows you the fixes it proposes
-in batches, and you say yes or no to each.
+**4. Answer it, one thing at a time.** It works in turns and keeps its messages short. It tells
+you what it is about to check and asks you to confirm. After the audit it gives you the single
+most important finding and offers the rest one at a time. It asks a few questions, one per
+message. Then it brings you the fixes it proposes, one batch at a time, and you say yes or no to
+each. The full detail is always in the report file if you want it.
 
 ### Other ways to run it
 

@@ -48,6 +48,11 @@ copies only that folder.
 
 ## Rules for changing it
 
+0. **The agent talks in turns.** One subject per message, short, ending with one thing for the
+   person to answer. Decided by the owner after the first live run, where a long summary was
+   hard to manage. Any new step added to a workflow must say what its one short message is. Do
+   not add a step that reports several things at once.
+
 1. **A fact needs a primary source.** Google Search Central, web.dev, the HTML standard, or the
    vendor's own page, fetched on the day. No SEO blogs. Add the address and update the checked
    date. If it cannot be verified, it does not go in.
@@ -98,6 +103,13 @@ plugin validation, which needs the Claude Code CLI and is run locally.
 A monthly job (`.github/workflows/sources.yml`) fetches every source address in the reference
 files and opens an issue when one has moved or gone. That issue means: run
 `maintenance/research-pass.md`.
+
+## Trying a change locally
+
+Run `claude --plugin-dir .` from a test project to load this folder as the plugin for that one
+session. Do not add this folder as a marketplace on a machine that already has the plugin
+installed from GitHub: a marketplace with the same name replaces the installed one, and removing
+it afterwards removes the installed plugin too.
 
 ## Releasing
 

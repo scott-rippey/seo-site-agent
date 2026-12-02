@@ -1,6 +1,6 @@
 {
   "name": "seo-site-agent",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "An SEO and AEO expert for your codebase. Audits the code and the live site with scripted checks, covers search and AI answers as one job, asks what the code cannot show, writes a strategy, and applies fixes in batches you approve.",
   "license": "MIT",
   "keywords": [

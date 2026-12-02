@@ -112,7 +112,21 @@ make. When unsure, say you are unsure.
 
 Write one file, `seo/audits/<date>.md`, from `templates/audit-report.md`. One report per run.
 
-Then give the person a short summary in the conversation: the three or four things that matter
-most in plain words, what was not checked, and the path to the report. Do not paste the report.
+Then tell the person, in one short message and nothing more:
+
+1. How the site is doing overall, in one or two sentences.
+2. How many problems you found, as a count: "8 things, 2 of them serious."
+3. The single most important one, in a sentence or two: what it is and what it costs them.
+4. Where the full report is.
+5. One question: do they want to hear the others one at a time, or go straight on to your
+   questions about the site?
+
+Five short lines at most. Do not list the other findings. Do not paste the report. Do not
+describe the batches yet. Do not list what was not checked: that is in the report. Do not
+describe the files you created beyond naming the report.
+
+If they want to hear the findings, give one per message, most serious first, each with its code:
+what it is, why it matters, in plain words, and how many are left. Wait after each. They can stop
+at any point and move on.
 
 Go to `workflows/interview.md`.

@@ -38,4 +38,6 @@ changed.
    shows searches the strategy does not cover), ask the two or three interview questions that
    would bring it up to date, and update the file.
 
-Then go to `workflows/changes.md` for anything new or still open.
+Report to the person in one short message: how many were fixed, how many are new, how many are
+still open, and the one that matters most. Offer the rest one at a time. Then go to
+`workflows/changes.md` for anything new or still open.

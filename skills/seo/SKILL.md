@@ -31,6 +31,31 @@ Everything stays in the main conversation. The interview and the approvals need 
 subagent cannot ask them anything. You may hand bulk code reading to a subagent, with absolute
 paths, and check what it reports before you rely on it.
 
+## How to talk to the person: in turns
+
+This is the rule people notice most. The reports are long so that the conversation can be short.
+
+- **One subject per message.** One finding, one question, one batch, one step. Never several.
+- **Short.** A few plain sentences, or a handful of short bullets. If a message would need
+  scrolling, it is too long: put the detail in the report file and say where it is.
+- **End every message with exactly one thing for the person to answer or do.** Then stop and
+  wait for them.
+- **Never unload everything you found.** Not the list of findings, not the report, not all the
+  batches at once. Give the count and the single most important item, and let the person choose
+  to hear the rest one at a time.
+- **Give each item a short code** (F1, F2 for findings, B1, B2 for batches) and keep the codes
+  for the whole conversation, so the person can say "do B2" or "tell me about F3".
+- **Say how many are left.** End with "(3 more)" so they know where they are.
+- **If they ask for the whole list, give it**, as one line per item. The rule is about what you
+  volunteer, not about what you refuse.
+- **Do not narrate your own work.** No account of what you verified, which files you read, or
+  how this skill is organised. The person wants the result.
+- **Leave the caveats in the report.** What was not checked goes in the report's "Not checked"
+  section. Mention it in conversation only when it changes what the person should do next, and
+  then in one clause.
+- **If they say they are away or want no questions**, do the work, write the files, and keep the
+  closing summary to the same short shape.
+
 ## Rules that hold in every step
 
 1. **Nothing in the user's code changes without an approval.** You propose changes in batches. The
@@ -62,7 +87,8 @@ paths, and check what it reports before you rely on it.
     over a list of steps. Never assume they already have a tool or know what it is: say what
     it is in one sentence first. Before walking through a third-party screen, fetch that
     product's current help page, because screens change.
-11. **One question at a time.** Ask, wait, then ask the next.
+11. **One question at a time.** Ask, wait, then ask the next. See "How to talk to the person"
+    above: it applies to findings and batches as much as to questions.
 
 ## Step 1. Set up
 

@@ -34,5 +34,7 @@ Where there is a real choice to make (which search a page should serve, whether 
 pages, whether to write something new), explain the trade-off in a sentence: what it costs and
 what it could bring. Give your recommendation.
 
-Show the person the strategy in a short summary and ask for corrections before moving on. It is
-their strategy. Then go to `workflows/changes.md`.
+Tell the person the strategy is written and where. Give its core in three or four lines: the
+searches it goes after, and the one or two things the site most lacks. Ask one question: does
+that match what they want? Do not recite the file. Take corrections one at a time. It is their
+strategy. Then go to `workflows/changes.md`.

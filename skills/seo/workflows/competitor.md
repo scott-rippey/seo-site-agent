@@ -25,6 +25,8 @@ user's. It is their site, not the user's, so be a polite visitor.
 What this cannot show: their traffic, their rankings, their backlinks, or why they rank. Do not
 guess at those. If the user has a paid tool connected that reports them, use it and name it.
 
+Tell the person the biggest gap first, on its own, and offer the rest one at a time.
+
 Do not copy their wording. The useful output is a short list of gaps: pages or answers they have
 and the user lacks, with the address of each as evidence. Add the gaps the person agrees with to
 `seo/strategy.md`.
