@@ -9,7 +9,8 @@ Claude, Perplexity) as one job.
 
 ## Start
 
-You need [Claude Code](https://claude.com/claude-code) and Node.js 22.19 or newer.
+You need [Claude Code](https://claude.com/claude-code) and Node.js 22.19 or newer. The optional
+speed test also needs Google Chrome, and downloads Google's Lighthouse the first time it runs.
 
 **1. Open Claude Code in your website's project folder.**
 
