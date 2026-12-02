@@ -26,6 +26,14 @@ when there is no strategy yet). Do not grade every page of a large site.
 7. **Does each important page lead somewhere?** A reader who finishes should have an obvious next
    step that serves the site's purpose.
 
+## Answer readiness (AI answers)
+
+Being cited in AI answers depends on the same things as ranking, so this is part of the same
+review, not a separate one. For the pages that matter, also grade the seven "Answer readiness"
+questions in `ai-search.md`: whether the page says something only this business could say,
+whether its facts are current, whether the answer is easy to find and stated directly, and
+whether it is clear who is speaking.
+
 ## By kind of site
 
 Work out the kind from the code and pages, confirm it in the interview, and add the matching

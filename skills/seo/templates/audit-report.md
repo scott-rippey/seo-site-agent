@@ -43,6 +43,14 @@ finding as a low-severity fault.>
 
 <Grades from references/judgment.md, with "unknown" where it applies. Each with its reason.>
 
+## AI answers
+
+<Whether AI assistants can reach and use the site. Which AI crawlers robots.txt allows and
+blocks, sorted into search, training and user-request, and what each choice means. Any page that
+blocks its own snippet. Any content that needs JavaScript. The answer-readiness grades for the
+pages that matter. State plainly that being cited in AI answers rests on the same things as
+ranking in search.>
+
 ## Not checked
 
 <Everything from the script's notRun list, plus anything else skipped and why.>

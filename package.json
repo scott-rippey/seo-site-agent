@@ -1,8 +1,8 @@
 {
   "name": "seo-site-agent",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
-  "description": "An SEO expert for your codebase. Audits the code and the live site, asks what the code cannot show, and applies fixes in batches you approve.",
+  "description": "An SEO and AEO expert for your codebase. Audits the code and the live site, asks what the code cannot show, and applies fixes in batches you approve.",
   "license": "MIT",
   "type": "module",
   "engines": {

@@ -1,7 +1,8 @@
 # seo-site-agent
 
-A free Claude Code plugin (and skill for other agents) that works as an SEO expert inside a
-user's codebase. This file is the project's rules and map. Read it before changing anything. It lives in
+A free Claude Code plugin (and skill for other agents) that works as an SEO and AEO expert inside
+a user's codebase. Search engines and AI answers are treated as one job, because Google's own
+guide says they are. `references/ai-search.md` holds what is particular to AI answers. This file is the project's rules and map. Read it before changing anything. It lives in
 `.claude/` because a `CLAUDE.md` at the root of a plugin fails strict validation.
 
 ## What it does, in order

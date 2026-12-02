@@ -86,6 +86,10 @@ heading say what the page is about, whether the content answers what a searcher 
 whether it shows first-hand knowledge, and whether pages compete with each other for the same
 search. "Unknown" is an allowed grade. Use it when you cannot tell.
 
+Include the "Answer readiness" questions from `references/ai-search.md` for the same pages.
+Search results and AI answers draw on the same pages for the same reasons, so report them
+together. Never recommend anything `ai-search.md` lists under "What Google says to ignore".
+
 Fit the audit to the kind of site. Work out which it is (a store, a local business, a blog or
 content site, a software product, a portfolio or service site) and apply the matching section of
 `references/judgment.md`.

@@ -81,6 +81,12 @@ content helps nobody.
 **Google says** creating many pages mainly to rank, however they are made, is spam.
 Source: https://developers.google.com/search/docs/essentials/spam-policies
 
+**Google says** its AI answers work by running several related searches for one question and
+reading the pages that come back, and that this is no reason to make a page for every variation:
+doing so mainly to influence rankings or AI answers is scaled content abuse. One good page that
+covers the subject serves search and AI answers alike. See `ai-search.md`.
+Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
 ## 5. Addresses and structure
 
 **Google says** to use readable words in addresses and to separate them with hyphens, not

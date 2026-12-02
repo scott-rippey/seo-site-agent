@@ -1,12 +1,19 @@
 # seo-site-agent
 
-An SEO expert that works inside your codebase. It is a free plugin for Claude Code, and a skill for
-other coding agents.
+An SEO and AEO expert that works inside your codebase. It is a free plugin for Claude Code, and a
+skill for other coding agents.
 
 It audits your site's code and its pages with scripted checks, asks you only what the code cannot
-show, writes an SEO strategy, and proposes fixes in batches. Nothing in your project changes until
+show, writes a strategy, and proposes fixes in batches. Nothing in your project changes until
 you approve a batch. Run it again later and it shows what was fixed, what is new, and what is
 still open.
+
+**Search and AI answers together.** Being cited by AI assistants (Google's AI Overviews, ChatGPT,
+Claude, Perplexity) rests on the same things as ranking in search, and Google says so in its own
+guide. So this covers both as one job. It checks whether AI crawlers can reach your site, catches
+settings that quietly keep a page out of AI answers, and reviews your key pages for whether an
+assistant would have a reason to cite them. It will not recommend the things Google says do
+nothing, such as `llms.txt` files.
 
 ## Install and run, step by step
 

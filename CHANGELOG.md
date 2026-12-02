@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.4 (2026-12-02)
+
+- Search and AI answers (AEO) are covered as one job. `references/ai-search.md` is rebuilt from
+  Google's guide to generative AI search and from OpenAI's, Anthropic's and Perplexity's own pages:
+  what matters, what to ignore, the controls that keep a page out of AI answers, how to measure
+  it, and an answer-readiness review of the pages that matter.
+- The audit report has an "AI answers" section.
+- The skill now responds to requests about AEO, GEO and AI search visibility.
+
 ## 0.1.3 (2026-12-02)
 
 Version 0.1.2 was never tagged or released. Its changes are part of this one.

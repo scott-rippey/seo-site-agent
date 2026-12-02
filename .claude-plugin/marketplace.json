@@ -7,8 +7,8 @@
     {
       "name": "seo-site-agent",
       "source": "./",
-      "description": "An SEO expert for your codebase. Audits, asks, plans, and fixes in batches you approve."
+      "description": "An SEO and AEO expert for your codebase. Audits, asks, plans, and fixes in batches you approve."
     }
   ],
-  "description": "A free SEO expert for your codebase."
+  "description": "A free SEO and AEO expert for your codebase."
 }

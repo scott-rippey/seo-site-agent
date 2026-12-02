@@ -1,20 +1,80 @@
-# AI search and AI crawlers
+# AI answers: AEO, GEO and AI crawlers
 
-Checked: 2026-12-02, against each vendor's own page.
+"AEO" (answer engine optimisation) and "GEO" (generative engine optimisation) are names for
+getting a site cited in AI answers: Google's AI Overviews and AI Mode, ChatGPT, Claude,
+Perplexity and others. This file is what the skill knows about it.
 
-## What to tell people
+Checked: 2026-12-02, against each company's own page. Statements are marked the same way as in
+`strategy.md`: **Google says** (or another company says) for what is documented, **Practice** for
+advice no company has published.
 
-- **There is no separate AI optimisation.** Google states that appearing in its AI features needs
-  nothing beyond the ordinary rules. What helps is the same as for search: content that can be
-  crawled, is in the HTML, and answers the question.
-  Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-- **`llms.txt` is not a fix.** Google Search ignores it. It neither helps nor harms.
-  Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-- **Whether to allow AI crawlers is the owner's decision.** Report what the site's robots.txt does
-  today and what each choice means. Do not treat blocking as a fault.
-- **Content that needs JavaScript is a risk for AI assistants.** Whether a given AI crawler runs
-  JavaScript is not something its vendor documents. State the fact about the page ("this content
-  is not in the HTML as served"), not a claim about a crawler.
+## The position to take
+
+**Google says** AEO and GEO are SEO: "From Google Search's perspective, optimizing for
+generative AI search is optimizing for the search experience, and thus still SEO." Its AI
+answers are built by running searches against the normal search index and reading the pages
+that come back. A page has to be indexed and eligible for a snippet to appear in them.
+Source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+So audit and plan for search and AI answers as one job. Never sell them as two. Everything in
+the audit already serves both. This file adds what is particular to AI answers.
+
+**No company publishes how it chooses which pages to cite.** OpenAI, Anthropic and Perplexity
+each document one thing a site owner controls: whether their crawler may fetch the site. Anything
+said beyond that about "ranking" in ChatGPT, Claude or Perplexity is practice, and must be
+presented as practice.
+
+## What Google says matters for AI answers
+
+From the guide above. In Google's order of importance:
+
+1. **Content that is not a commodity.** "Creating content that people find unique, compelling,
+   and useful will likely influence your website's presence in generative AI search in the long
+   run more than any of the other suggestions in this guide." A first-hand account or an expert's
+   own view counts. A summary of what is already everywhere does not. Google's example of a
+   commodity title is "7 Tips for First-Time Homebuyers".
+2. **Accurate, current facts.** "Check your pages for factual errors, and update them when
+   information changes."
+3. **Clear organisation for readers.** Paragraphs, sections and headings that give "a clear
+   structure".
+4. **Images and video** where they help, since AI answers can show them.
+5. **A sound technical base.** Crawlable, indexed, working JavaScript, good page experience,
+   little duplication.
+6. **Business details in Google's own products** for shops and local businesses: Merchant Center
+   and Google Business Profile. These are managed outside the website.
+
+## What Google says to ignore
+
+Also from the guide. Do not recommend any of these as a way into Google's AI answers:
+
+- **`llms.txt` and other special files or markup.** "Google Search ignores them." Having one
+  neither helps nor harms. Other services may read such files. If a user wants one for that
+  reason, that is their choice, and it is not an SEO or AEO fix.
+- **"Chunking" content** into small pieces for AI. Not needed. "There's no ideal page length."
+- **Rewriting content for AI systems**, or adding every variation of a phrase.
+- **Seeking inauthentic mentions** of the brand around the web.
+- **Special structured data.** "There's no special schema.org markup you need to add." Ordinary
+  structured data is still worth having for rich results.
+- **A page for every variation of a question.** Creating them mainly to influence rankings or AI
+  answers falls under the scaled content abuse policy.
+
+## Controls that keep a page out of AI answers
+
+Check these when a site wants to be cited and is not, or wants out and is not:
+
+- **`nosnippet`** stops content being used in Google's AI Overviews and AI Mode as well as in
+  ordinary snippets, and `max-snippet:0` removes the snippet in the same way. The script reports pages that set them
+  (`snippet-blocked`). A site that set `nosnippet` years ago for another reason has opted out of
+  AI answers without knowing it.
+- **Search Console has a control for Search generative AI features.** That, not robots.txt, is
+  how a site opts out of AI Overviews and AI Mode while staying in search.
+  Source: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
+- **`Google-Extended` does not control AI Overviews.** It governs training and grounding outside
+  Search.
+- **robots.txt rules for each AI company's crawlers**, below.
+- **Firewalls and bot protection** can block AI crawlers that robots.txt allows. The script
+  cannot see this. Perplexity's page says a firewall may need a rule to let its crawlers in. If
+  the owner wants AI visibility and uses bot protection, tell them to check it.
 
 ## Three kinds of crawler
 
@@ -23,11 +83,19 @@ Checked: 2026-12-02, against each vendor's own page.
 - **Training crawlers** collect text to train models. Blocking one does not affect whether the
   assistant can find and cite the site.
 - **User-request fetchers** load a page because a person asked the assistant about it. Several
-  vendors say these may not follow robots.txt.
+  companies say these may not follow robots.txt.
 
-## Tokens each vendor lists
+Whether to allow each kind is the owner's decision. Report what the site does today and what
+each choice means. Never treat blocking as a fault.
 
-| Vendor | Token | Kind | Follows robots.txt, per the vendor | Source |
+**OpenAI says** "a webmaster can allow OAI-SearchBot in order to appear in search results while
+disallowing GPTBot". **Perplexity says** "To ensure your site appears in search results, we
+recommend allowing PerplexityBot". **Anthropic says** disabling Claude-SearchBot "may reduce your
+site's visibility and accuracy in user search results". Sources are in the table.
+
+## Tokens each company lists
+
+| Company | Token | Kind | Follows robots.txt, per the company | Source |
 | --- | --- | --- | --- | --- |
 | OpenAI | OAI-SearchBot | Search | Yes | https://developers.openai.com/api/docs/bots |
 | OpenAI | GPTBot | Training | Yes | same |
@@ -48,20 +116,73 @@ Checked: 2026-12-02, against each vendor's own page.
 | Meta | meta-externalfetcher | User request | May bypass | same |
 | Common Crawl | CCBot | Open web archive, widely used as training data | Yes | https://commoncrawl.org/ccbot |
 
-## Things to check on a site
+Things to check in a robots.txt:
 
-- **Tokens that no vendor lists.** `Claude-Web` and `anthropic-ai` do not appear on Anthropic's
-  page. A robots.txt rule written for them does nothing for Anthropic's current crawlers. If the
-  intent was to allow or block Anthropic, the rule should name the tokens above.
-- **Blocking training but expecting citations, or the reverse.** Check that what is blocked
-  matches what the owner wants. Blocking `GPTBot` does not block `OAI-SearchBot`.
-- **`Google-Extended` does not opt a site out of AI Overviews.** That is a separate control in
-  Search Console. Source: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
-- **Firewalls and bot protection** can block these crawlers even when robots.txt allows them. The
-  script cannot see this. If the owner wants AI visibility and uses bot protection, tell them to
-  check its settings.
+- **Names no company lists.** `Claude-Web` and `anthropic-ai` do not appear on Anthropic's page. A
+  rule written for them does nothing for Anthropic's current crawlers. The script reports this
+  (`robots-unlisted-ai-token`).
+- **Blocking training but expecting citations, or the reverse.** Blocking `GPTBot` does not block
+  `OAI-SearchBot`. Check that what is blocked matches what the owner wants.
+- **A blanket block.** `User-agent: *` with `Disallow: /` shuts out every crawler that has no
+  group of its own, AI search crawlers included.
+
+## Content that needs JavaScript
+
+No AI company documents whether its crawler runs JavaScript. Google's does. So a page whose
+content only appears after JavaScript runs is readable by Google and of unknown readability to
+the others. Report the fact about the page ("this content is not in the HTML as served"), never
+a claim about a particular crawler. The script reports it (`content-needs-javascript`). Having
+the content in the HTML as served removes the question.
+
+## Answer readiness
+
+A review of the pages that matter, done by reading them. Grade each question good, needs work
+or unknown, as in `judgment.md`. Questions 1 to 4 come from Google's guide. Questions 5 to 7 are
+practice.
+
+1. **Is there something here only this business could have written?** First-hand experience,
+   their own numbers, their own method, a stated opinion. If the page could sit unchanged on a
+   competitor's site, it is commodity content.
+2. **Are the facts right and current?** Prices, dates, version numbers, statistics, names. A
+   wrong fact that gets quoted in an AI answer is worse than not being quoted.
+3. **Can a reader find the answer?** Headings that say what each section covers. One subject per
+   section.
+4. **Is the page indexable with a snippet?** No `noindex`, no `nosnippet`, reachable by links, in
+   the HTML as served.
+5. **Does the page answer its question directly, near the top, in a sentence or two that would
+   still make sense if quoted alone?** Then the detail. (Practice.)
+6. **Is it clear who is speaking and when?** A named author or business, a visible date, and for
+   claims, where the figure comes from. (Practice, and it overlaps Google's advice on bylines and
+   dates in `strategy.md`.)
+7. **Is the business described the same way everywhere on the site?** Name, what it does, where
+   it is. Conflicting descriptions give an assistant conflicting facts to repeat. (Practice.)
+
+Do not turn these into a score. Do not suggest rewriting a good page to "sound like an answer".
+
+## Measuring it
+
+- **Google says** Search Console reports how a site appears in AI Overviews and AI Mode: a
+  generative AI performance report, and an Insights report that groups the searches which led to
+  the site appearing. "Impression share shows how often generative AI responses for a query
+  group included a link to your site." These reports are read in Search Console. See
+  `search-console.md` for setting it up.
+- **Practice.** For other assistants, look in the site's analytics for visits whose referrer is
+  an AI assistant's own domain. Ask the owner what their analytics shows. Do not state what a
+  particular assistant sends.
+- **Practice.** Asking an assistant a question and seeing whether the site is cited is a spot
+  check, not a measurement. Answers vary between people and from one day to the next. If you do
+  it, say exactly what was asked, where, and when, and do not generalise from it.
+
+## Agents that use a website
+
+**Google says** AI agents may operate a site on a person's behalf, reading the page structure and
+the accessibility information, and publishes guidance for it. This is new and changing. Mention
+it only where the site's business depends on tasks an agent might do (booking, buying,
+comparing), and fetch Google's current guidance before advising. Good accessibility and real
+HTML controls are the base either way.
 
 ## Still changing
 
 A shared robots.txt signal for opting out of AI training was announced in late 2026, with wider
-support expected in 2027. Check the vendor pages above before advising on training opt-outs.
+support expected in 2027. Check the company pages above before advising on training opt-outs.
+Microsoft's guidance for Bing and Copilot was not checked. Do not state it.
