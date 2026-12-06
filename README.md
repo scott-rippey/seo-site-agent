@@ -45,7 +45,12 @@ every fix. You only do this once.
 3. Select `seo-site-agent`
 4. Switch auto-update on
 
-New versions then arrive when Claude Code starts.
+New versions are then fetched when Claude Code starts. A session that is already open keeps
+the old version until you load the new one. To do that, type:
+
+```
+/reload-plugins
+```
 
 **4. Run it.**
 
@@ -111,7 +116,11 @@ up to date:
 claude plugin update seo-site-agent@seo-site-agent
 ```
 
-Then restart Claude Code.
+Then load it. In each Claude Code session that is open, type:
+
+```
+/reload-plugins
+```
 
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
