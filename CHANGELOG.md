@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.13 (2026-12-06)
+
+- A problem the agent finds by reading the pages is now a finding like any other, with a code
+  and a fix. Before, it could be left as a remark in the report, and nothing carried it into
+  the fixes.
+- A later audit now goes through the last report's open items one by one. Before, it compared
+  only what the scripts had found, so a problem found by reading could be reported as "nothing
+  to fix" the next time. On a real site, missing contact links went unmentioned for two audits.
+
 ## 0.1.12 (2026-12-06)
 
 - When a newer version has been downloaded and the session you are in is still using the old
