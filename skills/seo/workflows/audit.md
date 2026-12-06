@@ -72,18 +72,24 @@ first appears, a late-loading font or image, a banner that arrives after the con
 
 Then read `rerun`. If it has a line, one run was far from the others on a measure that mostly
 reflects how busy this computer was. Run the test on that page once more, on its own, writing
-to a second file (`performance-home-repeat.json`) so the first result is kept. Do this without
-asking: it changes nothing and takes two minutes. Never drop the first result. Both go in the
-report's "Notes and questions", with every run's value:
+to a file named after the first one with `-repeat` added (`performance-home.json` gives
+`performance-home-repeat.json`), so the first result is kept. Do this without asking: it
+changes nothing and takes two minutes. Never drop the first result. Both go in the report's
+"Notes and questions", with every run's value.
 
-- If the repeat has the line too, say the page is slow to respond on some loads, give the
-  worst value, and look in part 2 for what blocks the page while it starts.
-- If the repeat is clean, say the slow run was seen once in six loads and did not repeat, and
-  that it is unconfirmed: most likely this computer, possibly the page. Do not call it fixed
-  and do not call it nothing.
+Judge the repeat by its values, not by whether it has a `rerun` line of its own. Three slow
+runs agree with each other and raise no line. Set each run of the repeat beside the first
+test's slow run and its fast runs:
 
-Use the repeat's medians for the rated measures. Do not ask the person about a measurement you
-have not repeated.
+- If any run of the repeat is nearer the slow run than the fast ones, the slowness came back.
+  Say the page is slow to respond, on how many of the loads counted across both tests, give
+  the worst value, and look in part 2 for what blocks the page while it starts.
+- If every run of the repeat is near the fast ones, say how many loads were slow out of how
+  many across both tests, and that it is unconfirmed: most likely this computer, possibly the
+  page. Do not call it fixed and do not call it nothing.
+
+For the rated measures, a finding or an `unstable` line in either test still stands. Do not
+ask the person about a measurement you have not repeated.
 
 When you mention the speed test to the person for the first time, say what it is in one
 sentence: you loaded the page three times in a browser set up like a phone and timed it.

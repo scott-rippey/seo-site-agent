@@ -65,7 +65,7 @@ function summarise(url, device, results2) {
   const tbtBest = tbtValues.length ? Math.min(...tbtValues) : null;
   const tbtWorst = worstOf(tbtValues);
   const rerun = tbtBest !== null && tbtWorst !== null && tbtWorst - tbtBest >= TBT_OUTLIER_GAP_MS && tbtWorst >= tbtBest * TBT_OUTLIER_RATIO ? [
-    `Total blocking time was ${tbtValues.join(", ")} ms across the runs. One run is far from the others. This measure depends on how busy this computer was, so run the test on this page again with nothing else running, into a second file, and keep this result. If the gap is still there, the page is slow to respond on some loads: report the worst value and say so. If it is gone, report this run as seen once and unconfirmed, not as nothing.`
+    `Total blocking time was ${tbtValues.join(", ")} ms across the runs. One run is far from the others. This measure depends on how busy this computer was, so run the test on this page again with nothing else running, into a second file, and keep this result. Then compare the values of the two results, not whether the second has this line. If any run of the second is nearer this slow run than the fast ones, the page is slow to respond: report the worst value and say so. If none is, report this slow run as unconfirmed, not as nothing.`
   ] : [];
   const measuredUrl = results2[0] ? landedOn(results2[0], url) : url;
   const redirected = !samePage(url, measuredUrl);
