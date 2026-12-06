@@ -71,11 +71,19 @@ for a cause that depends on timing: something sized or placed by JavaScript afte
 first appears, a late-loading font or image, a banner that arrives after the content.
 
 Then read `rerun`. If it has a line, one run was far from the others on a measure that mostly
-reflects how busy this computer was. Run the test on that page once more, on its own, and use
-the second result. Do this without asking: it changes nothing and takes two minutes. If the
-second result has the line too, write the worst value in the report's "Notes and questions"
-and say the page is slow to respond on some loads. Do not ask the person about a measurement
-you have not repeated.
+reflects how busy this computer was. Run the test on that page once more, on its own, writing
+to a second file (`performance-home-repeat.json`) so the first result is kept. Do this without
+asking: it changes nothing and takes two minutes. Never drop the first result. Both go in the
+report's "Notes and questions", with every run's value:
+
+- If the repeat has the line too, say the page is slow to respond on some loads, give the
+  worst value, and look in part 2 for what blocks the page while it starts.
+- If the repeat is clean, say the slow run was seen once in six loads and did not repeat, and
+  that it is unconfirmed: most likely this computer, possibly the page. Do not call it fixed
+  and do not call it nothing.
+
+Use the repeat's medians for the rated measures. Do not ask the person about a measurement you
+have not repeated.
 
 When you mention the speed test to the person for the first time, say what it is in one
 sentence: you loaded the page three times in a browser set up like a phone and timed it.

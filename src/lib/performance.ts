@@ -160,7 +160,7 @@ export function summarise(
     tbtWorst - tbtBest >= TBT_OUTLIER_GAP_MS &&
     tbtWorst >= tbtBest * TBT_OUTLIER_RATIO
       ? [
-          `Total blocking time was ${tbtValues.join(", ")} ms across the runs. One run is far from the others. This measure depends on how busy this computer was, so run the test on this page again with nothing else running before using these numbers. If the gap is still there, the page is slow to respond on some loads: report the worst value and say so.`,
+          `Total blocking time was ${tbtValues.join(", ")} ms across the runs. One run is far from the others. This measure depends on how busy this computer was, so run the test on this page again with nothing else running, into a second file, and keep this result. If the gap is still there, the page is slow to respond on some loads: report the worst value and say so. If it is gone, report this run as seen once and unconfirmed, not as nothing.`,
         ]
       : [];
   const measuredUrl = results[0] ? landedOn(results[0], url) : url;
