@@ -12,17 +12,27 @@ Claude, Perplexity) as one job.
 You need [Claude Code](https://claude.com/claude-code) and Node.js 22.19 or newer. The optional
 speed test also needs Google Chrome, and downloads Google's Lighthouse the first time it runs.
 
-**1. Open Claude Code in your website's project folder.**
+**1. Open Claude Code in your website's project folder.** In a terminal, go to the folder:
 
 ```
 cd path/to/your/website
+```
+
+Then start Claude Code:
+
+```
 claude
 ```
 
-**2. Add the plugin.** Type these into Claude Code, one at a time. You only do this once.
+**2. Add the plugin.** You only do this once. Type this into Claude Code:
 
 ```
 /plugin marketplace add scott-rippey/seo-site-agent
+```
+
+When that finishes, type this:
+
+```
 /plugin install seo-site-agent@seo-site-agent
 ```
 
@@ -64,28 +74,50 @@ open.
 Everything it writes goes in one `seo/` folder in your project, kept out of git by default. The
 site does not have to be live.
 
-## Other commands
+## Other ways to run it
+
+Both are optional.
+
+To include your live site, add its address:
 
 ```
-/seo-site-agent:seo https://example.com             include the live site at this address
-/seo-site-agent:seo vs https://competitor.example   compare with a competitor's site
+/seo-site-agent:seo https://example.com
+```
+
+To compare with a competitor's site, add `vs` and their address:
+
+```
+/seo-site-agent:seo vs https://competitor.example
 ```
 
 ## Updating
 
-If you switched auto-update on in step 3 of Start, there is nothing to do.
+If you switched auto-update on in step 3 of Start, there is nothing to do. Most people can
+stop reading here.
 
-To update by hand instead, use a terminal (not inside Claude Code). Both lines are needed: the
-first fetches the list of versions, the second installs the new one.
+To update by hand instead, there are two commands, because Claude Code updates in two stages.
+Run them in a terminal, not inside Claude Code.
+
+First, fetch the list of versions:
 
 ```
 claude plugin marketplace update seo-site-agent
+```
+
+Then install the new one. Without the first command, this one reports that you are already
+up to date:
+
+```
 claude plugin update seo-site-agent@seo-site-agent
 ```
 
-Then type `/reload-plugins` in Claude Code, or restart it.
+Then restart Claude Code.
 
-To remove it: `claude plugin uninstall seo-site-agent@seo-site-agent`
+## Removing it
+
+```
+claude plugin uninstall seo-site-agent@seo-site-agent
+```
 
 What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
@@ -112,7 +144,13 @@ Then ask the agent to run an SEO audit on the project.
 
 ```
 npm install
+```
+
+```
 npm test
+```
+
+```
 npm run build
 ```
 
