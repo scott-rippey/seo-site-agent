@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10 (2026-12-06)
+
+- No new behaviour. Anyone whose copy updated itself while 0.1.9 was still being reviewed got
+  an early copy of it. This version puts everyone on the finished one.
+
 ## 0.1.9 (2026-12-06)
 
 - The speed test now says when one run's blocking time is far from the others, and the agent

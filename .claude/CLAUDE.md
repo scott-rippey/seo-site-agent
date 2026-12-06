@@ -139,11 +139,15 @@ seo-site-agent`, then `claude plugin update seo-site-agent@seo-site-agent`. Test
 in an isolated config folder: with the catalog at the old version, `update` alone answered
 "already at the latest version". Do not shorten the README to one command.
 
-A version is released when its tag is pushed. Commits made before the tag exists are part of that
-version, so they do not need a further bump. Once a version is tagged, any change to what users
-receive needs a new version.
+A version is released the moment its number reaches `main`, not when it is tagged. Users with
+auto-update on receive whatever commit carries the new number, and never receive a later commit
+with the same number. Seen on 2026-12-06: 0.1.9 was pushed, review fixes followed under the
+same number, and an installed copy stayed on the second of five commits. So the version bump
+is its own last commit: push the change with the old number, fix what the review finds, and
+raise the number only when the review is approved with nothing open. Any change to what users
+receive after that needs a new number.
 
-1. Gate passes.
+1. Gate passes. Push the change and get the review to approved with nothing open.
 2. Raise `version` in `.claude-plugin/plugin.json` and `package.json`. Users only get an update
    when the version changes.
 3. Add the change to `CHANGELOG.md`.
