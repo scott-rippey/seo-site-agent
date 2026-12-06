@@ -56,7 +56,11 @@ copies only that folder.
    not add a step that reports several things at once.
    **The agent does not talk about the tool.** Version, rules that fired, what an update
    changed: none of it reaches the person unless they ask. Decided by the owner after a live
-   run where the agent reported on the plugin and offered to test it.
+   run where the agent reported on the plugin and offered to test it. The one exception,
+   also the owner's: at the start of a run, if `version-check.mjs` finds a newer version
+   downloaded and not loaded, the agent says so and gives `/reload-plugins`. It relies on
+   Claude Code keeping each version in a folder named by its number, side by side. If that
+   layout changes, the check goes quiet, it does not guess.
    **Codes are the order.** F1 is the most serious finding and B1 the most valuable batch, and
    the agent goes through them 1, 2, 3 with no jumps. Decided by the owner after a tester got
    findings out of order. Any step that lists items must say how they are sorted before they

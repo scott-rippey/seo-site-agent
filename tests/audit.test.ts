@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
@@ -12,6 +12,7 @@ import { diffAudits } from "../src/lib/diff.ts";
 import { extractPage, parseSitemap } from "../src/lib/html.ts";
 import { isPrivateAddress } from "../src/lib/net.ts";
 import { mixedDestinations, runFailure, summarise } from "../src/lib/performance.ts";
+import { checkVersion } from "../src/lib/version.ts";
 import {
   blocksSnippet,
   googleDirectives,
@@ -668,4 +669,42 @@ test("search data: an export that mixes hosts is totalled per host", () => {
   assert.deepEqual(read("Top pages,Clicks,Impressions\nhttps://a.example/,3,10\n"), []);
   // Trap: searches are not addresses, even when one looks like a domain.
   assert.deepEqual(read("Top queries,Clicks,Impressions\na.example,3,10\nroofing,1,2\n"), []);
+});
+
+test("version check: a higher version downloaded beside the loaded one means reload", () => {
+  const base = mkdtempSync(join(tmpdir(), "seo-version-"));
+  const install = (folder: string, name: string, version: string) => {
+    mkdirSync(join(base, folder, ".claude-plugin"), { recursive: true });
+    writeFileSync(
+      join(base, folder, ".claude-plugin", "plugin.json"),
+      JSON.stringify({ name, version }),
+    );
+  };
+  try {
+    install("0.1.9", "seo-site-agent", "0.1.9");
+    install("0.1.6", "seo-site-agent", "0.1.6");
+    // Traps: a lower version, a half-written download, another plugin, a folder whose name
+    // and manifest disagree. None of them is a newer version of this plugin.
+    install("0.1.12.tmp~0d6d4305", "seo-site-agent", "0.1.12");
+    install("0.2.0", "something-else", "0.2.0");
+    install("0.3.0", "seo-site-agent", "0.1.0");
+    assert.deepEqual(checkVersion(join(base, "0.1.9")), {
+      loaded: "0.1.9",
+      newest: "0.1.9",
+      reload: false,
+    });
+    // 0.1.10 is higher than 0.1.9, though it sorts lower as text.
+    install("0.1.10", "seo-site-agent", "0.1.10");
+    assert.deepEqual(checkVersion(join(base, "0.1.9")), {
+      loaded: "0.1.9",
+      newest: "0.1.10",
+      reload: true,
+    });
+    assert.equal(checkVersion(join(base, "0.1.10"))?.reload, false);
+    // Not a versioned install (a development checkout, a skills-only copy): no claim.
+    assert.equal(checkVersion(process.cwd()), null);
+    assert.equal(checkVersion(join(base, "missing")), null);
+  } finally {
+    rmSync(base, { recursive: true, force: true });
+  }
 });

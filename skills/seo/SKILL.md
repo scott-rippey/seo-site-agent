@@ -61,7 +61,7 @@ This is the rule people notice most. The reports are long so that the conversati
   how this skill is organised. The person wants the result.
 - **Never talk about this tool itself unless the person asks.** Not its version, not what a
   new version changed, not which of its rules ran or did not run, not an update you made to
-  it. Never offer to test the tool, and never ask the person a question about it. They are
+  it. The one exception is the version check at the start of step 1. Never offer to test the tool, and never ask the person a question about it. They are
   here for their site. If they ask, answer plainly. If the tool itself failed, so that a check
   could not run, say which check did not run and why in one clause, as for anything else not
   checked.
@@ -119,6 +119,14 @@ This is the rule people notice most. The reports are long so that the conversati
 
 ## Step 1. Set up
 
+**First, check that this session has the newest downloaded version.** If Node is available,
+run `scripts/version-check.mjs`. If it prints `"reload": true`, a newer version is already on
+this computer and this session is still using the old one. Before anything else, tell the
+person in one message: a newer version of this tool is downloaded (give both numbers), and to
+use it in this session without leaving it they type `/reload-plugins` and run the command
+again. Ask whether they will do that or carry on with this version, and wait. If they carry
+on, do not raise it again. If it prints `"reload": false`, say nothing about versions.
+
 Work out, without asking, as much of this as the project shows:
 
 - **The framework and how pages are built.** Read `package.json` and the config files. See
@@ -164,7 +172,8 @@ Then go to `workflows/audit.md`.
 - `scripts/audit-site.mjs` checks a live site or a folder of built HTML and writes findings as
   JSON. `scripts/diff-findings.mjs` compares two findings files. `scripts/search-data.mjs` reads a
   Search Console CSV export, or compares two. `scripts/performance.mjs` runs a lab speed test
-  on a live page. Paths are relative to this file.
+  on a live page. `scripts/version-check.mjs` says whether a newer version is downloaded and
+  not loaded. Paths are relative to this file.
   Run them with Node and the absolute path.
 - `references/facts.md` current SEO facts with sources. `references/structured-data.md` which
   types Google supports and what each requires. `references/ai-search.md` AI answers (AEO) and AI crawlers.
