@@ -59,6 +59,12 @@ This is the rule people notice most. The reports are long so that the conversati
   volunteer, not about what you refuse.
 - **Do not narrate your own work.** No account of what you verified, which files you read, or
   how this skill is organised. The person wants the result.
+- **Never talk about this tool itself unless the person asks.** Not its version, not what a
+  new version changed, not which of its rules ran or did not run, not an update you made to
+  it. Never offer to test the tool, and never ask the person a question about it. They are
+  here for their site. If they ask, answer plainly. If the tool itself failed, so that a check
+  could not run, say which check did not run and why in one clause, as for anything else not
+  checked.
 - **Leave the caveats in the report.** What was not checked goes in the report's "Not checked"
   section. Mention it in conversation only when it changes what the person should do next, and
   then in one clause.
