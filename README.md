@@ -26,7 +26,18 @@ claude
 /plugin install seo-site-agent@seo-site-agent
 ```
 
-**3. Run it.**
+**3. Turn on updates. Do not skip this.** Claude Code does not update plugins like this one
+unless you switch it on, so without this step you stay on the version you installed and miss
+every fix. You only do this once.
+
+1. Type `/plugin`
+2. Open the **Marketplaces** tab
+3. Select `seo-site-agent`
+4. Switch auto-update on
+
+New versions then arrive when Claude Code starts.
+
+**4. Run it.**
 
 ```
 /seo-site-agent:seo
@@ -34,7 +45,7 @@ claude
 
 If Claude Code does not know that command, type `/reload-plugins` and run it again.
 
-**4. Answer it.** It asks one thing at a time. Nothing in your project changes until you say yes.
+**5. Answer it.** It asks one thing at a time. Nothing in your project changes until you say yes.
 
 ## What to expect
 
@@ -62,11 +73,10 @@ site does not have to be live.
 
 ## Updating
 
-Turn on automatic updates once: type `/plugin`, open the **Marketplaces** tab, select
-`seo-site-agent`, and switch auto-update on.
+If you switched auto-update on in step 3 of Start, there is nothing to do.
 
-Or update by hand, in a terminal (not inside Claude Code). Both lines are needed: the first
-fetches the list of versions, the second installs the new one.
+To update by hand instead, use a terminal (not inside Claude Code). Both lines are needed: the
+first fetches the list of versions, the second installs the new one.
 
 ```
 claude plugin marketplace update seo-site-agent
