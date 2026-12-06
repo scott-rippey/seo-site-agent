@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.12 (2026-12-06)
+
+- When a newer version has been downloaded and the session you are in is still using the old
+  one, the agent now says so at the start and gives the command that loads it
+  (`/reload-plugins`), so you do not have to know to do it.
+- README: one command per copy box, and how updates reach an open session.
+
 ## 0.1.11 (2026-12-06)
 
 - The agent no longer talks about the tool itself (its version, what an update changed, which
