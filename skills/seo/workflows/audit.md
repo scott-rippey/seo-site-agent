@@ -88,8 +88,16 @@ test's slow run and its fast runs:
   many across both tests, and that it is unconfirmed: most likely this computer, possibly the
   page. Do not call it fixed and do not call it nothing.
 
-For the rated measures, a finding or an `unstable` line in either test still stands. Do not
-ask the person about a measurement you have not repeated.
+The rated measures, when a repeat was made:
+
+- Largest contentful paint is a speed measure, so a busy computer can explain a bad value.
+  Judge it the same way. If any run of the repeat rates worse than "good", the finding stands,
+  with the worst value from both tests. If none does, it is not a finding: note the first
+  test's value as unconfirmed.
+- Cumulative layout shift is not a speed measure, and a busy computer does not explain it. A
+  layout shift result or `unstable` line in either test stands, as happening on some loads.
+
+Do not ask the person about a measurement you have not repeated.
 
 When you mention the speed test to the person for the first time, say what it is in one
 sentence: you loaded the page three times in a browser set up like a phone and timed it.
