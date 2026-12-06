@@ -45,12 +45,7 @@ every fix. You only do this once.
 3. Select `seo-site-agent`
 4. Switch auto-update on
 
-New versions are then fetched when Claude Code starts. A session that is already open keeps
-the old version until you load the new one. To do that, type:
-
-```
-/reload-plugins
-```
+How updates reach you is under [Updating](#updating).
 
 **4. Run it.**
 
@@ -97,10 +92,23 @@ To compare with a competitor's site, add `vs` and their address:
 
 ## Updating
 
-If you switched auto-update on in step 3 of Start, there is nothing to do. Most people can
-stop reading here.
+An update has two parts.
 
-To update by hand instead, there are two commands, because Claude Code updates in two stages.
+**Downloading it** happens once for the whole computer. With auto-update on (step 3 of Start),
+Claude Code does this by itself whenever you start it.
+
+**Loading it** happens in each Claude Code session. A session you start after the download
+has the new version. A session that was already open keeps the old one until you type:
+
+```
+/reload-plugins
+```
+
+If you are not sure which you have, type that before you run the agent. It does no harm.
+
+### Updating by hand
+
+Only if you did not turn auto-update on. To download a new version by hand, there are two commands, because Claude Code updates in two stages.
 Run them in a terminal, not inside Claude Code.
 
 First, fetch the list of versions:
