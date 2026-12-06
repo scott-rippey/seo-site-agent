@@ -110,6 +110,11 @@ copies only that folder.
     answers in `seo/briefs/`. A missing fact is marked `[NEEDED: ...]`, never filled in. Decided
     after the first live run, where the strategy named a page to write and the tool had no step
     for it.
+13. **A problem found by reading is a finding with a code, and a re-audit carries it forward.**
+    The script comparison knows only script findings. The re-audit goes through the last
+    report's reading findings, "needs work" grades, unmet strategy lines and uncoded remarks
+    one by one. Decided by the owner after a live site's missing contact links were noted
+    without a code on one audit and then reported as "nothing to fix" by the next two.
 
 ## Pipeline
 
@@ -185,6 +190,8 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
   itself has not been seen in a live run.
 - Total blocking time has no rating. Its outlier rule (three times the best run and a second
   more) is a default I picked, not a published threshold.
+- Carrying reading findings forward on a re-audit (rule 13) has not been through a live run on
+  a real site.
 - Real-visitor speed data. `performance.mjs` gives a lab measurement only.
 - `performance.mjs` on Windows. It has a Windows code path that has never been run on Windows.
 - The GitHub Action template has never run on GitHub. Its scripts and the comparison are tested

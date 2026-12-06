@@ -12,7 +12,14 @@ explanation. No score.>
 
 ## Since the last audit
 
-<Only on a re-audit. Fixed, new, still open, not re-checked: counts and the notable items.>
+<Only on a re-audit. Two counts, kept apart.
+
+From the scripts: fixed, new, still open, not re-checked, with the notable items.
+
+From the last report's reading: each item it found by reading, each "needs work" grade, each
+strategy line not met, and anything it noted without a code. One line each: fixed, still open,
+rejected, no longer applies, or not re-checked, with the evidence. Every one still open is in
+Findings below.>
 
 ## Against the strategy
 
@@ -26,14 +33,16 @@ F1 is the most important and the codes run F1, F2, F3 down the page with none sk
 report numbers from F1. On a re-audit, a finding that was in the last report shows its old code
 and that report's date in brackets after the title.
 
-### F1. <Finding title> <(F3 in the audit of <date>), on a re-audit only>
+### F1. <Finding title> <(F3 in the audit of <date>), or (noted without a code in the audit of <date>), on a re-audit only>
 
 - Severity: <high, medium, low>
 - Pages affected: <list or count>
 - Evidence: <the value found, the address, or the script's finding key>
 - Where it comes from: <file path and line>
 - What to change: <the fix, specific to this codebase>
-- Source: <the rule in references/facts.md, with its address>
+- Source: <the rule in references/facts.md, with its address. For a finding from reading: the
+  question in references/judgment.md or the strategy line, and the words "a judgment, not a
+  rule from Google's documentation">
 
 ## Notes and questions
 
@@ -49,7 +58,8 @@ owner as a question.>
 
 ## Judgment
 
-<Grades from references/judgment.md, with "unknown" where it applies. Each with its reason.>
+<Grades from references/judgment.md, with "unknown" where it applies. Each with its reason.
+Each "needs work" names the finding that carries it, by code. No problem appears here only.>
 
 ## AI answers
 

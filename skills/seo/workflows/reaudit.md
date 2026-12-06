@@ -26,9 +26,31 @@ changed.
    version, it cannot be compared. Do not run the audit twice and compare the results, since
    both would describe today's code. Use today's audit as the new starting point, and tell the
    person this run has no before-and-after comparison.
-3. If `seo/strategy.md` exists, go through its checklist and mark each line met, not met, or
-   cannot tell, with the evidence.
-4. If there are newer exports in `seo/data/`, compare them with the earlier ones of the same
+3. **Go through the last report.** The script comparison covers only what the scripts found.
+   What was found by reading is carried forward here, by you, or it is lost. Open the most
+   recent earlier report in `seo/audits/` (pick it by the same naming rules as in step 2) and
+   list every item in it that the comparison did not cover:
+   - each finding that came from reading, not from a script rule
+   - each "needs work" grade in its Judgment and AI answers sections
+   - each strategy line it marked not met
+   - any problem it mentions anywhere else without a code, in whatever section
+
+   Check each one today, against the page and the code, and record the evidence. Each gets
+   one outcome: **fixed** (say what changed), **still open**, **rejected** (it is in
+   `seo/decisions.md`), or **no longer applies** (say why). An item you did not check is "not
+   re-checked", never fixed.
+
+   Every item still open is a finding in this audit, with a code and a batch. After its title
+   put its old code and date, or, if the last report gave it no code, "(noted without a code
+   in the audit of <date>)". Then do the reading in part 3 of `workflows/audit.md` afresh as
+   well: this step carries the old items forward, it does not replace looking again.
+
+   If that report is itself a re-audit that said nothing was open, look at the one before it
+   too, once, for the same four kinds of item. A problem an earlier run dropped is still a
+   problem.
+4. If `seo/strategy.md` exists, go through its checklist and mark each line met, not met, or
+   cannot tell, with the evidence. A line that is not met is a finding.
+5. If there are newer exports in `seo/data/`, compare them with the earlier ones of the same
    kind (queries with queries, pages with pages):
 
    ```
@@ -39,14 +61,17 @@ changed.
    largest change first. The two exports must cover periods of the same length. Before putting a change down to the fixes,
    check Google's Search Status Dashboard for ranking updates in the same period, and say if one
    overlaps. Search data lags, and a change in the first weeks proves little.
-5. Write the report from `templates/audit-report.md`, with the comparison at the top.
-6. Read `seo/decisions.md`. Do not propose batches the person rejected. Match them by what
+6. Write the report from `templates/audit-report.md`, with the comparison at the top. It
+   gives the script comparison and the items from step 3 as two separate counts.
+7. Read `seo/decisions.md`. Do not propose batches the person rejected. Match them by what
    they were, not by code: this audit numbers its findings and batches from F1 and B1 again.
-7. If the strategy looks out of date (the site's purpose changed, new sections exist, the data
+8. If the strategy looks out of date (the site's purpose changed, new sections exist, the data
    shows searches the strategy does not cover), ask the two or three interview questions that
    would bring it up to date, and update the file.
 
 Report to the person in one short message: how many were fixed, how many are new, how many are
-still open, and the one that matters most. Offer the rest one at a time. Then go to
+still open, and the one that matters most. The counts cover both kinds, what the scripts found
+and what was found by reading. Never say there is nothing to fix while an item from step 3 is
+still open. Offer the rest one at a time. Then go to
 `workflows/changes.md` for anything new or still open. When nothing is, and the strategy's
 "Write" list still has a page in it, offer the first one as in part 7 of that file.

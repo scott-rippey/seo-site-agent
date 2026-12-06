@@ -148,6 +148,18 @@ Fit the audit to the kind of site. Work out which it is (a store, a local busine
 content site, a software product, a portfolio or service site) and apply the matching section of
 `references/judgment.md`.
 
+**A problem found by reading is a finding like any other.** Every grade of "needs work", and
+every line of the strategy's checklist that is not met, goes into the report's Findings with a
+code, its evidence, where it comes from in the code, and what to change, and it gets a batch.
+The Judgment section holds the grades and names the finding that carries each one. Never leave
+a problem as a remark in a paragraph: a remark has no code, so nothing carries it into the
+fixes or into the next audit, and it is lost.
+
+Give such a finding the severity its cost to the site's purpose warrants, and never "high"
+unless it stops people finding or using the page. In its Source line say what it rests on: the
+question in `references/judgment.md`, or the line of the strategy. It is your judgment, not a
+rule from Google's documentation, and the report says so. "Unknown" is not a finding.
+
 ## 4. Verify
 
 Before writing anything, go through every finding and every recommendation you intend to make:
@@ -166,7 +178,8 @@ make. When unsure, say you are unsure.
 
 Write one file, `seo/audits/<date>.md`, from `templates/audit-report.md`. One report per run.
 
-Before you number anything, sort the findings: high severity first, then medium, then low, and
+Findings from the scripts and findings from reading go in one list. Before you number
+anything, sort the findings: high severity first, then medium, then low, and
 within a level the one that affects the most pages or the most important page first. Number
 them F1, F2, F3 in that order. The report lists them in that order, and you talk through them
 in that order. F1 is always the most important one.
