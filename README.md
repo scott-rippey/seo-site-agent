@@ -113,13 +113,13 @@ claude plugin update seo-site-agent@seo-site-agent
 
 Then restart Claude Code.
 
+What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Removing it
 
 ```
 claude plugin uninstall seo-site-agent@seo-site-agent
 ```
-
-What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 ## What it will not do
 
