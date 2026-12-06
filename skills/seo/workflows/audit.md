@@ -91,9 +91,11 @@ test's slow run and its fast runs:
 The rated measures, when a repeat was made:
 
 - Largest contentful paint is a speed measure, so a busy computer can explain a bad value.
-  Judge it the same way. If any run of the repeat rates worse than "good", the finding stands,
-  with the worst value from both tests. If none does, it is not a finding: note the first
-  test's value as unconfirmed.
+  If any run of the repeat rates worse than "good", the finding stands as it is, with the worst
+  value from both tests. If none does, keep it as a finding but say what it is: slow on so
+  many loads out of so many across both tests, cause unconfirmed, possibly this computer. It
+  gets no batch until part 2 finds a cause in the code. Never present it as a settled fault of
+  the page, and never drop it.
 - Cumulative layout shift is not a speed measure, and a busy computer does not explain it. A
   layout shift result or `unstable` line in either test stands, as happening on some loads.
 
