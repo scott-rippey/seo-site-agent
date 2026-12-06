@@ -45,7 +45,17 @@ export interface PerformanceSummary {
    * hides a problem that shows on only some loads, so these must reach the report.
    */
   unstable: string[];
+  /**
+   * One line for each measurement to repeat before it is used: a run far from the others on a
+   * metric that has no threshold. On such a metric the usual cause is the computer, not the page.
+   */
+  rerun: string[];
 }
+
+// Default I picked: a run counts as far from the others when total blocking time is at least
+// three times the best run and at least a second more. Smaller gaps are ordinary variation.
+const TBT_OUTLIER_RATIO = 3;
+const TBT_OUTLIER_GAP_MS = 1000;
 
 const median = (numbers: number[]): number | null => {
   if (!numbers.length) return null;
@@ -142,6 +152,17 @@ export function summarise(
       ([name, metric, unit]) =>
         `${name} was ${metric.values.join(", ")}${unit} across the runs: the best run rates "${metric.bestRating}", the worst rates "${metric.worstRating}", and the median rates "${metric.rating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`,
     );
+  const tbtBest = tbtValues.length ? Math.min(...tbtValues) : null;
+  const tbtWorst = worstOf(tbtValues);
+  const rerun =
+    tbtBest !== null &&
+    tbtWorst !== null &&
+    tbtWorst - tbtBest >= TBT_OUTLIER_GAP_MS &&
+    tbtWorst >= tbtBest * TBT_OUTLIER_RATIO
+      ? [
+          `Total blocking time was ${tbtValues.join(", ")} ms across the runs. One run is far from the others. This measure depends on how busy this computer was, so run the test on this page again with nothing else running before using these numbers. If the gap is still there, the page is slow to respond on some loads: report the worst value and say so.`,
+        ]
+      : [];
   const measuredUrl = results[0] ? landedOn(results[0], url) : url;
   const redirected = !samePage(url, measuredUrl);
   return {
@@ -164,9 +185,10 @@ export function summarise(
         median: tbt === null ? null : Math.round(tbt),
         runsUsed: tbtValues.length,
         values: tbtValues,
-        worst: worstOf(tbtValues),
+        worst: tbtWorst,
       },
     },
     unstable,
+    rerun,
   };
 }

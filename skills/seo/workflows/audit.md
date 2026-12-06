@@ -49,9 +49,12 @@ node <skill folder>/scripts/performance.mjs --url https://example.com/ --out seo
 ```
 
 It runs Google's Lighthouse three times in headless Chrome and gives, for each measure, the
-median, every run's value and the worst run: largest
-contentful paint, cumulative layout shift, and total blocking time, each rated against the
-thresholds in `references/facts.md`. The first run downloads Lighthouse, which takes a minute.
+median, every run's value and the worst run: largest contentful paint and cumulative layout
+shift, each rated against the thresholds in `references/facts.md`, and total blocking time,
+which has no rating. The first run downloads Lighthouse, which takes a minute.
+
+Run it on its own. Wait for the audit script to finish first, and measure one page at a time,
+with no other command running. A busy computer makes the page look slow.
 
 Say what this is when you report it: a lab test from this machine, not what real visitors
 experienced. Google ranks on real-visitor data. A lab result is good for spotting a problem and
@@ -66,6 +69,16 @@ page was fine on some loads and not on others. That is a real problem that the m
 Treat the worst run as the measurement, say that it happens on some loads, and look in part 2
 for a cause that depends on timing: something sized or placed by JavaScript after the page
 first appears, a late-loading font or image, a banner that arrives after the content.
+
+Then read `rerun`. If it has a line, one run was far from the others on a measure that mostly
+reflects how busy this computer was. Run the test on that page once more, on its own, and use
+the second result. Do this without asking: it changes nothing and takes two minutes. If the
+second result has the line too, write the worst value in the report's "Notes and questions"
+and say the page is slow to respond on some loads. Do not ask the person about a measurement
+you have not repeated.
+
+When you mention the speed test to the person for the first time, say what it is in one
+sentence: you loaded the page three times in a browser set up like a phone and timed it.
 
 A metric the script rates worse than "good", in its median or its worst run, is a finding like any other. Give it a code in the
 report (F-number), the page, the measured value, the threshold, and a batch (`performance`),

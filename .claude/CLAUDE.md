@@ -170,6 +170,10 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
   (0.1.6) are written but have not been through a second live run.
 - `workflows/new-page.md` has been run only against a test project, not through a real owner's
   page from start to publish.
+- The `rerun` line of `performance.mjs` (0.1.9) is unit-tested; the agent repeating the test by
+  itself has not been seen in a live run.
+- Total blocking time has no rating. Its outlier rule (three times the best run and a second
+  more) is a default I picked, not a published threshold.
 - Real-visitor speed data. `performance.mjs` gives a lab measurement only.
 - `performance.mjs` on Windows. It has a Windows code path that has never been run on Windows.
 - The GitHub Action template has never run on GitHub. Its scripts and the comparison are tested

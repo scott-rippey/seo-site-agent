@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.9 (2026-12-06)
+
+- The speed test now says when one run's blocking time is far from the others, and the agent
+  repeats the test on its own before using the numbers. On a real site one run in three showed
+  12 seconds against half a second, because another check was running on the same computer,
+  and nothing pointed it out.
+- The speed test is run on its own, one page at a time, after the other checks have finished.
+- README: turning on automatic updates is now a numbered step of getting started.
+
 ## 0.1.8 (2026-12-02)
 
 - Findings, batches and questions are now numbered in the order they are gone through. F1 is

@@ -558,6 +558,23 @@ test("performance summary: median of the runs, rated against the published thres
     summarise("https://a.test/", "mobile", [run(900, 0.01, 10), run(1400, 0.04, 90)]).unstable,
     [],
   );
+  // The case from a real site: one run's blocking time was 20 times the others because another
+  // check was running on the same machine. It has no threshold, so `unstable` cannot catch it.
+  const busy = summarise("https://a.test/", "mobile", [
+    run(1000, 0, 634),
+    run(1000, 0, 12425),
+    run(1000, 0, 511),
+  ]);
+  assert.deepEqual(busy.unstable, []);
+  assert.equal(busy.rerun.length, 1);
+  assert.match(busy.rerun[0] ?? "", /634, 12425, 511 ms/);
+  // Traps: three times the best run but under a second apart, and over a second apart but
+  // under three times. Both are ordinary variation.
+  assert.deepEqual(summary.rerun, []);
+  assert.deepEqual(
+    summarise("https://a.test/", "mobile", [run(1000, 0, 2000), run(1000, 0, 3200)]).rerun,
+    [],
+  );
   assert.equal(summary.kind, "lab");
   assert.equal(summary.metrics.largestContentfulPaintSeconds.runsUsed, 3);
   assert.equal(summary.redirected, false);

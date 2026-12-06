@@ -6,6 +6,8 @@ import { writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
 // src/lib/performance.ts
+var TBT_OUTLIER_RATIO = 3;
+var TBT_OUTLIER_GAP_MS = 1e3;
 var median = (numbers) => {
   if (!numbers.length) return null;
   const sorted = [...numbers].sort((a, b) => a - b);
@@ -60,6 +62,11 @@ function summarise(url, device, results2) {
   ].filter(([, metric]) => metric.bestRating !== metric.worstRating).map(
     ([name, metric, unit]) => `${name} was ${metric.values.join(", ")}${unit} across the runs: the best run rates "${metric.bestRating}", the worst rates "${metric.worstRating}", and the median rates "${metric.rating}". The page behaves differently from one load to the next. Report the worst value as well as the median, and look for a cause that depends on timing.`
   );
+  const tbtBest = tbtValues.length ? Math.min(...tbtValues) : null;
+  const tbtWorst = worstOf(tbtValues);
+  const rerun = tbtBest !== null && tbtWorst !== null && tbtWorst - tbtBest >= TBT_OUTLIER_GAP_MS && tbtWorst >= tbtBest * TBT_OUTLIER_RATIO ? [
+    `Total blocking time was ${tbtValues.join(", ")} ms across the runs. One run is far from the others. This measure depends on how busy this computer was, so run the test on this page again with nothing else running before using these numbers. If the gap is still there, the page is slow to respond on some loads: report the worst value and say so.`
+  ] : [];
   const measuredUrl = results2[0] ? landedOn(results2[0], url) : url;
   const redirected = !samePage(url, measuredUrl);
   return {
@@ -78,10 +85,11 @@ function summarise(url, device, results2) {
         median: tbt === null ? null : Math.round(tbt),
         runsUsed: tbtValues.length,
         values: tbtValues,
-        worst: worstOf(tbtValues)
+        worst: tbtWorst
       }
     },
-    unstable
+    unstable,
+    rerun
   };
 }
 
