@@ -45,11 +45,21 @@ changed.
    in the audit of <date>)". Then do the reading in part 3 of `workflows/audit.md` afresh as
    well: this step carries the old items forward, it does not replace looking again.
 
-   If that report is itself a re-audit that said nothing was open, look at the one before it
-   too, once, for the same four kinds of item. A problem an earlier run dropped is still a
-   problem.
+   **One problem, one finding.** When the fresh reading, or the strategy checklist in step 4,
+   turns up a problem that is already on the carried list, it is the same finding. Merge them:
+   one entry, one code, one batch, keeping the note of its old code and date. Never list a
+   problem twice.
+
+   **How far back to go.** A report written by this version has a "From the last report's
+   reading" list in its "Since the last audit" section, which accounts for everything before
+   it. Reports written by older versions do not, and may have dropped items. So if the last
+   report has no such list, take the report before it as well, and keep going back, newest
+   first, until you reach a report that has the list or the first audit. Collect the four
+   kinds of item from every report you passed, and treat an item that appears in several as
+   one. A problem an earlier run dropped is still a problem.
 4. If `seo/strategy.md` exists, go through its checklist and mark each line met, not met, or
-   cannot tell, with the evidence. A line that is not met is a finding.
+   cannot tell, with the evidence. A line that is not met is a finding, merged with the
+   carried one if step 3 already has it.
 5. If there are newer exports in `seo/data/`, compare them with the earlier ones of the same
    kind (queries with queries, pages with pages):
 

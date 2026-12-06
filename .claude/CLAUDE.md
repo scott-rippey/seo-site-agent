@@ -113,7 +113,9 @@ copies only that folder.
 13. **A problem found by reading is a finding with a code, and a re-audit carries it forward.**
     The script comparison knows only script findings. The re-audit goes through the last
     report's reading findings, "needs work" grades, unmet strategy lines and uncoded remarks
-    one by one. Decided by the owner after a live site's missing contact links were noted
+    one by one, going back through earlier reports until it reaches one that already has the
+    "From the last report's reading" list. A carried item and a fresh one about the same
+    problem are one finding. Decided by the owner after a live site's missing contact links were noted
     without a code on one audit and then reported as "nothing to fix" by the next two.
 
 ## Pipeline
