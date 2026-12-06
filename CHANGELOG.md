@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11 (2026-12-06)
+
+- The agent no longer talks about the tool itself (its version, what an update changed, which
+  of its rules ran) unless you ask. On a real run it reported on the plugin and offered to test
+  it, which is no use to someone who is there for their site.
+
 ## 0.1.10 (2026-12-06)
 
 - No new behaviour. Anyone whose copy updated itself while 0.1.9 was still being reviewed got
