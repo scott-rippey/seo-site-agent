@@ -34,8 +34,9 @@ finding and using the site: a batch that removes something stopping pages from b
 used comes before one that improves how a page is shown, and that comes before an optional
 addition. Between two of the same kind, the one that touches more pages, or the more important
 page, comes first. Size and speed do not come into it: a large batch can be B1, and a
-one-line batch can be last. If you have said anywhere that one change matters most, that
-change is B1. Batch codes belong to the audit, like finding codes: each
+one-line batch can be last. If you have said anywhere that one fix matters most, that
+fix is B1. This covers only what can be a batch. A page to write may be worth more than B1:
+it still is not a batch, it stays on the "Write" list, and the line under the batches says so. Batch codes belong to the audit, like finding codes: each
 audit's batches number from B1. If you come back to the same audit in a later session, with no
 new audit in between, read that audit's heading in `seo/decisions.md` first. Batches already
 recorded there keep their codes, and any batch you add takes the next free number. One code
