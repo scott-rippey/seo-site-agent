@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.14 (2026-12-21)
+
+- Something Google's documentation does not require, such as Organization data, is now reported
+  as an optional addition and not as a fault. Its finding is low, says what could be added, and
+  its fix begins with the word "Optional." On a real site, "No structured data" had read like
+  something broken.
+- Batches are ranked by what they do for people finding and using the site, never by how small
+  or quick they are.
+- A page to write is no longer a batch. It is listed under the batches, with a line saying so
+  when that is where the most is to be gained. On a real site, new pages had been called the
+  change that mattered most and numbered last.
+
 ## 0.1.13 (2026-12-06)
 
 - A problem the agent finds by reading the pages is now a finding like any other, with a code
