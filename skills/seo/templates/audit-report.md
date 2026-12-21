@@ -39,7 +39,8 @@ and that report's date in brackets after the title.
 - Pages affected: <list or count>
 - Evidence: <the value found, the address, or the script's finding key>
 - Where it comes from: <file path and line>
-- What to change: <the fix, specific to this codebase>
+- What to change: <the fix, specific to this codebase. Begin with "Optional." when the search
+  engine's documentation does not require the thing, and say what having it would bring>
 - Source: <the rule in references/facts.md, with its address. For a finding from reading: the
   question in references/judgment.md or the strategy line, and the words "a judgment, not a
   rule from Google's documentation">
@@ -75,4 +76,10 @@ ranking in search.>
 
 ## Proposed batches
 
-<Ranked list. For each: what it fixes, why it matters, size, risk. Nothing has been changed.>
+<Ranked by what each is worth to the site, most valuable first, so B1 is the one that matters
+most. Not ranked by size or by how quick it is. For each: what it fixes, why it matters, size,
+risk. Nothing has been changed.
+
+If a finding's fix is a page to write, it is not a batch. List it under the batches in one line:
+"Pages to write, after the fixes: <finding codes>." If that is where the most is to be gained,
+say so in that line, so last place is not read as least important.>

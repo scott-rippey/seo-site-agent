@@ -151,6 +151,8 @@ content site, a software product, a portfolio or service site) and apply the mat
 **A problem found by reading is a finding like any other.** Every grade of "needs work", and
 every line of the strategy's checklist that is not met, goes into the report's Findings with a
 code, its evidence, where it comes from in the code, and what to change, and it gets a batch.
+The one kind that gets no batch is a finding whose fix is a page to write: mark it "a page to
+write", because pages are written one at a time after the fixes, in `workflows/new-page.md`.
 The Judgment section holds the grades and names the finding that carries each one. Never leave
 a problem as a remark in a paragraph: a remark has no code, so nothing carries it into the
 fixes or into the next audit, and it is lost.
@@ -159,6 +161,14 @@ Give such a finding the severity its cost to the site's purpose warrants, and ne
 unless it stops people finding or using the page. In its Source line say what it rests on: the
 question in `references/judgment.md`, or the line of the strategy. It is your judgment, not a
 rule from Google's documentation, and the report says so. "Unknown" is not a finding.
+
+**Something the documentation does not require is an addition, not a fault.** When the thing
+you would recommend is one the search engine's own documentation calls optional, or lists with
+no required properties (Organization data is one, see `references/structured-data.md`), the
+finding is low, its title says what could be added and not what is "missing" or "broken", and
+its "What to change" line begins with the word "Optional." and says what having it would
+bring, in the documentation's own terms. Say the same when you talk about it: the site works
+without it. Presenting an optional addition as a fault is the mistake this tool must not make.
 
 ## 4. Verify
 

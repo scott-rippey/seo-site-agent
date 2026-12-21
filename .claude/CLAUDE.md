@@ -64,7 +64,10 @@ copies only that folder.
    **Codes are the order.** F1 is the most serious finding and B1 the most valuable batch, and
    the agent goes through them 1, 2, 3 with no jumps. Decided by the owner after a tester got
    findings out of order. Any step that lists items must say how they are sorted before they
-   are numbered. Each audit numbers afresh from F1 and B1 (default I picked, so the order
+   are numbered. Batches are ranked by what they do for people finding and using the site,
+   never by size (default I picked), and a page to write is never a batch: it is listed under
+   the batches and handled by the new-page step (seen 2026-12-06: a live report called new
+   pages the change that mattered most and numbered it B4, last). Each audit numbers afresh from F1 and B1 (default I picked, so the order
    holds on a re-audit too). The unit is the audit, never the session: a later session on the
    same audit keeps its codes and continues from the next free one. The script's `key` identifies a finding across audits, and
    `seo/decisions.md` dates its codes.
@@ -75,6 +78,9 @@ copies only that folder.
 2. **A check must be something the search engine's own documentation treats as a problem.** If
    the documentation calls it optional, the check is `low` or `info` and its text says so.
    Reporting a fault that is not one is the worst thing this tool can do.
+   The same holds for what the agent finds by reading: an optional addition is a low finding
+   whose fix begins "Optional." (seen 2026-12-06: a live report listed "No structured data"
+   as if it were a fault).
 3. **Every check has a planted defect and a trap** in `tests/fixtures/site`, and an assertion for
    each in `tests/audit.test.ts`. The trap is something that looks wrong and is correct.
 4. **Data files mirror reference files.** `src/lib/ai-crawlers.ts` mirrors `ai-search.md`.
@@ -188,8 +194,9 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
   (0.1.6) are written but have not been through a second live run.
 - `workflows/new-page.md` has been run only against a test project, not through a real owner's
   page from start to publish.
-- The `rerun` line of `performance.mjs` (0.1.9) is unit-tested; the agent repeating the test by
-  itself has not been seen in a live run.
+- The `rerun` line of `performance.mjs` (0.1.9) was seen working in a live run on 2026-12-06:
+  the agent repeated the test by itself and kept both results. The branch where the repeat
+  confirms the slow run has not been seen live.
 - Total blocking time has no rating. Its outlier rule (three times the best run and a second
   more) is a default I picked, not a published threshold.
 - Carrying reading findings forward on a re-audit (rule 13) has not been through a live run on

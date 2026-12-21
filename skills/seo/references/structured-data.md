@@ -35,7 +35,7 @@ Source: https://developers.google.com/search/docs/appearance/structured-data/sd-
 | Local business | LocalBusiness | `address`, `name` |  | https://developers.google.com/search/docs/appearance/structured-data/local-business |
 | Math solver | MathSolver, LearningResource | `potentialAction`, `potentialAction.mathExpression-input`, `url`, `usageInfo`, `potentialAction.target` |  | https://developers.google.com/search/docs/appearance/structured-data/math-solvers |
 | Movie | Movie | `image`, `name` |  | https://developers.google.com/search/docs/appearance/structured-data/movie |
-| Organization | Organization | none listed |  | https://developers.google.com/search/docs/appearance/structured-data/organization |
+| Organization | Organization | none listed | Optional. Google: "There are no required properties". It can help Google "disambiguate your organization in search results". Checked 2026-12-21 | https://developers.google.com/search/docs/appearance/structured-data/organization |
 | Product | Product | none listed | See Product snippet and Merchant listing | https://developers.google.com/search/docs/appearance/structured-data/product |
 | Profile page | ProfilePage, Person, Organization | `mainEntity` |  | https://developers.google.com/search/docs/appearance/structured-data/profile-page |
 | Q&A | QAPage, Question, Answer, Comment | `mainEntity` |  | https://developers.google.com/search/docs/appearance/structured-data/qapage |
