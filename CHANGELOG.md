@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.15 (2026-12-27)
+
+- New: tell the agent your rankings or traffic dropped, and it works out what kind of drop it is
+  before suggesting any change. It checks whether the drop is real, which Google update it lines
+  up with, whether Google has reported a penalty or a security problem, and whether something on
+  the site broke. Anything confirmed broken is dealt with at once. Only the ranking comparison
+  waits for an update to finish.
+- The guidance on measuring AI answers now covers the clicks Google added to its AI report in
+  December 2026, and the tag it puts on visits from AI answers in the United Kingdom.
+
 ## 0.1.14 (2026-12-21)
 
 - Something Google's documentation does not require, such as Organization data, is now reported
