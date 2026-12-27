@@ -69,7 +69,10 @@ Always do this, on every drop, whatever part 2 showed.
 2. **What happens after the click**, when what fell was visits, sales or enquiries. Take the pages
    people arrive on and look at each as a visitor would: does it load, does a redirect send them
    elsewhere, does the form, the checkout or the phone link work, is the analytics tag still on the
-   page and firing? Check the git history for changes to any of these. Steady clicks in Search
+   page and firing? **Never submit anything on a live site**: no form, order, payment, booking or
+   sign-up. Load the page and read the code behind it, and stop there. If only a real submission
+   would settle it, ask the person to make one, or to approve a run in the checkout's own test
+   mode. Check the git history for changes to any of these. Steady clicks in Search
    Console do not clear the site: they mean people still choose it in Google and are lost afterwards.
 3. **Manual actions.** Ask them to open https://search.google.com/search-console/manual-actions
    and tell you what it says.
