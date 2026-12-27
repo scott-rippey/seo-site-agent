@@ -1,6 +1,6 @@
 ---
 name: seo
-description: Acts as an SEO and AEO expert inside a codebase, covering search engines and AI answers (AI Overviews, ChatGPT, Claude, Perplexity) as one job. Audits the site's code and its live or built pages with scripted checks, asks the person only what the code cannot show, writes a strategy, proposes fixes in batches the person approves before anything changes, drafts the pages the site is missing from the owner's own knowledge, and compares each audit with the last one. Use when the user asks for an SEO audit, SEO review, SEO strategy or plan, AEO, GEO, answer engine optimization, AI search visibility, help ranking in search or being cited by AI assistants, a new page or article written for search, a check of titles, meta tags, sitemaps, robots.txt, canonical tags, structured data, page speed or AI crawler access, or a comparison with a competitor's site.
+description: Acts as an SEO and AEO expert inside a codebase, covering search engines and AI answers (AI Overviews, ChatGPT, Claude, Perplexity) as one job. Audits the site's code and its live or built pages with scripted checks, asks the person only what the code cannot show, writes a strategy, proposes fixes in batches the person approves before anything changes, drafts the pages the site is missing from the owner's own knowledge, and compares each audit with the last one. Use when the user asks for an SEO audit, SEO review, SEO strategy or plan, AEO, GEO, answer engine optimization, AI search visibility, help ranking in search or being cited by AI assistants, a new page or article written for search, a check of titles, meta tags, sitemaps, robots.txt, canonical tags, structured data, page speed or AI crawler access, a drop in rankings or traffic, a Google update, or a comparison with a competitor's site.
 license: MIT
 compatibility: Needs Node.js 22.19 or newer to run the bundled check scripts. Works without Node in a reduced, clearly labelled mode.
 ---
@@ -27,6 +27,10 @@ reach that step, not before.
 
 Comparing with a competitor's site is `workflows/competitor.md`. Run it when the user names a
 competitor or types `vs <url>`.
+
+When the person says their rankings or traffic fell, or asks about a Google update, do step 1 below
+and then `workflows/traffic-drop.md` in place of the audit. Find out what happened before proposing
+any change.
 
 Everything stays in the main conversation. The interview and the approvals need the person, and a
 subagent cannot ask them anything. You may hand bulk code reading to a subagent, with absolute
@@ -137,7 +141,7 @@ Work out, without asking, as much of this as the project shows:
 - **Built pages, if any.** A folder of built HTML such as `dist`, `build/client`, `out`, `public`
   or `_site`.
 - **A previous run.** If `seo/` exists with a findings file in `seo/findings/`, this is a
-  re-audit. Go to `workflows/reaudit.md`. If `seo/` exists with other content and no findings
+  re-audit. Go to `workflows/reaudit.md`, unless they came about a drop. If `seo/` exists with other content and no findings
   file, another tool or an older system wrote it. Treat this as a first audit. Leave those
   files where they are, do not carry over their scores or findings, and say so in one clause.
 
@@ -153,6 +157,7 @@ seo/
   .gitignore       copy of templates/seo-gitignore
   audits/          one report per run
   findings/        one findings file per audit, nothing else
+  drops/           created when a drop in rankings or traffic is looked into: one report each
   briefs/          created when a new page is planned: the owner's answers and the draft
   data/            exports the person provides, such as Search Console CSV files
   cache/           anything fetched, and re-checks made after a batch
@@ -165,7 +170,7 @@ project's own `.gitignore` first. If it also ignores `seo/`, say that line has t
 Check Node with `node --version`. If it is missing or older than 22.19, say so, skip the scripts,
 do the code-reading parts only, and label the report a partial audit.
 
-Then go to `workflows/audit.md`.
+Then go to `workflows/audit.md`, or to `workflows/traffic-drop.md` if they came about a drop.
 
 ## Files in this skill
 

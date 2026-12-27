@@ -70,7 +70,8 @@ changed.
    It lists each search or page with its clicks, impressions and position in both periods,
    largest change first. The two exports must cover periods of the same length. Before putting a change down to the fixes,
    check Google's Search Status Dashboard for ranking updates in the same period, and say if one
-   overlaps. Search data lags, and a change in the first weeks proves little.
+   overlaps. Search data lags, and a change in the first weeks proves little. If clicks or
+   positions fell clearly, tell the person and offer `workflows/traffic-drop.md`.
 6. Write the report from `templates/audit-report.md`, with the comparison at the top. It
    gives the script comparison and the items from step 3 as two separate counts.
 7. Read `seo/decisions.md`. Do not propose batches the person rejected. Match them by what

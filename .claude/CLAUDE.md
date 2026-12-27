@@ -15,6 +15,9 @@ guide says they are. `references/ai-search.md` holds what is particular to AI an
    owner tells it (`workflows/new-page.md`).
 6. Re-audit: any later run compares with the last one.
 
+Separate from that order: when the person reports a drop in rankings or traffic,
+`workflows/traffic-drop.md` finds out what kind it is before anything is changed.
+
 ## Decisions that are settled
 
 - One release with everything in it. No staged feature split.
@@ -190,6 +193,11 @@ results, and domain authority, bounce rate and dwell time as ranking factors.
 
 ## Not built yet
 
+- `workflows/traffic-drop.md` has not been through a live run.
+- Reassess the content advice once the January 2027 core update has finished and a full week has
+  passed. Google announced it on 2026-12-16 as being partly about freshness and longer, more
+  complex questions. Until then the content advice stays as it is. Working notes are in
+  `docs/RESEARCH-google-updates-2026-12.md`.
 - The interview, Search Console and Business Profile changes that came from the first live run
   (0.1.6) are written but have not been through a second live run.
 - `workflows/new-page.md` has been run only against a test project, not through a real owner's

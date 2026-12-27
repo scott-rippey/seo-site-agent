@@ -76,7 +76,7 @@ site does not have to be live.
 
 ## Other ways to run it
 
-Both are optional.
+All of these are optional.
 
 To include your live site, add its address:
 
@@ -89,6 +89,15 @@ To compare with a competitor's site, add `vs` and their address:
 ```
 /seo-site-agent:seo vs https://competitor.example
 ```
+
+If your rankings or traffic dropped, say so:
+
+```
+/seo-site-agent:seo my rankings dropped
+```
+
+It works out whether the drop is real, whether it lines up with a Google update, and what kind it is,
+before it suggests changing anything. You need Google Search Console for a clear answer.
 
 ## Updating
 

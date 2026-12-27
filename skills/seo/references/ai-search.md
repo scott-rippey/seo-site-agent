@@ -67,7 +67,8 @@ Check these when a site wants to be cited and is not, or wants out and is not:
   (`snippet-blocked`). A site that set `nosnippet` years ago for another reason has opted out of
   AI answers without knowing it.
 - **Search Console has a control for Search generative AI features.** That, not robots.txt, is
-  how a site opts out of AI Overviews and AI Mode while staying in search.
+  how a site opts out of AI Overviews and AI Mode while staying in search. Sites are included by
+  default, and one that is excluded cannot appear in them.
   Source: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
 - **`Google-Extended` does not control AI Overviews.** It governs training and grounding outside
   Search.
@@ -169,6 +170,19 @@ Do not turn these into a score. Do not suggest rewriting a good page to "sound l
   the site appearing. "Impression share shows how often generative AI responses for a query
   group included a link to your site." These reports are read in Search Console. See
   `search-console.md` for setting it up.
+- **Google says** the generative AI performance report shows clicks and click-through rate as
+  well as impressions, since December 1, 2026. It suggests four uses: study the pages with a high
+  click-through rate, see which pages keep earning clicks, look at which groups of searches are
+  rising, and check the impression share for the subjects that matter to the business. The search
+  groups and impression share are being released gradually, so a person may not have them yet.
+  (Read 2026-12-27.)
+  Source: https://developers.google.com/search/blog/2026/12/search-generative-ai-insights
+- **Google says** the referrer a site receives from Search holds only Google's address, not the
+  page or the search. Links that people in the United Kingdom follow from its AI answers also
+  carry `googsrc=ai-uk`, which a site's own analytics can count. A redirect that drops the query
+  string loses it. That is only part of the traffic: use the Search Console report for the full
+  figure. (Read 2026-12-27.)
+  Source: https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic
 - **Practice.** For other assistants, look in the site's analytics for visits whose referrer is
   an AI assistant's own domain. Ask the owner what their analytics shows. Do not state what a
   particular assistant sends.

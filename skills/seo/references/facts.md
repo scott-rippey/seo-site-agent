@@ -43,6 +43,9 @@ factors.
 | Decorative images | An image that is purely decorative should have an alt attribute that is present and empty (`alt=""`). Only a missing attribute is a fault. | https://html.spec.whatwg.org/multipage/images.html |
 | Content made at scale | Generating many pages mainly to manipulate rankings is spam under Google's "scaled content abuse" policy, however the pages are made. Generative AI is a named example. Never create pages in bulk. | https://developers.google.com/search/docs/essentials/spam-policies |
 | AI features in Google Search | No extra requirements, special files or special markup are needed to appear in AI Overviews or AI Mode. The ordinary rules apply: the page must be crawlable, indexable and useful. | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide |
+| Core updates | Broad changes that "don't target specific sites or individual web pages". Wait at least a full week after one finishes before analysing a site. Improvements can take days or several months to show, possibly not until the next core update. (Read 2026-12-27.) | https://developers.google.com/search/docs/ranking/core-updates |
+| Spam updates | Improvements to the systems that detect breaches of the spam policies. After one, check the site against those policies. Recovery can take months. (Read 2026-12-27.) | https://developers.google.com/search/docs/ranking/spam-updates |
+| Spam policies and AI answers | The policies also cover attempts to manipulate generative AI responses in Google Search. (Read 2026-12-27.) | https://developers.google.com/search/docs/essentials/spam-policies |
 | Multiple H1 headings | No Google page says more than one H1 is a problem. Do not report it as a fault. Google notes that when a page has several prominent headings it may pick the first for the title link. | https://developers.google.com/search/docs/appearance/title-link |
 
 ## Structured data types that can produce a rich result
